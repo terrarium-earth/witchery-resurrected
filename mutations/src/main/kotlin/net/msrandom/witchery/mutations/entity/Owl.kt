@@ -59,7 +59,7 @@ class Owl(entityType: EntityType<out Owl>, level: Level) : TameableFlyingMob(ent
     companion object {
         private val EYE_COLOR = SynchedEntityData.defineId(Owl::class.java, MutationsEntityDataSerializers.color)
         private val VARIANT = SynchedEntityData.defineId(Owl::class.java, MutationsEntityDataSerializers.owlVariant)
-        private val TEMPTATIONS = Ingredient.of(Items.PORKCHOP, Items.BEEF)
+        private val TEMPTATIONS = Ingredient.of(Items.PORKCHOP, Items.BEEF, Items.MUTTON)
     }
 
     private var lifetime = -1

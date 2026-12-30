@@ -494,7 +494,7 @@ class WingedMonkey(entityType: EntityType<WingedMonkey>, level: Level) : Tameabl
         private val VEST_COLOR: EntityDataAccessor<DyeColor> = SynchedEntityData.defineId(WingedMonkey::class.java, MutationsEntityDataSerializers.color)
         private val VARIANT: EntityDataAccessor<Holder<Owl.Variant>> = SynchedEntityData.defineId(WingedMonkey::class.java, MutationsEntityDataSerializers.wingedMonkeyVariant)
 
-        private val TEMPTATIONS: Ingredient = Ingredient.of(Items.PORKCHOP, Items.BEEF)
+        private val TEMPTATIONS: Ingredient = Ingredient.of(Items.PORKCHOP, Items.BEEF, Items.MUTTON)
 
         private const val WAYPOINT_SET_EVENT_ID = Byte.MAX_VALUE
     }
