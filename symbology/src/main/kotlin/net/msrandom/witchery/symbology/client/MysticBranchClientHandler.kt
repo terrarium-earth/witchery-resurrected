@@ -820,33 +820,36 @@ object MysticBranchClientHandler : MysticBranchHandler {
     }
 
     fun render(buffer: VertexConsumer, poseStack: PoseStack, point: Point) {
+        render(buffer, point.x, point.y, poseStack, point)
+    }
+
+    fun render(buffer: VertexConsumer, x: Float, y: Float, poseStack: PoseStack, point: Point) {
         if (point.next.isEmpty()) {
             return
         }
 
-        poseStack.pushPose()
-        poseStack.translate(point.currentX, point.currentY, 0f)
-
         for (center in point.next) {
             if (center.next.isEmpty()) {
-                render(buffer, poseStack, point, center)
+                render(buffer, x, y, poseStack, point, center)
             } else {
                 for (end in center.next) {
-                    render(buffer, poseStack, point, center, end)
+                    render(buffer, x, y, poseStack, point, center, end)
 
-                    poseStack.pushPose()
-                    poseStack.translate(center.currentX, center.currentY, 0f)
-                    poseStack.translate(end.currentX, end.currentY, 0f)
-                    render(buffer, poseStack, end)
-                    poseStack.popPose()
+                    render(
+                        buffer,
+                        point.currentX + center.currentX + end.currentX,
+                        point.currentY + center.currentY + end.currentY,
+                        poseStack,
+                        end,
+                    )
                 }
             }
         }
-
-        poseStack.popPose()
     }
 
-    fun render(buffer: VertexConsumer, poseStack: PoseStack, from: Point, to: Point) {
+    fun render(buffer: VertexConsumer, x: Float, y: Float, poseStack: PoseStack, from: Point, to: Point) {
+        val xOffset = x
+        val yOffset = y
         val angle = atan2(to.currentY - from.currentY, from.currentX - to.currentX) + Mth.HALF_PI
         val xDir = Mth.cos(angle)
         val yDir = Mth.sin(angle)
@@ -857,7 +860,7 @@ object MysticBranchClientHandler : MysticBranchHandler {
             val x = lerp(from.currentX, from.currentX + to.currentX, t)
             val y = lerp(from.currentY, from.currentY + to.currentY, t)
 
-            val color = FastColor.ARGB32.lerp(t * 2f, from.color, to.color)
+            val color = FastColor.ARGB32.color(255, FastColor.ARGB32.lerp(t, from.color, to.color))
             val distance = STROKE_RADIUS
 
             quadStrip(
@@ -866,16 +869,16 @@ object MysticBranchClientHandler : MysticBranchHandler {
                 {
                     buffer.addVertex(
                         pose,
-                        x - xDir * distance,
-                        y - yDir * distance,
+                        x - xDir * distance + xOffset,
+                        y - yDir * distance + yOffset,
                         0f,
                     ).setColor(color)
                 },
                 {
                     buffer.addVertex(
                         pose,
-                        x + xDir * distance,
-                        y + yDir * distance,
+                        x + xDir * distance + xOffset,
+                        y + yDir * distance + yOffset,
                         0f,
                     ).setColor(color)
                 },
@@ -883,8 +886,11 @@ object MysticBranchClientHandler : MysticBranchHandler {
         }
     }
 
-    fun render(buffer: VertexConsumer, poseStack: PoseStack, from: Point, center: Point, to: Point) {
+    fun render(buffer: VertexConsumer, x: Float, y: Float, poseStack: PoseStack, from: Point, center: Point, to: Point) {
         val pose = poseStack.last()
+
+        val xOffset = x
+        val yOffset = y
 
         val ax = from.currentX
         val ay = from.currentY
@@ -908,11 +914,13 @@ object MysticBranchClientHandler : MysticBranchHandler {
             val yDir = Mth.sin(angle)
             val distance = STROKE_RADIUS
 
-            val color = if (t < 0.5f) {
+            val baseColor = if (t < 0.5f) {
                 FastColor.ARGB32.lerp(t * 2f, from.color, center.color)
             } else {
                 FastColor.ARGB32.lerp(t * 2f - 1f, center.color, to.color)
             }
+
+            val color = FastColor.ARGB32.color(255, baseColor)
 
             quadStrip(
                 it,
@@ -920,16 +928,16 @@ object MysticBranchClientHandler : MysticBranchHandler {
                 {
                     buffer.addVertex(
                         pose,
-                        x - xDir * distance,
-                        y - yDir * distance,
+                        x - xDir * distance + xOffset,
+                        y - yDir * distance + yOffset,
                         0f,
                     ).setColor(color)
                 },
                 {
                     buffer.addVertex(
                         pose,
-                        x + xDir * distance,
-                        y + yDir * distance,
+                        x + xDir * distance + xOffset,
+                        y + yDir * distance + yOffset,
                         0f,
                     ).setColor(color)
                 },
