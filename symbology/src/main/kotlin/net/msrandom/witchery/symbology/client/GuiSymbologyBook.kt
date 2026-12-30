@@ -6,6 +6,7 @@ import net.minecraft.world.InteractionHand
 import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.network.chat.Component
 import net.msrandom.witchery.WitcheryResurrected
 import net.msrandom.witchery.client.gui.book.WitcheryGuiDynamicBook
 import net.msrandom.witchery.spell.SpellEffect
@@ -31,7 +32,7 @@ class GuiSymbologyBook(stack: ItemStack, hand: InteractionHand) : WitcheryGuiDyn
             val spell = symbols.byId(page - 1)!!
             SpellEffect.REGISTRY.getKey(spell.result)?.let {
                 val descriptionId = makeDescriptionId("spell", it)
-                val description = descriptionId.asTranslated.withStyle(ChatFormatting.UNDERLINE)
+                val description = Component.empty().append(descriptionId.asTranslated.withStyle(ChatFormatting.UNDERLINE))
                 description.append("\n\n")
                 description.append(("$descriptionId.info").asTranslated)
                 description.append("\n\n")

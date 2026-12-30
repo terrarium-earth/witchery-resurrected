@@ -16,6 +16,7 @@ import net.msrandom.witchery.features.WitcheryFeatureFlags
 import net.msrandom.witchery.init.WitcheryBlocks
 import net.msrandom.witchery.init.WitcheryEntities
 import net.msrandom.witchery.init.WitcheryMobEffects
+import net.msrandom.witchery.init.WitcherySpellEffects
 import net.msrandom.witchery.init.WitcheryWoodTypes
 import net.msrandom.witchery.init.items.*
 import net.msrandom.witchery.item.ItemEarmuffs
@@ -197,6 +198,10 @@ fun LanguageProvider.addWitcheryTranslations(modContainer: ModContainer) {
         WitcheryEquipmentItems.WITCH_HAT.toolTipKey,
         "How original... a pointy hat.\n\n${ChatFormatting.BLUE}+35%% chance of second brew${ChatFormatting.BLACK}"
     )
+
+    for (effect in WitcherySpellEffects.entries) {
+        lang(effect)
+    }
 
     lang(WitcheryBlocks.belladonnaCrop.asItem())
     lang(WitcheryBlocks.mandrakeCrop.asItem())

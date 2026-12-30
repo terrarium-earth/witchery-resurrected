@@ -482,7 +482,7 @@ class EntityLilith(type: EntityType<EntityLilith>, level: Level) : Monster(type,
             .add(WitcherySpellEffects.rot, 1)
             .add(WitcherySpellEffects.repel, 5)
             .add(WitcherySpellEffects.hinder, 1)
-            .add(WitcherySpellEffects.irk, 1)
+            .add(WitcherySpellEffects.cloy, 1)
             .add(WitcherySpellEffects.reel, 5)
             .build()
 

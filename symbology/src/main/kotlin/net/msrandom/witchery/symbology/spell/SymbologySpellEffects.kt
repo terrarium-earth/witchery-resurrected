@@ -34,22 +34,22 @@ object SymbologySpellEffects : ContentRegistrar<SpellEffect>(SpellEffect.REGISTR
     val sap by register("sap", ::SapSpellEffect)
 
     @JvmStatic
-    val rouse by register("rouse", ::EaseSpellEffect)
+    val ease by register("ease", ::EaseSpellEffect)
 
     @JvmStatic
-    val debase by register("debase", ::FoulSpellEffect)
+    val foul by register("foul", ::FoulSpellEffect)
 
     @JvmStatic
-    val exploit by register("exploit", ::ImmureSpellEffect)
+    val immure by register("immure", ::ImmureSpellEffect)
 
     @JvmStatic
     val combust by register("combust", ::CombustSpellEffect)
 
     @JvmStatic
-    val gleam by register("gleam", ::GleamSpellEffect)
+    val light by register("light", ::LightSpellEffect)
 
     @JvmStatic
-    val parch by register("parch", ::MeliorateSpellEffect)
+    val meliorate by register("meliorate", ::MeliorateSpellEffect)
 
     @JvmStatic
     val smother by register("smother", ::SmotherSpellEffect)

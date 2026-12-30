@@ -9,6 +9,14 @@ plugins {
 }
 
 cloche {
+    metadata {
+        name = "Witchery: Resurrected - Dreams"
+
+        description = """
+            Everything a Witch needs to wander into the Land of Dreams, avoid Nightmares, and perform Astral Projection. 
+            Oh, and grow bark from their flesh.
+        """
+    }
     singleTarget {
         neoforge {
             metadata {

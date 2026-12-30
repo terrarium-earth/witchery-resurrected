@@ -34,6 +34,8 @@ class GuiImmortalObservationsBook(stack: ItemStack, private val hand: Interactio
 
     override fun render(guiGraphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
         super.render(guiGraphics, mouseX, mouseY, partialTick)
+
+        guiGraphics.setColor(1f, 1f, 1f, 1f)
         val xStart = (width - bookWidth) / 2 + 35
 
         when (page) {
@@ -43,15 +45,13 @@ class GuiImmortalObservationsBook(stack: ItemStack, private val hand: Interactio
                 guiGraphics.drawWordWrap(font, title, xStart, 32, WORD_WRAP, 0xAA0000)
                 guiGraphics.drawMultilineText(font, "${stack.descriptionId}.tip", xStart, font.lineHeight + offset + 26, WORD_WRAP, 0xAA0000)
             }
-            3 -> {
+            2 -> {
                 val baseHeight = 32
                 val offset = guiGraphics.drawMultilineText(font, "${stack.descriptionId}.page_$page", xStart, baseHeight, WORD_WRAP, 0xAA0000)
-                guiGraphics.setColor(1f, 1f, 1f, 1f)
-                guiGraphics.blitSprite(RITUAL_TEXTURE, xStart + 23, baseHeight + offset + 13, 64, 64)
+                guiGraphics.blitSprite(RITUAL_TEXTURE, xStart + 10, baseHeight + offset - 27, 96, 96)
             }
             13 -> {
-                guiGraphics.setColor(1f, 1f, 1f, 1f)
-                guiGraphics.blitSprite(CAGE_TEXTURE, xStart + 23, 64, 64, 64)
+                guiGraphics.blitSprite(CAGE_TEXTURE, xStart + 29, 116, 56, 56)
                 guiGraphics.drawMultilineText(font, "${stack.descriptionId}.page_$page", xStart, 32, WORD_WRAP, 0xAA0000)
             }
             else -> {

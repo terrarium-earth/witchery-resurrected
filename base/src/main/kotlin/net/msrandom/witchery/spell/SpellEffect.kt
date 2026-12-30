@@ -15,6 +15,7 @@ import net.msrandom.witchery.REGISTRIES
 import net.msrandom.witchery.WitcheryResurrected
 import net.msrandom.witchery.util.asTranslated
 import net.msrandom.witchery.util.allowedToSet
+import net.msrandom.witchery.util.asTipKey
 import net.msrandom.witchery.util.isBlockBreakable
 import net.msrandom.witchery.util.isAir
 import net.msrandom.witchery.util.makeDescriptionId
@@ -25,6 +26,9 @@ import kotlin.math.pow
 abstract class SpellEffect @JvmOverloads constructor(private val chargeCost: Int = 1, val isCurse: Boolean = false) {
     val descriptionId
         get() = makeDescriptionId("spell", REGISTRY.getKey(this)!!)
+
+    val infoKey
+        get() = descriptionId.asTipKey
 
     val description
         get() = descriptionId.asTranslated
