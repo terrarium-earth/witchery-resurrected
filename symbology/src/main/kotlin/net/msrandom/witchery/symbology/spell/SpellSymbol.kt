@@ -22,7 +22,7 @@ class SpellSymbol(
     private val internalLevel: Int,
     val strokes: StrokeArray,
     val isHidden: Boolean,
-    val extraConnection: Optional<BranchStroke>,
+    val extraConnection: Optional<MysticBranchDirection>,
 ) {
     // TODO Make json include actual level and change level codec to ExtraCodecs.POSITIVE_INT
     val level: Int
@@ -36,7 +36,7 @@ class SpellSymbol(
                 ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("level", 0).forGetter(SpellSymbol::internalLevel),
                 StrokeArray.CODEC.fieldOf("strokes").forGetter(SpellSymbol::strokes),
                 Codec.BOOL.optionalFieldOf("hidden", false).forGetter(SpellSymbol::isHidden),
-                BranchStroke.CODEC.optionalFieldOf("extra_connection").forGetter(SpellSymbol::extraConnection),
+                MysticBranchDirection.CODEC.optionalFieldOf("extra_connection").forGetter(SpellSymbol::extraConnection),
             ).apply(it, ::SpellSymbol)
         }
 
@@ -60,15 +60,15 @@ class SpellSymbol(
     }
 }
 
-data class StrokeArray(val array: ByteArray) : Iterable<BranchStroke> {
+data class StrokeArray(val array: ByteArray) : Iterable<MysticBranchDirection> {
     val isEmpty
         get() = array.isEmpty()
     val size
         get() = array.size
 
-    constructor(strokes: List<BranchStroke>) : this(strokes.map { it.ordinal.toByte() }.toByteArray())
+    constructor(strokes: List<MysticBranchDirection>) : this(strokes.map { it.ordinal.toByte() }.toByteArray())
 
-    operator fun get(index: Int) = BranchStroke.VALUES[array[index].toInt()]
+    operator fun get(index: Int) = MysticBranchDirection.VALUES[array[index].toInt()]
 
     fun matches(other: StrokeArray): Boolean {
         var thisIndex = 0
@@ -92,11 +92,11 @@ data class StrokeArray(val array: ByteArray) : Iterable<BranchStroke> {
         }
     }
 
-    override fun iterator() = object : Iterator<BranchStroke> {
+    override fun iterator() = object : Iterator<MysticBranchDirection> {
         val handle = array.iterator()
 
         override fun hasNext() = handle.hasNext()
-        override fun next() = BranchStroke.VALUES[handle.nextByte().toInt()]
+        override fun next() = MysticBranchDirection.VALUES[handle.nextByte().toInt()]
     }
 
     override fun hashCode(): Int {
@@ -111,7 +111,7 @@ data class StrokeArray(val array: ByteArray) : Iterable<BranchStroke> {
 
     companion object {
         @JvmField
-        val CODEC: Codec<StrokeArray> = BranchStroke.CODEC.listOf().xmap(::StrokeArray, StrokeArray::toList)
+        val CODEC: Codec<StrokeArray> = MysticBranchDirection.CODEC.listOf().xmap(::StrokeArray, StrokeArray::toList)
 
         @JvmField
         val STREAM_CODEC: StreamCodec<ByteBuf, StrokeArray> = NeoForgeStreamCodecs.lazy {
@@ -120,7 +120,7 @@ data class StrokeArray(val array: ByteArray) : Iterable<BranchStroke> {
     }
 }
 
-enum class BranchStroke(val x: Int, val y: Int) : StringRepresentable {
+enum class MysticBranchDirection(val x: Int, val y: Int) : StringRepresentable {
     UP(0, 1),
     DOWN(0, -1),
     RIGHT(-1, 0),
@@ -148,10 +148,10 @@ enum class BranchStroke(val x: Int, val y: Int) : StringRepresentable {
         val VALUES = entries.toTypedArray()
 
         @JvmField
-        val CODEC: Codec<BranchStroke> = StringRepresentable.fromValues(entries::toTypedArray)
+        val CODEC: Codec<MysticBranchDirection> = StringRepresentable.fromValues(entries::toTypedArray)
 
         @JvmStatic
-        fun byAngle(pitchDiff: Float, yawDiff: Float): BranchStroke? {
+        fun byAngle(pitchDiff: Float, yawDiff: Float): MysticBranchDirection? {
             if (abs(abs(pitchDiff) - abs(yawDiff)) < 0.01) {
                 return null
             }
