@@ -596,7 +596,7 @@ class EntityCovenWitch(type: EntityType<EntityCovenWitch>, world: Level) : Tamab
             .add(WitcherySpellEffects.rot, 15)
             .add(WitcherySpellEffects.reel, 10)
             .add(WitcherySpellEffects.hinder, 5)
-            .add(WitcherySpellEffects.irk, 5)
+            .add(WitcherySpellEffects.cloy, 5)
             .build()
 
         private fun Entity.poofAway() {

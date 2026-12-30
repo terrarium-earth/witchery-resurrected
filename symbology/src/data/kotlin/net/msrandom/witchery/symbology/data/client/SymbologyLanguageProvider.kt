@@ -1,5 +1,6 @@
 package net.msrandom.witchery.symbology.data.client
 
+import net.minecraft.ChatFormatting
 import net.msrandom.witchery.symbology.WitcherySymbology
 import net.minecraft.data.PackOutput
 import net.msrandom.witchery.data.client.lang
@@ -7,6 +8,7 @@ import net.msrandom.witchery.init.WitcherySpellEffects
 import net.msrandom.witchery.symbology.item.SymbologyItems
 import net.msrandom.witchery.symbology.spell.SymbologySpellEffects
 import net.neoforged.neoforge.common.data.LanguageProvider
+import org.openjdk.nashorn.internal.ir.Symbol
 
 class SymbologyLanguageProvider(output: PackOutput) : LanguageProvider(output, WitcherySymbology.MOD_ID, "en_us") {
     override fun addTranslations() {
@@ -14,13 +16,39 @@ class SymbologyLanguageProvider(output: PackOutput) : LanguageProvider(output, W
         add("witchery_symbology.knowledge.known_spells", "Knows: %s")
 
         lang(SymbologyItems.mysticBranch)
-        lang(SymbologyItems.symbologyBook)
+        add(SymbologyItems.symbologyBook, "${ChatFormatting.ITALIC}${ChatFormatting.BOLD}Witchcraft${ChatFormatting.RESET}${ChatFormatting.ITALIC}: Symbology")
 
         add("rite.witchery_symbology.mystic_branch_infusion", "Rite of Infusion")
         add("rite.witchery_symbology.mystic_branch_infusion.info", "Infuse a Mystic Branch. Perform at Night.")
 
-        lang(SymbologySpellEffects.pluck)
-        add("spell.witchery_sybmology..info", "")
+        for (effect in SymbologySpellEffects.entries) {
+            lang(effect)
+        }
 
+        add(SymbologySpellEffects.butcher.infoKey, "${ChatFormatting.DARK_RED}Infernal${ChatFormatting.RESET}: Death")
+        add(SymbologySpellEffects.combust.infoKey, "Start a fire")
+        add(SymbologySpellEffects.daze.infoKey, "Stun the target")
+        add(SymbologySpellEffects.dredge.infoKey, "Dig")
+        add(SymbologySpellEffects.ease.infoKey, "Minor Healing")
+        add(SymbologySpellEffects.foul.infoKey, "${ChatFormatting.DARK_RED}Infernal${ChatFormatting.RESET}: Desecrate (ground target)")
+        add(SymbologySpellEffects.immure.infoKey, "${ChatFormatting.DARK_RED}Infernal${ChatFormatting.RESET}: Mind control")
+        add(SymbologySpellEffects.light.infoKey, "Create Light.")
+        add(SymbologySpellEffects.maim.infoKey, "${ChatFormatting.DARK_RED}Infernal${ChatFormatting.RESET}: Maim the target")
+        add(SymbologySpellEffects.meliorate.infoKey, "Calm the skies")
+        add(SymbologySpellEffects.pluck.infoKey, "Pull a dropped item")
+        add(SymbologySpellEffects.sap.infoKey, "Dispel a Daze")
+        add(SymbologySpellEffects.seal.infoKey, "Lock a door")
+        add(SymbologySpellEffects.smother.infoKey, "Extinguish light")
+        add(SymbologySpellEffects.spout.infoKey, "Create water")
+        add(SymbologySpellEffects.temper.infoKey, "Strengthen a block")
+        add(SymbologySpellEffects.unseal.infoKey, "Open a locked door")
+        add(SymbologySpellEffects.ward.infoKey, "Shield (ground target)")
+
+        add(WitcherySpellEffects.cloy.infoKey, "Nauseate the target")
+        add(WitcherySpellEffects.deprive.infoKey, "Disarm the target")
+        add(WitcherySpellEffects.hinder.infoKey, "Slow the target")
+        add(WitcherySpellEffects.reel.infoKey, "Reel in the target")
+        add(WitcherySpellEffects.repel.infoKey, "Push away the target")
+        add(WitcherySpellEffects.rot.infoKey, "${ChatFormatting.BLUE}Soulfire${ChatFormatting.RESET}: Cause pain equivalent to your own")
     }
 }

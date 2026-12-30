@@ -7,7 +7,7 @@ import net.msrandom.witchery.spell.*
 
 object WitcherySpellEffects : ContentRegistrar<SpellEffect>(SpellEffect.REGISTRY, WitcheryResurrected.MOD_ID) {
     @JvmStatic
-    val irk by register("irk", ::CloySpellEffect)
+    val cloy by register("cloy", ::CloySpellEffect)
 
     @JvmStatic
     val deprive by register("deprive", ::DepriveSpellEffect)

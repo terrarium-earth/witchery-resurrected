@@ -1,15 +1,11 @@
 {
-  "level": 1,
   "strokes": [
-    "right",
     "right",
     "up",
     "left",
-    "left",
     "down",
     "down",
-    "right",
     "right"
   ],
-  "result": "witchery_symbology:rouse"
+  "result": "witchery_symbology:ease"
 }

@@ -13,7 +13,7 @@ import net.msrandom.witchery.util.checkPermissions
 import net.msrandom.witchery.util.findSourceOwner
 
 // TODO (release) rename to something starting with L
-class GleamSpellEffect : ProjectileSpellEffect() {
+class LightSpellEffect : ProjectileSpellEffect() {
     init {
         color = 0xFFFF3A
         size = 0.5f

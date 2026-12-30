@@ -542,7 +542,7 @@ class EntityLeonard(type: EntityType<EntityLeonard>, world: Level) : Monster(typ
                 .add(WitcherySpellEffects.deprive, 2)
                 .add(WitcherySpellEffects.repel, 2)
                 .add(WitcherySpellEffects.hinder, 2)
-                .add(WitcherySpellEffects.irk, 2)
+                .add(WitcherySpellEffects.cloy, 2)
                 .build()
     }
 }
