@@ -1,0 +1,37 @@
+{
+  "requirements": [
+    {
+      "type": "witchery:night",
+      "negate": true
+    }
+  ],
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "minecraft:stone_axe"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery:quicklime"
+        }
+      }
+    ],
+    "power": 3000
+  },
+  "circles": [
+    {
+      "glyph": "witchery:ritual_circle_glyph",
+      "size": 1
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery:portable_sky_wrath",
+    "next": "witchery:portable_total_eclipse"
+  },
+  "result": {
+    "type": "witchery:total_eclipse"
+  },
+  "group": "witchery:nature"
+}

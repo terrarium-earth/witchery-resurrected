@@ -1,0 +1,59 @@
+{
+  "requirements": [
+    {
+      "type": "witchery:night"
+    }
+  ],
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery:bound_taglock_kit"
+        },
+        "identifier": "target"
+      },
+      {
+        "ingredient": {
+          "item": "witchery:exhale_of_the_horned_one"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_werewolves:hellhound_head"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_werewolves:wolfsbane"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:diamond"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery:brew_of_the_grotesque"
+        }
+      }
+    ],
+    "power": 10000
+  },
+  "circles": [
+    {
+      "glyph": "witchery:infernal_circle_glyph",
+      "size": 2
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery:overheating_curse",
+    "next": "witchery:misfortune_curse_removal"
+  },
+  "result": {
+    "type": "witchery_werewolves:wolf_curse",
+    "target": "target",
+    "remove": false
+  },
+  "group": "witchery:curse"
+}

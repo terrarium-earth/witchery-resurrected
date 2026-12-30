@@ -1,0 +1,31 @@
+{
+  "values": {
+    "witchery_mutations:owlets_wing": {
+      "type": "witchery_brewing:potion_effect",
+      "capacity_required": 2,
+      "potion": "witchery_mutations:bodega",
+      "power_limit": -1,
+      "level_group": 2
+    },
+    "ochre_froglight": {
+      "type": "witchery_brewing:potion_effect",
+      "capacity_required": 5,
+      "potion": "witchery:poison_frogs",
+      "power_limit": -1
+    },
+    "verdant_froglight": {
+      "type": "witchery_brewing:potion_effect",
+      "capacity_required": 5,
+      "potion": "witchery:cold_poison_frogs",
+      "power_limit": -1,
+      "hidden": true
+    },
+    "pearlescent_froglight": {
+      "type": "witchery_brewing:potion_effect",
+      "capacity_required": 5,
+      "potion": "witchery:warm_poison_frogs",
+      "power_limit": -1,
+      "hidden": true
+    }
+  }
+}

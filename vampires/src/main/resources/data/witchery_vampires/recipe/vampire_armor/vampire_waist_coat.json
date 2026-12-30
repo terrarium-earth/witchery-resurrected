@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "# #",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "witchery_vampires:woven_cruor"
+    }
+  },
+  "result": {
+    "id": "witchery_vampires:vampire_waist_coat"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#lh",
+    "lsl",
+    "l l"
+  ],
+  "key": {
+    "s": {
+      "item": "witchery_dreams:golden_thread"
+    },
+    "#": {
+      "item": "witchery_mutations:parasytic_louse"
+    },
+    "h": {
+      "item": "witchery_dreams:mellifluous_hunger"
+    },
+    "l": {
+      "item": "witchery:impregnated_leather"
+    }
+  },
+  "result": {
+    "id": "witchery_dreams:biting_belt"
+  }
+}

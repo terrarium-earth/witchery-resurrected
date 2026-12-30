@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "lsl",
+    "l#l",
+    "dod"
+  ],
+  "key": {
+    "s": {
+      "item": "witchery_dreams:golden_thread"
+    },
+    "#": {
+      "item": "witchery:frozen_heart"
+    },
+    "d": {
+      "item": "witchery:diamond_vapor"
+    },
+    "l": {
+      "item": "witchery:impregnated_leather"
+    },
+    "o": {
+      "item": "witchery:odor_of_purity"
+    }
+  },
+  "result": {
+    "id": "witchery:icy_slippers"
+  }
+}

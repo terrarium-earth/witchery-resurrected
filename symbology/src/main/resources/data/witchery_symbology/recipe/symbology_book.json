@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " c ",
+    "a#b",
+    "   "
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:book"
+    },
+    "a": {
+      "item": "minecraft:ink_sac"
+    },
+    "b": {
+      "item": "minecraft:feather"
+    },
+    "c": {
+      "item": "witchery:ent_twig"
+    }
+  },
+  "result": {
+    "id": "witchery_symbology:symbology_book"
+  }
+}

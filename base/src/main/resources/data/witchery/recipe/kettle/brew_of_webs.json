@@ -1,0 +1,28 @@
+{
+  "type": "witchery:kettle",
+  "hat_bonus": 1,
+  "ingredients": [
+    {
+      "item": "minecraft:cobweb"
+    },
+    {
+      "item": "minecraft:red_mushroom"
+    },
+    {
+      "item": "witchery:wool_of_bat"
+    },
+    {
+      "item": "minecraft:dandelion"
+    },
+    {
+      "item": "witchery:whiff_of_magic"
+    },
+    {
+      "item": "witchery:belladonna_flower"
+    }
+  ],
+  "result": {
+    "id": "witchery:brew_of_webs",
+    "count": 3
+  }
+}

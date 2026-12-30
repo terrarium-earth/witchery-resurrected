@@ -1,0 +1,7 @@
+{
+  "parent": "block/door_top_right",
+  "textures": {
+    "bottom": "witchery_brewing:block/ice_door_bottom",
+    "top": "witchery_brewing:block/ice_door_top"
+  }
+}

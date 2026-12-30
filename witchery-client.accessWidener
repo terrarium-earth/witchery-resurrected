@@ -1,0 +1,33 @@
+accessWidener v2 named
+
+accessible field net/minecraft/client/renderer/entity/EntityRenderDispatcher renderers Ljava/util/Map;
+accessible field net/minecraft/client/renderer/entity/EntityRenderDispatcher playerRenderers Ljava/util/Map;
+
+accessible method net/minecraft/client/renderer/block/model/ItemModelGenerator processFrames (ILjava/lang/String;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)Ljava/util/List;
+
+accessible field net/minecraft/client/gui/screens/recipebook/RecipeBookComponent recipeBookPage Lnet/minecraft/client/gui/screens/recipebook/RecipeBookPage;
+
+accessible field net/minecraft/client/model/WolfModel head Lnet/minecraft/client/model/geom/ModelPart;
+
+accessible method net/minecraft/world/entity/LivingEntity setLivingEntityFlag (IZ)V
+
+accessible class net/minecraft/client/renderer/RenderType$CompositeRenderType
+
+accessible field net/minecraft/client/renderer/RenderStateShard NO_LIGHTMAP Lnet/minecraft/client/renderer/RenderStateShard$LightmapStateShard;
+accessible field net/minecraft/client/renderer/RenderStateShard BLOCK_SHEET Lnet/minecraft/client/renderer/RenderStateShard$TextureStateShard;
+accessible field net/minecraft/client/renderer/RenderStateShard TRANSLUCENT_TRANSPARENCY Lnet/minecraft/client/renderer/RenderStateShard$TransparencyStateShard;
+
+accessible field net/minecraft/client/gui/screens/inventory/FurnaceScreen LIT_PROGRESS_SPRITE Lnet/minecraft/resources/ResourceLocation;
+accessible field net/minecraft/client/gui/screens/inventory/FurnaceScreen BURN_PROGRESS_SPRITE Lnet/minecraft/resources/ResourceLocation;
+
+mutable field net/minecraft/world/entity/LivingEntity walkAnimation Lnet/minecraft/world/entity/WalkAnimationState;
+accessible field net/minecraft/world/entity/WalkAnimationState position F
+accessible method net/minecraft/world/entity/Entity setLevel (Lnet/minecraft/world/level/Level;)V
+
+accessible field net/minecraft/client/RecipeBookCategories itemIconsSupplier Ljava/util/function/Supplier;
+mutable field net/minecraft/client/RecipeBookCategories itemIconsSupplier Ljava/util/function/Supplier;
+
+accessible field net/minecraft/client/renderer/entity/PigRenderer PIG_LOCATION Lnet/minecraft/resources/ResourceLocation;
+
+# TODO This shouldn't be needed
+accessible field net/minecraft/client/gui/components/Button DEFAULT_NARRATION Lnet/minecraft/client/gui/components/Button$CreateNarration;

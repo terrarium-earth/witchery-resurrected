@@ -1,0 +1,59 @@
+{
+  "requirements": [
+    {
+      "type": "witchery:night"
+    }
+  ],
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery:attuned_stone"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:bone"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:rotten_flesh"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery:wood_ash"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:iron_sword"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery:spectral_dust"
+        }
+      }
+    ],
+    "power": 1000
+  },
+  "circles": [
+    {
+      "glyph": "witchery:ritual_circle_glyph",
+      "size": 1
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery:sky_broom_infusion",
+    "next": "witchery:blight_curse"
+  },
+  "result": {
+    "type": "witchery:item_summoning",
+    "stack": {
+      "id": "witchery_dreams:necromantic_stone"
+    }
+  },
+  "group": "witchery:curse"
+}

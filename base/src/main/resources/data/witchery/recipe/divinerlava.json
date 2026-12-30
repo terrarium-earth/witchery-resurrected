@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " a ",
+    " x ",
+    "a a"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:blaze_rod"
+    },
+    "x": {
+      "item": "witchery:water_diviner"
+    }
+  },
+  "result": {
+    "id": "witchery:lava_diviner"
+  }
+}

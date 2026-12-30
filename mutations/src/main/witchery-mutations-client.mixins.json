@@ -1,0 +1,8 @@
+{
+  "compatibilityLevel": "JAVA_21",
+  "package": "net.msrandom.witchery.mutations.client.mixin",
+  "required": true,
+  "client": [
+    "PlayerRendererMixin"
+  ]
+}

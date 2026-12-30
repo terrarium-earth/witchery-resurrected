@@ -1,0 +1,7 @@
+{
+  "parent": "witchery:block/trent_effigy",
+  "textures": {
+    "all": "witchery:block/spectral_trent_effigy",
+    "particle": "witchery:block/trent_effigy"
+  }
+}

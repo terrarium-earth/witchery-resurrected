@@ -1,0 +1,12 @@
+{
+  "type": "witchery_dreams:spinning_wheel",
+  "fiber": {
+    "ingredient": {
+      "item": "minecraft:string"
+    },
+    "count": 8
+  },
+  "result": {
+    "id": "minecraft:cobweb"
+  }
+}

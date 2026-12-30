@@ -1,0 +1,7 @@
+{
+  "parent": "block/ladder",
+  "textures": {
+    "texture": "witchery_vampires:block/garlic_garland/bottom",
+    "particle": "witchery_vampires:block/garlic_garland/bottom"
+  }
+}

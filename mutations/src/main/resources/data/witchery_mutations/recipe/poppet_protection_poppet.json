@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "gfg",
+    "e#e",
+    "glg"
+  ],
+  "key": {
+    "#": {
+      "item": "witchery:voodoo_protection_poppet"
+    },
+    "e": {
+      "item": "witchery:ender_dew"
+    },
+    "f": {
+      "item": "witchery_mutations:eye_of_newt"
+    },
+    "g": {
+      "item": "minecraft:gold_nugget"
+    },
+    "l": {
+      "item": "witchery:drop_of_luck"
+    }
+  },
+  "result": {
+    "id": "witchery:poppet_protection_poppet"
+  }
+}

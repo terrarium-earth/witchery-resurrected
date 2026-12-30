@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "b#b",
+    "dse",
+    "btb"
+  ],
+  "key": {
+    "b": {
+      "item": "minecraft:blaze_powder"
+    },
+    "#": {
+      "item": "witchery:polynesia_charm"
+    },
+    "s": {
+      "item": "minecraft:skeleton_skull"
+    },
+    "d": {
+      "item": "witchery:demon_heart"
+    },
+    "t": {
+      "item": "witchery:tongue_of_dog"
+    },
+    "e": {
+      "item": "witchery:refined_evil"
+    }
+  },
+  "result": {
+    "id": "witchery:devils_tongue_charm"
+  }
+}

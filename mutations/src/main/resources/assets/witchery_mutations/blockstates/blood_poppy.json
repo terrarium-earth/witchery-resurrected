@@ -1,0 +1,10 @@
+{
+    "variants": {
+      "full=false": {
+        "model": "witchery_mutations:block/blood_poppy"
+      },
+      "full=true": {
+        "model": "witchery_mutations:block/blood_poppy_full"
+      }
+    }
+}

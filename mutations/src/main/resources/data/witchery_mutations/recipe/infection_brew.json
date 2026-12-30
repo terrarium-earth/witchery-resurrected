@@ -1,0 +1,27 @@
+{
+  "type": "witchery:kettle",
+  "ingredients": [
+    {
+      "item": "witchery_mutations:eye_of_newt"
+    },
+    {
+      "item": "witchery:creeper_heart"
+    },
+    {
+      "item": "witchery:wormy_apple"
+    },
+    {
+      "item": "witchery:belladonna_flower"
+    },
+    {
+      "item": "minecraft:rotten_flesh"
+    },
+    {
+      "item": "witchery:mutandis"
+    }
+  ],
+  "result": {
+    "id": "witchery_mutations:brew_of_infection",
+    "count": 3
+  }
+}

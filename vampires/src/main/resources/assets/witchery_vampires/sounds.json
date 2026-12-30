@@ -1,0 +1,51 @@
+{
+  "entity.vampire.hypnosis": {
+    "sounds": [
+      "witchery_vampires:entity/vampire/hypnosis"
+    ]
+  },
+  "entity.vampire.drink": {
+    "sounds": [
+      "witchery:random/blood"
+    ]
+  },
+  "entity.vampire.staked": {
+    "sounds": [
+      "witchery:random/blood"
+    ]
+  },
+  "entity.vampire.poof": {
+    "sounds": [
+      "witchery:random/poof"
+    ]
+  },
+  "entity.lilith.death": {
+    "sounds": [
+      "witchery_vampires:entity/lilith/death"
+    ]
+  },
+  "entity.lilith.ambient": {
+    "sounds": [
+      "witchery_vampires:entity/lilith/ambient1",
+      "witchery_vampires:entity/lilith/ambient2",
+      "witchery_vampires:entity/lilith/ambient3",
+      "witchery_vampires:entity/lilith/ambient4",
+      "witchery_vampires:entity/lilith/ambient5"
+    ]
+  },
+  "entity.lilith.hurt": {
+    "sounds": [
+      "witchery_vampires:entity/lilith/hurt"
+    ]
+  },
+  "item.cane_sword.draw": {
+    "sounds": [
+      "witchery_vampires:item/cane_sword/draw"
+    ]
+  },
+  "item.cane_sword.sheathe": {
+    "sounds": [
+      "witchery_vampires:item/cane_sword/sheathe"
+    ]
+  }
+}

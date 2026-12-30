@@ -1,0 +1,6 @@
+{
+  "parent": "block/crop",
+  "textures": {
+    "crop": "witchery_dreams:block/minedrake_stage0"
+  }
+}

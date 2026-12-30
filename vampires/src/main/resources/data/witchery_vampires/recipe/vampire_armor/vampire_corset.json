@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "# #",
+    "#l#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "witchery_vampires:woven_cruor"
+    },
+    "l": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "id": "witchery_vampires:vampire_corset"
+  }
+}

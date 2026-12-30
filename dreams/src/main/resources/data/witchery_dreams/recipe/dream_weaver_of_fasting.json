@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "dxe",
+    "bab",
+    "cfc"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:item_frame"
+    },
+    "b": {
+      "item": "witchery_dreams:fanciful_thread"
+    },
+    "c": {
+      "item": "minecraft:feather"
+    },
+    "d": {
+      "type": "neoforge:components",
+      "items": "minecraft:splash_potion",
+      "components": {
+        "potion_contents": "minecraft:long_poison"
+      }
+    },
+    "e": {
+      "item": "witchery_dreams:mellifluous_hunger"
+    },
+    "f": {
+      "item": "witchery_dreams:tormented_twine"
+    },
+    "x": {
+      "item": "witchery:diamond_vapor"
+    }
+  },
+  "result": {
+    "id": "witchery_dreams:dream_weaver_of_fasting"
+  }
+}

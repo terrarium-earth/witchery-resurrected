@@ -1,0 +1,53 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery:bound_taglock_kit"
+        },
+        "identifier": "target"
+      },
+      {
+        "ingredient": {
+          "item": "witchery:breath_of_the_goddess"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_werewolves:silver_sword",
+          "data": 32767
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_vampires:garlic"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:diamond"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery:love_brew"
+        }
+      }
+    ],
+    "power": 10000
+  },
+  "circles": [
+    {
+      "glyph": "witchery:ritual_circle_glyph",
+      "size": 1
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery:overheating_curse_removal"
+  },
+  "result": {
+    "type": "witchery_vampires:vampirism_curse_removal",
+    "target": "target"
+  },
+  "group": "witchery:curse"
+}

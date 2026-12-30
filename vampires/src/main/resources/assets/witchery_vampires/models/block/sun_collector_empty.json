@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "witchery_vampires:block/sun_collector_empty"
+  },
+  "render_type": "minecraft:cutout"
+}

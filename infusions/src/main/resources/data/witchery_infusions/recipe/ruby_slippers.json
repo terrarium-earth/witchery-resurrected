@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aba",
+    " s ",
+    "aba"
+  ],
+  "key": {
+    "a": {
+      "item": "witchery:attuned_stone"
+    },
+    "b": {
+      "item": "witchery:demonic_blood"
+    },
+    "s": {
+      "item": "witchery_infusions:seeping_shoes"
+    }
+  },
+  "result": {
+    "id": "witchery_infusions:ruby_slippers"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "witchery_dreams"
+      }
+    }
+  ]
+}

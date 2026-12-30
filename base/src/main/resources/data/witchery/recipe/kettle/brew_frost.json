@@ -1,0 +1,29 @@
+{
+  "type": "witchery:kettle",
+  "hat_bonus": 1,
+  "power_required": 1000,
+  "ingredients": [
+    {
+      "item": "witchery:icy_needle"
+    },
+    {
+      "item": "minecraft:snowball"
+    },
+    {
+      "item": "witchery:water_artichoke_globe"
+    },
+    {
+      "item": "minecraft:glistering_melon_slice"
+    },
+    {
+      "item": "minecraft:red_mushroom"
+    },
+    {
+      "item": "witchery:odor_of_purity"
+    }
+  ],
+  "result": {
+    "id": "witchery:brew_of_frost",
+    "count": 3
+  }
+}

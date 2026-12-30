@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " l ",
+    "sls",
+    "lgl"
+  ],
+  "key": {
+    "s": {
+      "item": "witchery_dreams:golden_thread"
+    },
+    "g": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "l": {
+      "item": "witchery:impregnated_leather"
+    }
+  },
+  "result": {
+    "id": "witchery:witches_hat"
+  }
+}

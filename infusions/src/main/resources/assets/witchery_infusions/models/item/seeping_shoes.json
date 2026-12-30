@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "witchery_infusions:item/seeping_shoes",
+    "layer1": "witchery_infusions:item/seeping_shoes_overlay"
+  }
+}

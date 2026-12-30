@@ -1,0 +1,28 @@
+{
+  "type": "witchery:kettle",
+  "hat_bonus": 1,
+  "ingredients": [
+    {
+      "item": "witchery_dreams:mellifluous_hunger"
+    },
+    {
+      "item": "minecraft:rotten_flesh"
+    },
+    {
+      "item": "witchery:belladonna_flower"
+    },
+    {
+      "item": "witchery:ember_moss"
+    },
+    {
+      "item": "minecraft:poisonous_potato"
+    },
+    {
+      "item": "minecraft:spider_eye"
+    }
+  ],
+  "result": {
+    "id": "witchery_dreams:brew_of_wasting",
+    "count": 3
+  }
+}

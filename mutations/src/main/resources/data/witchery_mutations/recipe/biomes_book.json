@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "acn",
+    "i#f",
+    "mos"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:book"
+    },
+    "i": {
+      "item": "minecraft:ink_sac"
+    },
+    "f": {
+      "item": "minecraft:feather"
+    },
+    "c": {
+      "item": "minecraft:jungle_sapling"
+    },
+    "o": {
+      "item": "minecraft:obsidian"
+    },
+    "n": {
+      "item": "witchery:icy_needle"
+    },
+    "m": {
+      "item": "minecraft:red_mushroom"
+    },
+    "s": {
+      "item": "minecraft:slime_ball"
+    },
+    "a": {
+      "item": "witchery:water_artichoke_globe"
+    }
+  },
+  "result": {
+    "id": "witchery:biomes_book"
+  }
+}

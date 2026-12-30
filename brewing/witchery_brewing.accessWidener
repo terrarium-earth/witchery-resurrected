@@ -1,0 +1,4 @@
+accessWidener v2 named
+
+accessible field net/minecraft/client/renderer/entity/ItemRenderer TRIDENT_MODEL Lnet/minecraft/client/resources/model/ModelResourceLocation;
+accessible field net/minecraft/client/renderer/entity/ItemRenderer SPYGLASS_MODEL Lnet/minecraft/client/resources/model/ModelResourceLocation;

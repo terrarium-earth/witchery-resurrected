@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "dwd",
+    "w#w",
+    "dsd"
+  ],
+  "key": {
+    "#": {
+      "item": "witchery:hunter_boots"
+    },
+    "s": {
+      "item": "minecraft:string"
+    },
+    "w": {
+      "item": "witchery_werewolves:wolfsbane"
+    },
+    "d": [
+      {
+        "tag": "witchery:silver_deposit"
+      },
+      {
+        "item": "witchery_werewolves:silver_deposits"
+      }
+    ]
+  },
+  "result": {
+    "id": "witchery_werewolves:silvered_hunter_boots"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "witchery_hunters"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " a ",
+    "b#b",
+    " a "
+  ],
+  "key": {
+    "a": {
+      "item": "witchery:ember_moss"
+    },
+    "b": {
+      "item": "witchery:wool_of_bat"
+    },
+    "#": {
+      "item": "witchery:poppet"
+    }
+  },
+  "result": {
+    "id": "witchery:fire_protection_poppet"
+  }
+}

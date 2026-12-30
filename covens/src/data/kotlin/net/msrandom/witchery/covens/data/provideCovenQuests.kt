@@ -1,0 +1,147 @@
+package net.msrandom.witchery.covens.data
+
+import net.msrandom.witchery.covens.WitcheryCovens
+import net.minecraft.core.HolderSet
+import net.minecraft.core.Registry
+import net.minecraft.data.worldgen.BootstrapContext
+import net.minecraft.nbt.CompoundTag
+import net.minecraft.nbt.ListTag
+import net.minecraft.nbt.NbtOps
+import net.minecraft.resources.RegistryOps
+import net.minecraft.resources.ResourceKey
+import net.minecraft.util.random.SimpleWeightedRandomList
+import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.EquipmentSlot
+import net.minecraft.world.item.Item
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
+import net.minecraft.world.item.component.CustomData
+import net.minecraft.world.item.crafting.Ingredient
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue
+import net.msrandom.witchery.covens.entity.*
+import net.msrandom.witchery.init.WitcheryBlocks
+import net.msrandom.witchery.init.data.rites.WitcheryCurses
+import net.msrandom.witchery.init.items.*
+import net.msrandom.witchery.rite.curse.Curse
+import net.msrandom.witchery.symbology.item.SymbologyItems
+import java.util.*
+
+fun provideCovenQuests(context: BootstrapContext<CovenQuest>) {
+    fun register(name: String, quest: CovenQuest) =
+        context.register(ResourceKey.create(CovenQuest.REGISTRY, WitcheryCovens.identifier(name)), quest)
+
+    fun register(name: String, item: Item, count: Int, level: Int, betrayalChance: Float) =
+        register(
+            name,
+            FetchItemCovenQuest(
+                Ingredient.of(item),
+                count,
+                level,
+                false,
+                ConstantValue.exactly(betrayalChance),
+                Optional.empty(),
+            ),
+        )
+
+    register(
+        "seer_stone",
+        FetchItemCovenQuest(Ingredient.of(WitcheryCovens.seerStone), 2, 0, true, ConstantValue.exactly(0f), Optional.empty())
+    ) // todo (release) take only one
+
+    register("bone", Items.BONE, 30, 1, 0f)
+    register("mandrake_root", WitcheryIngredientItems.MANDRAKE_ROOT, 5, 1, 0f)
+    register("belladonna", WitcheryIngredientItems.BELLADONNA, 5, 1, 0f)
+    register("tongue_of_dog", WitcheryIngredientItems.DOG_TONGUE, 5, 1, 0f)
+    register("wool_of_bat", WitcheryIngredientItems.BAT_WOOL, 5, 1, 0f)
+
+    register(
+        "spider",
+        FightPetCovenQuest(EntityType.SPIDER, emptyMap(), 1, false, ConstantValue.exactly(0f), Optional.empty())
+    )
+
+    register(
+        "zombie",
+        FightPetCovenQuest(
+            EntityType.ZOMBIE,
+            mapOf(EquipmentSlot.HEAD to ItemStack(Items.SKELETON_SKULL)),
+            1,
+            false,
+            ConstantValue.exactly(0f),
+            Optional.empty(),
+        )
+    )
+
+    register("spectral_dust", WitcheryGeneralItems.spectralDust, 5, 2, 0.01f)
+    register("breath_of_the_goddess", WitcheryFumeItems.GODDESS_BREATH, 5, 2, 0.01f)
+    register("exhale_of_the_horned_one", WitcheryFumeItems.HORNED_ONE_EXHALE, 5, 2, 0.01f)
+    register("odor_of_purity", WitcheryFumeItems.PURITY_ODOR, 5, 2, 0.01f)
+    register("whiff_of_magic", WitcheryFumeItems.MAGIC_WHIFF, 5, 2, 0.01f)
+    register("mutandis_extremis", WitcheryIngredientItems.mutandisExtremis, 4, 2, 0.01f)
+
+    register("demon_heart", WitcheryBlocks.DEMON_HEART.asItem(), 1, 3, 0.2f)
+    register("brew_of_the_grotesque", WitcheryBrewItems.GROTESQUE_BREW, 5, 3, 0.1f)
+    register("witch_robes", WitcheryEquipmentItems.WITCH_ROBES, 1, 3, 0.03f)
+    //register("brew_of_sleeping", WitcheryEquipmentItems.WITCH_ROBES, 1, 3, 0.03f)
+
+    val registryOps = RegistryOps.create(NbtOps.INSTANCE, object : RegistryOps.RegistryInfoLookup {
+        override fun <T> lookup(registryKey: ResourceKey<out Registry<out T>>) =
+            context.registryLookup(registryKey).map(RegistryOps.RegistryInfo<T>::fromRegistryLookup)
+    })
+
+    register(
+        "mystic_branch", FetchItemCovenQuest(
+            Ingredient.of(SymbologyItems.mysticBranch),
+            1,
+            3,
+            false,
+            ConstantValue.exactly(0.03f), Optional.of(
+                SetCustomDataCovenBetrayal(
+                    CustomData.of(CompoundTag().apply {
+                        put("HandItems", ListTag().apply {
+                            add(ItemStack.CODEC.encodeStart(registryOps, ItemStack(SymbologyItems.mysticBranch)).orThrow)
+                        })
+                    })
+                )
+            )
+        )
+    )
+    //register("eye_of_newt", WitcheryEquipmentItems.WITCH_ROBES, 1, 3, 0.03f)
+    // register("owlets_wing", WitcheryEquipmentItems.WITCH_ROBES, 1, 3, 0.03f)
+    // register("necromantic_stone", WitcheryEquipmentItems.WITCH_ROBES, 1, 3, 0.05f)
+
+    val taglockKitBetrayalCurses = SimpleWeightedRandomList
+        .builder<HolderSet<Curse>>()
+        .add(
+            HolderSet.direct(
+                WitcheryCurses.holder(WitcheryCurses::insanity),
+                WitcheryCurses.holder(WitcheryCurses::sinking)
+            ), 6
+        )
+        .add(HolderSet.direct(WitcheryCurses.holder(WitcheryCurses::misfortune)), 5)
+        .add(HolderSet.direct(WitcheryCurses.holder(WitcheryCurses::overheating)), 1)
+        .build()
+
+    register(
+        "bound_taglock_kit",
+        FetchItemCovenQuest(
+            Ingredient.of(WitcheryGeneralItems.BOUND_TAGLOCK_KIT),
+            8,
+            3,
+            false,
+            ConstantValue.exactly(0.3f),
+            Optional.of(CursePlayerBetrayalAction(taglockKitBetrayalCurses)),
+        )
+    )
+
+    // imp contract, necromantic stone
+
+    register("drop_of_luck", WitcheryFumeItems.LUCK_DROP, 2, 4, 0.05f)
+    // filled spectral stone, unused mirror, bark belt, goblin statue
+
+    register("spear_of_the_huntsman", WitcheryGeneralItems.spearOfTheHuntsman, 1, 5, 0f)
+    register("nether_star", Items.NETHER_STAR, 1, 5, 0f)
+    register("end_crystal", Items.END_CRYSTAL, 1, 5, 0f)
+    // baba yaga's hat
+    // death's hand or armor
+    // max level vampire blood or lilith's blood
+}

@@ -1,0 +1,9 @@
+{
+  "compatibilityLevel": "JAVA_21",
+  "package": "net.msrandom.witchery.vampires.mixin",
+  "required": true,
+  "mixins": [
+    "EntityMixin",
+    "VibrationSystemTickerMixin"
+  ]
+}

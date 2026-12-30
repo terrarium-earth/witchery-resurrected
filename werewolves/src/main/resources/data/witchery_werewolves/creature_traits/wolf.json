@@ -1,0 +1,8 @@
+{
+  "type": "witchery:player_form",
+  "form": "witchery_werewolves:wolf",
+  "traits": [
+    "witchery:monsterous",
+    "witchery:no_armor"
+  ]
+}

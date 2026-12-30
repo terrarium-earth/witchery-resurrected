@@ -1,0 +1,102 @@
+{
+    "parent": "block/block",
+    "texture_size": [32, 32],
+    "elements": [
+        {
+            "name": "stand",
+            "from": [7, 0, 7],
+            "to": [9, 10, 9],
+            "rotation": {"angle": 0, "axis": "y", "origin": [15, 8, 15]},
+            "faces": {
+                "north": {"uv": [0, 6, 1, 11], "texture": "#all"},
+                "east": {"uv": [0, 6, 1, 11], "texture": "#all"},
+                "south": {"uv": [0, 6, 1, 11], "texture": "#all"},
+                "west": {"uv": [0, 6, 1, 11], "texture": "#all"},
+                "up": {"uv": [3, 6, 4, 7], "texture": "#all"},
+                "down": {"uv": [3.5, 6, 4.5, 7], "texture": "#all"}
+            }
+        },
+        {
+            "name": "arms",
+            "from": [0.5, 10, 7],
+            "to": [15.5, 11, 9],
+            "rotation": {"angle": 0, "axis": "y", "origin": [15.5, 18, 15]},
+            "faces": {
+                "north": {"uv": [0.5, 11, 8, 11.5], "texture": "#all"},
+                "east": {"uv": [0, 6.5, 1, 7], "texture": "#all"},
+                "south": {"uv": [0, 7, 7.5, 7.5], "texture": "#all"},
+                "west": {"uv": [0, 6.5, 1, 7], "texture": "#all"},
+                "up": {"uv": [0.5, 6.5, 8, 7.5], "texture": "#all"},
+                "down": {"uv": [0.5, 6.5, 8, 7.5], "texture": "#all"}
+            }
+        },
+        {
+            "name": "head",
+            "from": [5, 11, 5],
+            "to": [11, 17, 11],
+            "rotation": {"angle": 0, "axis": "y", "origin": [15, 21, 17]},
+            "faces": {
+                "north": {"uv": [3, 0, 6, 3], "texture": "#all"},
+                "east": {"uv": [3, 0, 6, 3], "texture": "#all"},
+                "south": {"uv": [0, 0, 3, 3], "texture": "#all"},
+                "west": {"uv": [3, 0, 6, 3], "texture": "#all"},
+                "up": {"uv": [0, 3, 3, 6], "texture": "#all"},
+                "down": {"uv": [3, 3, 6, 6], "texture": "#all"}
+            }
+        },
+        {
+            "name": "top_cloth",
+            "from": [1.5, 11.4, 6.5],
+            "to": [14.5, 11.4, 9.5],
+            "rotation": {"angle": 0, "axis": "y", "origin": [21, 19.3, 15]},
+            "faces": {
+                "north": {"uv": [0, 14, 14, 16], "texture": "#all", "tintindex": 0},
+                "east": {"uv": [12, 8.5, 13, 8.5], "texture": "#all", "tintindex": 0},
+                "south": {"uv": [0, 14, 14, 16], "texture": "#all", "tintindex": 0},
+                "west": {"uv": [0.5, 14, 14.5, 16], "texture": "#all", "tintindex": 0},
+                "up": {"uv": [6, 0, 12.5, 1.5], "texture": "#all", "tintindex": 0},
+                "down": {"uv": [6, 0, 12.5, 1.5], "texture": "#all", "tintindex": 0}
+            }
+        },
+        {
+            "name": "back_cloth",
+            "from": [1.5, 1.4, 6.55],
+            "to": [14.5, 11.4, 6.55],
+            "rotation": {"angle": 0, "axis": "y", "origin": [8.5, 18.3, 14.95]},
+            "faces": {
+                "north": {"uv": [6.5, 0, 13, 5], "texture": "#all", "tintindex": 0},
+                "east": {"uv": [0, 3, 13, 13], "texture": "#missing"},
+                "south": {"uv": [8, 6, 14.5, 11], "texture": "#all", "tintindex": 0},
+                "west": {"uv": [0, 3, 13, 13], "texture": "#missing"},
+                "up": {"uv": [0, 3, 13, 13], "texture": "#missing"},
+                "down": {"uv": [0, 3, 13, 13], "texture": "#missing"}
+            }
+        },
+        {
+            "name": "front_cloth",
+            "from": [1.5, 1.4, 9.5],
+            "to": [14.5, 11.4, 9.5],
+            "rotation": {"angle": 0, "axis": "y", "origin": [8.5, 18.3, 17]},
+            "faces": {
+                "north": {"uv": [8.5, 6, 15, 11], "texture": "#all", "tintindex": 0},
+                "east": {"uv": [0, 0, 16, 16], "texture": "#missing"},
+                "south": {"uv": [6, 0, 12.5, 5], "texture": "#all", "tintindex": 0},
+                "west": {"uv": [0, 0, 16, 16], "texture": "#missing"},
+                "up": {"uv": [0, 0, 16, 16], "texture": "#missing"},
+                "down": {"uv": [0, 0, 16, 16], "texture": "#missing"}
+            }
+        }
+    ],
+    "display": {
+        "head": {
+            "translation": [0, 14.25, 0]
+        }
+    },
+    "groups": [0, 1, 2,
+        {
+            "name": "cloth",
+            "origin": [8, 8, 8],
+            "children": [3, 4, 5]
+        }
+    ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "# #",
+    "# #",
+    "n n"
+  ],
+  "key": {
+    "#": {
+      "item": "witchery_vampires:woven_cruor"
+    },
+    "n": {
+      "item": "minecraft:gold_nugget"
+    }
+  },
+  "result": {
+    "id": "witchery_vampires:vampire_heels"
+  }
+}

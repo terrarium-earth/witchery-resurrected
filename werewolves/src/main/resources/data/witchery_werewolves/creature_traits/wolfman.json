@@ -1,0 +1,31 @@
+[
+  {
+    "type": "witchery:player_form",
+    "form": "witchery_werewolves:wolfman",
+    "traits": [
+      "witchery:monsterous",
+      "witchery:no_armor"
+    ]
+  },
+  {
+    "type": "witchery:entity_type",
+    "entity_type": "witchery_werewolves:werewolf",
+    "traits": [
+      "witchery:monsterous"
+    ]
+  },
+  {
+    "type": "witchery:entity_type",
+    "entity_type": "huntersdream:werewolf",
+    "traits": [
+      "witchery:monsterous"
+    ]
+  },
+  {
+    "type": "witchery:entity_type",
+    "entity_type": "howlingmoon:entitywerewolf",
+    "traits": [
+      "witchery:monsterous"
+    ]
+  }
+]

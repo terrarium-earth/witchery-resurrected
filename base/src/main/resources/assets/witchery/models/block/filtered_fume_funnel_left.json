@@ -1,0 +1,6 @@
+{
+  "parent": "witchery:block/fume_funnel_left",
+  "textures": {
+    "oven": "witchery:block/filtered_fume_funnel_idle"
+  }
+}

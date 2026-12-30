@@ -1,0 +1,12 @@
+{
+  "parent": "witchery_symbology:item/mystic_branch",
+  "display": {
+    "firstperson_righthand": {
+      "rotation": [ -22.5, -22.5, 80 ],
+      "translation": [ -0.87, 1.2, -4.13]
+    },
+    "firstperson_lefthand": {
+      "translation": [ -0.87, 1.2, -4.13]
+    }
+  }
+}

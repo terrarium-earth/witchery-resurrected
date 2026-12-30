@@ -1,0 +1,7 @@
+{
+  "type": "witchery:impregnated_leather_repair",
+  "ingredient": {
+    "item": "witchery_infusions:seeping_shoes"
+  },
+  "required": 3
+}

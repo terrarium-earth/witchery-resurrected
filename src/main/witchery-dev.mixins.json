@@ -1,0 +1,10 @@
+{
+  "compatibilityLevel": "JAVA_21",
+  "package": "net.msrandom.witchery.dev.mixin",
+  "required": true,
+  "mixins": [
+    "DebugPacketsMixin",
+    "PathFinderMixin",
+    "PathInvoker"
+  ]
+}

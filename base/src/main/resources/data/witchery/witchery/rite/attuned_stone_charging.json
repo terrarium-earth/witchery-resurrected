@@ -1,0 +1,53 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery:attuned_stone"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:glowstone_dust"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:redstone"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery:wood_ash"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery:quicklime"
+        }
+      }
+    ],
+    "power": 2000
+  },
+  "circles": [
+    {
+      "glyph": "witchery:ritual_circle_glyph",
+      "size": 1
+    },
+    {
+      "glyph": "witchery:ritual_circle_glyph",
+      "size": 2
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery:portable_player_waystone_binding",
+    "next": "witchery:glyphic_transformation"
+  },
+  "result": {
+    "type": "witchery:item_summoning",
+    "stack": {
+      "id": "witchery:charged_attuned_stone"
+    }
+  },
+  "group": "witchery:setup"
+}

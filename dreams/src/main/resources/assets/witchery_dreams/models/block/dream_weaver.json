@@ -1,0 +1,72 @@
+{
+	"texture_size": [32, 32],
+	"textures": {
+		"particle": "#main"
+	},
+	"elements": [
+		{
+			"from": [
+				0,
+				0,
+				15.9
+			],
+			"to": [
+				16,
+				16,
+				15.9
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						12,
+						8
+					],
+					"texture": "#main"
+				},
+				"south": {
+					"uv": [
+						4,
+						0,
+						12,
+						8
+					],
+					"texture": "#main"
+				}
+			}
+		},
+		{
+			"from": [
+				0,
+				-16,
+				15.9
+			],
+			"to": [
+				16,
+				0,
+				15.9
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						8,
+						12,
+						16
+					],
+					"texture": "#main"
+				},
+				"south": {
+					"uv": [
+						4,
+						8,
+						12,
+						16
+					],
+					"texture": "#main"
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "witchery_brewing:dispersal",
+  "item": "witchery_dreams:wormwood",
+  "dispersal": "witchery_brewing:liquid",
+  "nullifiers": [
+    "minecraft:gunpowder",
+    "witchery:water_artichoke_globe",
+    "witchery:wool_of_bat",
+    "minecraft:zombie_head",
+    "minecraft:wheat"
+  ]
+}

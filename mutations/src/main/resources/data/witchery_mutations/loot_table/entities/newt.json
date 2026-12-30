@@ -1,0 +1,44 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "name": "main",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "minecraft:slime_ball"
+        }
+      ]
+    },
+    {
+      "name": "toe",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": [
+            {
+              "condition": "witchery:conditional_chance",
+              "term": {
+                "condition": {
+                  "condition": "match_tool",
+                  "predicate": {
+                    "item": "witchery:arthana"
+                  }
+                }
+              },
+              "modified_chance": 0.5,
+              "normal_chance": 0.33
+            }
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "witchery_mutations:eye_of_newt"
+        }
+      ]
+    }
+  ]
+}

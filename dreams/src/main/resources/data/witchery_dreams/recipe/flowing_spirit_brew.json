@@ -1,0 +1,30 @@
+{
+  "type": "witchery:kettle",
+  "special": true,
+  "ingredients": [
+    {
+      "item": "witchery_dreams:fanciful_thread"
+    },
+    {
+      "item": "witchery:water_artichoke_globe"
+    },
+    {
+      "item": "witchery:mandrake_root"
+    },
+    {
+      "item": "witchery:spanish_moss"
+    },
+    {
+      "item": "witchery:glint_weed"
+    },
+    {
+      "item": "witchery:wool_of_bat"
+    }
+  ],
+  "heat_sources": "#witchery:heat_sources/high",
+  "dimension": "witchery_dreams:spirit_world",
+  "result": {
+    "id": "witchery_dreams:brew_of_flowing_spirit",
+    "count": 3
+  }
+}

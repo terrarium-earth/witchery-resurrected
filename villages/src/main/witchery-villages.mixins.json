@@ -1,0 +1,11 @@
+{
+  "compatibilityLevel": "JAVA_21",
+  "package": "net.msrandom.witchery.villages.mixin",
+  "required": true,
+  "mixins": [
+    "JigsawStructureMixin",
+    //"JigsawPlacerMixin",
+    "JigsawPlacementMixin"
+  ],
+  "mixinextras": {"minVersion": "0.5.3"}
+}

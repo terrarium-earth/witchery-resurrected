@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "g g",
+    " r ",
+    "cdc"
+  ],
+  "key": {
+    "r": {
+      "item": "minecraft:repeater"
+    },
+    "d": {
+      "item": "minecraft:daylight_detector"
+    },
+    "g": {
+      "item": "minecraft:gold_ingot"
+    },
+    "c": {
+      "item": "minecraft:copper_ingot"
+    }
+  },
+  "result": {
+    "id": "witchery_vampires:sun_collector"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "item/potion",
+    "layer1": "item/potion_overlay"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "witchery_brewing:fullness": 0.142
+      },
+      "model": "witchery_brewing:item/endless_water_brew_0"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:fullness": 0.285
+      },
+      "model": "witchery_brewing:item/endless_water_brew_1"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:fullness": 0.428
+      },
+      "model": "witchery_brewing:item/endless_water_brew_2"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:fullness": 0.571
+      },
+      "model": "witchery_brewing:item/endless_water_brew_3"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:fullness": 0.714
+      },
+      "model": "witchery_brewing:item/endless_water_brew_4"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:fullness": 0.857
+      },
+      "model": "witchery_brewing:item/endless_water_brew_5"
+    }
+  ]
+}

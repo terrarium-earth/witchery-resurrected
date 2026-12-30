@@ -1,0 +1,47 @@
+{
+  "requirements": [
+    {
+      "type": "witchery:night",
+      "negate": true
+    }
+  ],
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "minecraft:iron_axe"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery:quicklime"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery:charged_attuned_stone"
+        },
+        "returns": {
+          "type": "witchery:copy_data",
+          "item": "witchery:attuned_stone"
+        }
+      }
+    ]
+  },
+  "circles": [
+    {
+      "glyph": "witchery:ritual_circle_glyph",
+      "size": 1
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery:total_eclipse",
+    "next": "witchery:broken_earth"
+  },
+  "name_type": "by_path",
+  "name_path": "total_eclipse",
+  "result": {
+    "type": "witchery:total_eclipse"
+  },
+  "group": "witchery:nature"
+}

@@ -1,0 +1,53 @@
+{
+  "entity.werewolf.death": {
+    "sounds": [
+      "witchery_werewolves:entity/werewolf/death"
+    ]
+  },
+  "entity.werewolf.hurt": {
+    "sounds": [
+      "witchery_werewolves:entity/werewolf/hurt"
+    ]
+  },
+  "entity.werewolf.ambient": {
+    "sounds": [
+      "witchery_werewolves:entity/werewolf/ambient1",
+      "witchery_werewolves:entity/werewolf/ambient2"
+    ]
+  },
+  "entity.werewolf.howl": {
+    "sounds": [
+      "witchery_werewolves:entity/werewolf/howl"
+    ]
+  },
+  "entity.werewolf.eat": {
+    "sounds": [
+      "witchery_werewolves:entity/werewolf/eat"
+    ]
+  },
+  "entity.werewolf.lord": {
+    "sounds": [
+      "witchery_werewolves:entity/werewolf/lord"
+    ]
+  },
+  "entity.werewolf.trapped": {
+    "sounds": [
+      "witchery_werewolves:entity/werewolf/lord"
+    ]
+  },
+  "block.bear_trap.click": {
+    "sounds": [
+      "witchery:random/click"
+    ]
+  },
+  "block.bear_trap.mantrap": {
+    "sounds": [
+      "witchery_werewolves:block/bear_trap/mantrap"
+    ]
+  },
+  "item.horn.use": {
+    "sounds": [
+      "witchery_werewolves:item/horn/use"
+    ]
+  }
+}

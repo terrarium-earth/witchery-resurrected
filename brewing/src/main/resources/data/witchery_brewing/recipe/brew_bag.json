@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "lll",
+    "lsl",
+    "lll"
+  ],
+  "key": {
+    "s": {
+      "item": "witchery_dreams:golden_thread"
+    },
+    "l": {
+      "item": "witchery:impregnated_leather"
+    }
+  },
+  "result": {
+    "id": "witchery:brew_bag"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "witchery_dreams"
+    }
+  ]
+}

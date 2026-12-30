@@ -1,0 +1,11 @@
+{
+  "forge_marker": 1,
+  "variants": {
+    "": [{
+      "model": "neoforge:fluid",
+      "custom": {
+        "fluid": "witchery_brewing.liquid_brew"
+      }
+    }]
+  }
+}

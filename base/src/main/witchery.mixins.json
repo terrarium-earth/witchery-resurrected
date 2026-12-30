@@ -1,0 +1,20 @@
+{
+  "compatibilityLevel": "JAVA_21",
+  "package": "net.msrandom.witchery.mixin",
+  "required": true,
+  "mixins": [
+    "AmbientSoundAccessor",
+    "BlockStateBaseMixin",
+    "BlockItemMixin",
+    "EntityPredicateMixin",
+    "LivingEntityMixin",
+    "EntityMixin",
+    "AbstractFurnaceBlockEntityMixin",
+    "MoveToTargetSinkMixin",
+    "VillagerMixin",
+    "WalkNodeEvaluatorMixin",
+    "PersistentEntitySectionManagerMixin",
+    "PersistentEntitySectionManagerCallbackMixin",
+    "PiglinZombificationImmunityMixin"
+  ]
+}

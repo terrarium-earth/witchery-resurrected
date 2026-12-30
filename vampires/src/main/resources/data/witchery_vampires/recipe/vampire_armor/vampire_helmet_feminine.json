@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " i ",
+    "i#i",
+    " i "
+  ],
+  "key": {
+    "#": {
+      "item": "witchery_vampires:vampire_veil_hat"
+    },
+    "i": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "witchery_vampires:vampire_helmet"
+  }
+}

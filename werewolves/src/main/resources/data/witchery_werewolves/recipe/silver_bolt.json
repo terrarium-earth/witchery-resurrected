@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " s ",
+    "bbb"
+  ],
+  "key": {
+    "b": {
+      "item": "witchery:wooden_bolt"
+    },
+    "s": {
+      "item": "witchery_werewolves:silver_deposits"
+    }
+  },
+  "result": {
+    "id": "witchery_werewolves:silver_bolt",
+    "count": 3
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "witchery_hunters"
+    }
+  ]
+}

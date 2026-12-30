@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "s s",
+    "GsG",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:crops/garlic"
+    },
+    "s": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "id": "witchery_vampires:garlic_garland"
+  }
+}

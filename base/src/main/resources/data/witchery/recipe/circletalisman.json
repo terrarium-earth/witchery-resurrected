@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "yxy",
+    "xax",
+    "yxy"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:diamond"
+    },
+    "x": {
+      "item": "minecraft:gold_ingot"
+    },
+    "y": {
+      "item": "minecraft:gold_nugget"
+    }
+  },
+  "result": {
+    "id": "witchery:circle_talisman"
+  }
+}

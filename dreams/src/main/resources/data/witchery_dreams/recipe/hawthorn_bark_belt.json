@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "sls",
+    "gbg",
+    "shs"
+  ],
+  "key": {
+    "b": {
+      "item": "witchery_dreams:biting_belt"
+    },
+    "s": {
+      "item": "witchery_dreams:brew_of_flowing_spirit"
+    },
+    "l": {
+      "item": "witchery:hawthorn_log"
+    },
+    "g": {
+      "item": "witchery:ent_twig"
+    },
+    "h": {
+      "item": "witchery:creeper_heart"
+    }
+  },
+  "result": {
+    "id": "witchery_dreams:hawthorn_bark_belt"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aab",
+    "aac",
+    "wsw"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:item_frame"
+    },
+    "b": {
+      "item": "minecraft:white_wool"
+    },
+    "c": {
+      "item": "minecraft:stick"
+    },
+    "w": {
+      "tag": "minecraft:planks"
+    },
+    "s": {
+      "item": "witchery:attuned_stone"
+    }
+  },
+  "result": {
+    "id": "witchery_dreams:spinning_wheel"
+  }
+}

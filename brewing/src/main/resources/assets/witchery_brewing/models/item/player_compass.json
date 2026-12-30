@@ -1,0 +1,203 @@
+{
+  "parent": "item/generated",
+  "overrides": [
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_0"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.03125
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_1"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.0625
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_2"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.09375
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_3"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.125
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_4"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.15625
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_5"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.1875
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_6"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.21875
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_7"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.25
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_8"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.28125
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_9"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.3125
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_10"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.34375
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_11"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.375
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_12"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.40625
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_13"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.4375
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_14"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.46875
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_15"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.5
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_16"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.53125
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_17"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.5625
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_18"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.59375
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_19"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.625
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_20"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.65625
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_21"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.6875
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_22"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.71875
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_23"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.75
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_24"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.78125
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_25"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.8125
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_26"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.84375
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_27"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.875
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_28"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.90625
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_29"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.9375
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_30"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.96875
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_31"
+    },
+    {
+      "predicate": {
+        "witchery_brewing:angle": 0.9922
+      },
+      "model": "witchery_brewing:item/player_compass/player_compass_0"
+    }
+  ]
+}

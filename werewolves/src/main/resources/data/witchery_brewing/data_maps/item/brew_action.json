@@ -1,0 +1,20 @@
+{
+  "values": {
+    "witchery_werewolves:silver_deposits": {
+      "type": "witchery_brewing:potion_effect",
+      "capacity_required": 4,
+      "potion": "witchery_werewolves:harm_werewolves",
+      "power_limit": {
+        "normal": 1,
+        "increased": 3
+      }
+    },
+    "witchery_werewolves:wolfsbane": {
+      "type": "witchery_brewing:potion_effect",
+      "capacity_required": 1,
+      "level_group": 2,
+      "potion": "witchery_werewolves:wolfsbane",
+      "duration": 1200
+    }
+  }
+}

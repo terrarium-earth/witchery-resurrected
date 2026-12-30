@@ -1,0 +1,32 @@
+{
+  "type": "witchery:kettle",
+  "power_required": 3000,
+  "ingredients": [
+    {
+      "item": "witchery:redstone_soup"
+    },
+    {
+      "type": "neoforge:components",
+      "items": "minecraft:potion",
+      "components": {
+        "minecraft:potion_contents": "minecraft:long_swiftness"
+      }
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "witchery:wool_of_bat"
+    },
+    {
+      "item": "witchery:belladonna_flower"
+    }
+  ],
+  "heat_sources": "#witchery:heat_sources/high",
+  "result": {
+    "id": "witchery:flying_ointment"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "type": "witchery:kettle",
+  "power_required": 4000,
+  "ingredients": [
+    {
+      "item": "witchery:redstone_soup"
+    },
+    {
+      "type": "neoforge:components",
+      "items": "minecraft:potion",
+      "components": {
+        "potion_contents": "minecraft:strong_harming"
+      }
+    },
+    {
+      "item": "witchery:voodoo_poppet"
+    },
+    {
+      "item": "witchery:demon_heart"
+    },
+    {
+      "item": "witchery:refined_evil"
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    }
+  ],
+  "heat_sources": "#witchery:heat_sources/high",
+  "result": {
+    "id": "witchery_infusions:infernal_animus",
+    "count": 2
+  }
+}

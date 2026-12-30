@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " g ",
+    "g#g",
+    " s "
+  ],
+  "key": {
+    "#": {
+      "item": "witchery_werewolves:silvered_hunter_boots"
+    },
+    "s": {
+      "item": "minecraft:string"
+    },
+    "g": {
+      "item": "witchery_vampires:garlic"
+    }
+  },
+  "result": {
+    "id": "witchery_vampires:dawn_hunter_boots"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "witchery_hunters"
+    }
+  ]
+}

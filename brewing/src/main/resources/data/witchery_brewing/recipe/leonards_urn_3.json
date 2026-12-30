@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "witchery_brewing:leonards_urn_2"
+    },
+    {
+      "item": "witchery_brewing:leonards_urn_1"
+    }
+  ],
+  "result": {
+    "id": "witchery_brewing:leonards_urn_3"
+  }
+}

@@ -1,0 +1,33 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"bricks": "minecraft:block/nether_bricks",
+		"overlay_top": "witchery:block/poppet_shelf_top",
+		"overlay_side": "witchery:block/poppet_shelf_side",
+		"particle": "witchery:block/poppet_shelf_top"
+	},
+	"elements": [
+		{
+			"from": [0, 0, 0],
+			"to": [16, 8, 16],
+			"faces": {
+				"north": {"uv": [0, 8, 16, 16], "texture": "#bricks"},
+				"east": {"uv": [0, 8, 16, 16], "texture": "#bricks"},
+				"south": {"uv": [0, 8, 16, 16], "texture": "#bricks"},
+				"west": {"uv": [0, 8, 16, 16], "texture": "#bricks"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#bricks"}
+			}
+		},
+		{
+			"from": [0, 0, 0],
+			"to": [16, 8, 16],
+			"faces": {
+				"north": {"uv": [0, 8, 16, 16], "texture": "#overlay_side"},
+				"east": {"uv": [0, 8, 16, 16], "texture": "#overlay_side"},
+				"south": {"uv": [0, 8, 16, 16], "texture": "#overlay_side"},
+				"west": {"uv": [0, 8, 16, 16], "texture": "#overlay_side"},
+				"up": {"uv": [16, 16, 0, 0], "texture": "#overlay_top"}
+			}
+		}
+	]
+}

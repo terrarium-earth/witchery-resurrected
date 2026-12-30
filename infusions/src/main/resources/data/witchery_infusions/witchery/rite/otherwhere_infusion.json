@@ -1,0 +1,31 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery_infusions:spirit_of_the_otherwhere"
+        }
+      }
+    ],
+    "power": 4000
+  },
+  "circles": [
+    {
+      "glyph": "witchery:otherwhere_circle_glyph",
+      "size": 1
+    },
+    {
+      "glyph": "witchery:otherwhere_circle_glyph",
+      "size": 2
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_infusions:earth_infusion",
+    "next": "witchery_infusions:infernal_infusion"
+  },
+  "result": {
+    "type": "witchery_infusions:infuse_player",
+    "infusion": "witchery_infusions:otherwhere"
+  },
+  "group": "witchery:infusion"
+}

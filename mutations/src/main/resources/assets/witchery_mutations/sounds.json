@@ -1,0 +1,24 @@
+{
+  "entity.owl.hoot": {
+    "sounds": [
+      "witchery_mutations:entity/owl/hoot1",
+      "witchery_mutations:entity/owl/hoot2"
+    ]
+  },
+  "entity.owl.hurt": {
+    "sounds": ["witchery_mutations:entity/owl/hurt"]
+  },
+  "entity.monkey.ambient": {
+    "sounds": [
+      "witchery_mutations:entity/monkey/ambient1",
+      "witchery_mutations:entity/monkey/ambient2",
+      "witchery_mutations:entity/monkey/ambient3"
+    ]
+  },
+  "entity.monkey.hurt": {
+    "sounds": ["witchery_mutations:entity/monkey/hurt"]
+  },
+  "entity.monkey.death": {
+    "sounds": ["witchery_mutations:entity/monkey/death"]
+  }
+}

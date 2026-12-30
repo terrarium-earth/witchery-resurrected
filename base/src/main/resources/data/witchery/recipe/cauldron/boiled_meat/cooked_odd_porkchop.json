@@ -1,0 +1,10 @@
+{
+  "type": "witchery:witch_cauldron",
+  "cauldron_block": "witchery:witch_cauldron",
+  "trigger_ingredient": {
+    "item": "witchery:odd_porkchop"
+  },
+  "result": {
+    "id": "witchery:cooked_odd_porkchop"
+  }
+}

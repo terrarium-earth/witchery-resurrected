@@ -1,0 +1,49 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery:circle_talisman"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:glowstone_dust"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery:charged_attuned_stone"
+        },
+        "returns": {
+          "type": "witchery:copy_data",
+          "item": "witchery:attuned_stone"
+        }
+      }
+    ]
+  },
+  "sorting_hints": {
+    "previous": "witchery:circle_binding",
+    "next": "witchery:waystone_binding"
+  },
+  "name_type": "by_path",
+  "name_path": "circle_binding",
+  "result": {
+    "type": "witchery:item_summoning",
+    "stack": {
+      "id": "witchery:circle_talisman"
+    },
+    "actions": [
+      {
+        "type": "witchery:circle_binding"
+      }
+    ],
+    "particles": {
+      "type": "portal"
+    },
+    "particle_offset": 3,
+    "position": 0.05,
+    "motion": 0
+  },
+  "group": "witchery:setup"
+}

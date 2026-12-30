@@ -1,0 +1,8 @@
+{
+    "variants": {
+        "facing=north": { "model": "witchery_dreams:block/dream_weaver_of_nightmares" },
+        "facing=east": { "model": "witchery_dreams:block/dream_weaver_of_nightmares", "y": 90 },
+        "facing=south": { "model": "witchery_dreams:block/dream_weaver_of_nightmares", "y": 180 },
+        "facing=west": { "model": "witchery_dreams:block/dream_weaver_of_nightmares", "y": 270 }
+    }
+}

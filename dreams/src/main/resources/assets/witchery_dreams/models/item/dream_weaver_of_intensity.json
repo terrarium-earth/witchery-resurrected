@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "witchery_dreams:block/dream_weaver_of_intensity"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "entity.nightmare.death": {
+    "sounds": ["witchery_dreams:entity/nightmare/death"]
+  },
+  "entity.nightmare.hurt": {
+    "sounds": ["witchery_dreams:entity/nightmare/hurt"]
+  },
+  "entity.nightmare.ambient": {
+    "sounds": ["witchery_dreams:entity/nightmare/ambient"]
+  },
+  "item.bark_belt.wood_creak": {
+    "sounds": [
+      "witchery_dreams:item/bark_belt/wood_creak1",
+      "witchery_dreams:item/bark_belt/wood_creak2",
+      "witchery_dreams:item/bark_belt/wood_creak3"
+    ]
+  }
+}

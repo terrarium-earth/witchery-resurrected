@@ -1,0 +1,17 @@
+{
+  "values": {
+    "witchery_mutations:newt": {
+      "dimensions": {
+        "width": 0.3,
+        "height": 0.5
+      },
+      "eye_height": 0.46,
+      "attribute_modifiers": {
+        "minecraft:generic.step_height": {
+          "amount": -0.5,
+          "operation": "add_multiplied_base"
+        }
+      }
+    }
+  }
+}

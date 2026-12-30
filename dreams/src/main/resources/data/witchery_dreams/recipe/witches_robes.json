@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "lsl",
+    "l#l",
+    "lll"
+  ],
+  "key": {
+    "s": {
+      "item": "witchery_dreams:golden_thread"
+    },
+    "#": {
+      "item": "witchery:creeper_heart"
+    },
+    "l": {
+      "item": "witchery:impregnated_leather"
+    }
+  },
+  "result": {
+    "id": "witchery:witches_robes"
+  }
+}

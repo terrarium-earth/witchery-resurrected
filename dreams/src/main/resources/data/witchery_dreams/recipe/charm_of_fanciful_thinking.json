@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "lll",
+    "lsl",
+    "lll"
+  ],
+  "key": {
+    "s": {
+      "item": "witchery_dreams:fanciful_thread"
+    },
+    "l": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "witchery_dreams:charm_of_fanciful_thinking"
+  }
+}

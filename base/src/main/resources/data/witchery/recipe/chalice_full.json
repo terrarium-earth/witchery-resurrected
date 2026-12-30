@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "b",
+    "a"
+  ],
+  "key": {
+    "a": {
+      "item": "witchery:chalice"
+    },
+    "b": {
+      "item": "witchery:redstone_soup"
+    }
+  },
+  "result": {
+    "id": "witchery:full_chalice"
+  }
+}

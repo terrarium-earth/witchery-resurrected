@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GGG",
+    "GsG",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:crops/garlic"
+    },
+    "s": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "witchery_vampires:stake"
+  }
+}

@@ -1,0 +1,9 @@
+[
+  {
+    "type": "witchery:player_trait",
+    "trait_type": "witchery_vampires:vampirism",
+    "traits": [
+      "witchery_dreams:night_creature"
+    ]
+  }
+]

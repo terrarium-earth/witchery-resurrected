@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "witchery_mutations:block/empty_critter_snare"
+    }
+  }
+}

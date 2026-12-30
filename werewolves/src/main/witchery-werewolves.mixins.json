@@ -1,0 +1,12 @@
+{
+  "compatibilityLevel": "JAVA_21",
+  "package": "net.msrandom.witchery.werewolves.mixin",
+  "required": true,
+  "mixins": [
+    "PiglinCanHuntAccessor",
+    "LivingEntityMixin",
+    "PlayerMixin",
+    "ServerGamePacketListenerImplMixin",
+    "SlotMixin"
+  ]
+}

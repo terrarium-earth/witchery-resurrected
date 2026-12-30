@@ -1,0 +1,24 @@
+# eclipse
+bin
+*.launch
+.settings
+.metadata
+.classpath
+.project
+eclipse
+
+# idea
+out
+production
+*.ipr
+*.iws
+*.iml
+.idea.old
+.idea
+
+# gradle
+build
+.gradle
+run
+
+.DS_STORE

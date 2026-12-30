@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "b b",
+    " b ",
+    " g "
+  ],
+  "key": {
+    "b": {
+      "item": "minecraft:glass_bottle"
+    },
+    "g": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "id": "witchery_vampires:glass_goblet"
+  }
+}

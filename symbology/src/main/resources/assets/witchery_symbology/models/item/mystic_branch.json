@@ -1,0 +1,14 @@
+{
+  "parent": "item/handheld",
+  "textures": {
+    "layer0": "witchery:item/ent_twig"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "witchery_symbology:using": 1
+      },
+      "model": "witchery_symbology:item/mystic_branch_using"
+    }
+  ]
+}

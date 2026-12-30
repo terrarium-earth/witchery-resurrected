@@ -1,0 +1,11 @@
+{
+  "parent": "builtin/entity",
+  "overrides": [
+    {
+      "predicate": {
+        "witchery:open": 1
+      },
+      "model": "witchery:item/component_pouch_open"
+    }
+  ]
+}

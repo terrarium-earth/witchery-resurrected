@@ -1,0 +1,8 @@
+{
+    "variants": {
+        "blood=0": { "model": "witchery_vampires:block/blood_crucible_0" },
+        "blood=1": { "model": "witchery_vampires:block/blood_crucible_1" },
+        "blood=2": { "model": "witchery_vampires:block/blood_crucible_2" },
+        "blood=3": { "model": "witchery_vampires:block/blood_crucible_3" }
+    }
+}

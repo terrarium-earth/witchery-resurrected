@@ -1,0 +1,63 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery:bound_taglock_kit"
+        },
+        "identifier": "target"
+      },
+      {
+        "ingredient": {
+          "item": "witchery:breath_of_the_goddess"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery:icy_needle"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:blaze_rod"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery:brew_of_the_depths"
+        }
+      }
+    ],
+    "power": 2000
+  },
+  "circles": [
+    {
+      "glyph": "witchery:ritual_circle_glyph",
+      "size": 1
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery:sinking_curse_removal"
+  },
+  "result": {
+    "type": "witchery:curse_removal",
+    "target": "target",
+    "curse": "witchery:overheating",
+    "caster_buffs": [
+      {
+        "buff": 1,
+        "predicate": {
+          "type_specific": {
+            "type": "witchery:familiar_present",
+            "powers": "#witchery:familiar_power/curse_mastery"
+          }
+        }
+      }
+    ],
+    "coven_buffs": {
+      "3": 1,
+      "6": 2
+    }
+  },
+  "group": "witchery:curse"
+}

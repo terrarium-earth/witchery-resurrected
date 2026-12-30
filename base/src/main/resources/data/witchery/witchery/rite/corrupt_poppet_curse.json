@@ -1,0 +1,48 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery:bound_taglock_kit"
+        },
+        "identifier": "target"
+      },
+      {
+        "ingredient": {
+          "item": "witchery:exhale_of_the_horned_one"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery:voodoo_protection_poppet"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:blaze_powder"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery:spectral_dust"
+        }
+      }
+    ],
+    "power": 7000
+  },
+  "circles": [
+    {
+      "glyph": "witchery:infernal_circle_glyph",
+      "size": 2
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery:earth_hell_curse",
+    "next": "witchery:misfortune_curse"
+  },
+  "result": {
+    "type": "witchery:corrupt_poppet_curse",
+    "target": "target"
+  },
+  "group": "witchery:curse"
+}

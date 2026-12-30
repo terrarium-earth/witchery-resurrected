@@ -1,0 +1,11 @@
+{
+  "compatibilityLevel": "JAVA_21",
+  "package": "net.msrandom.witchery.mutations.mixin",
+  "required": true,
+  "mixins": [
+    "DeathSoundAccessor",
+    "DropFromLootTableInvoker",
+    "JumpSoundAccessor",
+    "SquishSoundAccessor"
+  ]
+}

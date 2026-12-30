@@ -1,0 +1,8 @@
+{
+  "compatibilityLevel": "JAVA_21",
+  "package": "net.msrandom.witchery.covens.mixin",
+  "required": true,
+  "mixins": [
+    "WalkNodeEvaluatorMixin"
+  ]
+}

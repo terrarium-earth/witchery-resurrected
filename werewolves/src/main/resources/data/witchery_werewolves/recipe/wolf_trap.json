@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "sns",
+    "w#w",
+    "sns"
+  ],
+  "key": {
+    "#": {
+      "item": "witchery_werewolves:beartrap"
+    },
+    "s": {
+      "tag": "witchery_werewolves:silver_deposit"
+    },
+    "w": {
+      "item": "witchery:null_catalyst"
+    },
+    "n": {
+      "item": "witchery_werewolves:wolfsbane"
+    }
+  },
+  "result": {
+    "id": "witchery_werewolves:wolftrap"
+  }
+}

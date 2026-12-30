@@ -1,0 +1,12 @@
+{
+  "strokes": [
+    "up",
+    "up",
+    "left",
+    "left",
+    "down",
+    "right"
+  ],
+  "extra_connection": "right",
+  "result": "witchery_symbology:dredge"
+}

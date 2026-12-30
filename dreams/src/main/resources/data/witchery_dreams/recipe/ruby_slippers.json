@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aba",
+    "tst",
+    "aba"
+  ],
+  "key": {
+    "a": {
+      "item": "witchery:attuned_stone"
+    },
+    "b": {
+      "item": "witchery:demonic_blood"
+    },
+    "s": {
+      "item": "witchery_infusions:seeping_shoes"
+    },
+    "t": {
+      "item": "witchery_dreams:golden_thread"
+    }
+  },
+  "result": {
+    "id": "witchery_infusions:ruby_slippers"
+  }
+}

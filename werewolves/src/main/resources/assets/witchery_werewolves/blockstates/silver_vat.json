@@ -1,0 +1,44 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "witchery_werewolves:block/silver_vat"
+      }
+    },
+    {
+      "apply": {
+        "y": 270,
+        "model": "witchery_werewolves:block/silver_vat_connection"
+      },
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "y": 90,
+        "model": "witchery_werewolves:block/silver_vat_connection"
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "witchery_werewolves:block/silver_vat_connection"
+      },
+      "when": {
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "y": 180,
+        "model": "witchery_werewolves:block/silver_vat_connection"
+      },
+      "when": {
+        "west": "true"
+      }
+    }
+  ]
+}

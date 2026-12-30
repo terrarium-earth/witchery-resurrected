@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " w ",
+    "w#w",
+    "#d#"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:stone"
+    },
+    "d": {
+      "item": "witchery_werewolves:wolfsbane"
+    },
+    "w": {
+      "tag": "witchery_werewolves:wolf_heads"
+    }
+  },
+  "result": {
+    "id": "witchery_werewolves:wolf_altar"
+  }
+}

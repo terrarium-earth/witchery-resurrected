@@ -1,0 +1,17 @@
+{
+  "entity.leonard.death": {
+    "sounds": ["witchery_brewing:entity/leonard/death"]
+  },
+  "entity.leonard.ambient": {
+    "sounds": [
+      "witchery_brewing:entity/leonard/ambient1",
+      "witchery_brewing:entity/leonard/ambient2",
+      "witchery_brewing:entity/leonard/ambient3",
+      "witchery_brewing:entity/leonard/ambient4",
+      "witchery_brewing:entity/leonard/ambient5"
+    ]
+  },
+  "entity.leonard.hurt": {
+    "sounds": ["witchery_brewing:entity/leonard/hurt"]
+  }
+}

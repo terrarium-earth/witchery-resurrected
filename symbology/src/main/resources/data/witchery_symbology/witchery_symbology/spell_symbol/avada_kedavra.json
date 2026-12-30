@@ -1,0 +1,20 @@
+{
+  "hidden": true,
+  "strokes": [
+    "down",
+    "down",
+    "right",
+    "right",
+    "up",
+    "up",
+    "left",
+    "left",
+    "left",
+    "left",
+    "down",
+    "down",
+    "right"
+  ],
+  "extra_connection": "right",
+  "result": "witchery_symbology:butcher"
+}

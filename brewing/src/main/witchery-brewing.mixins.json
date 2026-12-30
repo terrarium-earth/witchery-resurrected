@@ -1,0 +1,8 @@
+{
+  "compatibilityLevel": "JAVA_21",
+  "package": "net.msrandom.witchery.brewing.mixin",
+  "required": true,
+  "mixins": [
+    "BlockStateBaseMixin"
+  ]
+}

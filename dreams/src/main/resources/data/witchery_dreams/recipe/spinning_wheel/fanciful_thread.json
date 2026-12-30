@@ -1,0 +1,20 @@
+{
+  "type": "witchery_dreams:spinning_wheel",
+  "fiber": {
+    "ingredient": {
+      "item": "witchery_dreams:wispy_cotton"
+    },
+    "count": 4
+  },
+  "modifiers": [
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "witchery:odor_of_purity"
+    }
+  ],
+  "result": {
+    "id": "witchery_dreams:fanciful_thread"
+  }
+}

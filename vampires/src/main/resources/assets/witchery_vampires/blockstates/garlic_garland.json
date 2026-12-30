@@ -1,0 +1,23 @@
+{
+    "variants": {
+        "facing=north,top=false,bottom=false": { "model": "witchery_vampires:block/garlic_garland" },
+        "facing=east,top=false,bottom=false": { "model": "witchery_vampires:block/garlic_garland", "y": 90 },
+        "facing=south,top=false,bottom=false": { "model": "witchery_vampires:block/garlic_garland", "y": 180 },
+        "facing=west,top=false,bottom=false": { "model": "witchery_vampires:block/garlic_garland", "y": 270 },
+
+        "facing=north,top=false,bottom=true": { "model": "witchery_vampires:block/garlic_garland_top" },
+        "facing=east,top=false,bottom=true": { "model": "witchery_vampires:block/garlic_garland_top", "y": 90 },
+        "facing=south,top=false,bottom=true": { "model": "witchery_vampires:block/garlic_garland_top", "y": 180 },
+        "facing=west,top=false,bottom=true": { "model": "witchery_vampires:block/garlic_garland_top", "y": 270 },
+
+        "facing=north,top=true,bottom=false": { "model": "witchery_vampires:block/garlic_garland_bottom" },
+        "facing=east,top=true,bottom=false": { "model": "witchery_vampires:block/garlic_garland_bottom", "y": 90 },
+        "facing=south,top=true,bottom=false": { "model": "witchery_vampires:block/garlic_garland_bottom", "y": 180 },
+        "facing=west,top=true,bottom=false": { "model": "witchery_vampires:block/garlic_garland_bottom", "y": 270 },
+
+        "facing=north,top=true,bottom=true": { "model": "witchery_vampires:block/garlic_garland_middle" },
+        "facing=east,top=true,bottom=true": { "model": "witchery_vampires:block/garlic_garland_middle", "y": 90 },
+        "facing=south,top=true,bottom=true": { "model": "witchery_vampires:block/garlic_garland_middle", "y": 180 },
+        "facing=west,top=true,bottom=true": { "model": "witchery_vampires:block/garlic_garland_middle", "y": 270 }
+    }
+}

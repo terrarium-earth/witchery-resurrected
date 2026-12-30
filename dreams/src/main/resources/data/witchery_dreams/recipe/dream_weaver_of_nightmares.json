@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "dxe",
+    "bab",
+    "cbc"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:item_frame"
+    },
+    "b": {
+      "item": "witchery_dreams:tormented_twine"
+    },
+    "c": {
+      "item": "minecraft:feather"
+    },
+    "d": {
+      "type": "neoforge:components",
+      "items": "minecraft:splash_potion",
+      "components": {
+        "potion_contents": "minecraft:long_poison"
+      }
+    },
+    "e": {
+      "type": "neoforge:components",
+      "items": "minecraft:splash_potion",
+      "components": {
+        "potion_contents": "minecraft:long_night_vision"
+      }
+    },
+    "x": {
+      "item": "witchery:diamond_vapor"
+    }
+  },
+  "result": {
+    "id": "witchery_dreams:dream_weaver_of_nightmares"
+  }
+}

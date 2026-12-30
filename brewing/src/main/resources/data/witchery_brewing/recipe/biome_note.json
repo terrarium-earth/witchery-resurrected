@@ -1,0 +1,9 @@
+{
+  "type": "witchery:copy_biome",
+  "ingredient": {
+    "item": "minecraft:paper"
+  },
+  "result": {
+    "id": "witchery:biome_note"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ppp",
+    "lbl",
+    "lll"
+  ],
+  "key": {
+    "b": {
+      "item": "minecraft:magenta_bed"
+    },
+    "p": {
+      "tag": "minecraft:planks"
+    },
+    "l": {
+      "tag": "minecraft:logs"
+    }
+  },
+  "result": {
+    "id": "witchery_vampires:magenta_coffin"
+  }
+}

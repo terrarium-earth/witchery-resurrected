@@ -1,0 +1,39 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "witchery:item/poppet_shelf_compass/poppet_shelf_compass_0"
+  },
+
+  "overrides": [
+    {
+      "predicate": {
+        "witchery:angle": 0.2
+      },
+      "model": "witchery:item/poppet_shelf_compass_1"
+    },
+    {
+      "predicate": {
+        "witchery:angle": 0.4
+      },
+      "model": "witchery:item/poppet_shelf_compass_2"
+    },
+    {
+      "predicate": {
+        "witchery:angle": 0.6
+      },
+      "model": "witchery:item/poppet_shelf_compass_3"
+    },
+    {
+      "predicate": {
+        "witchery:angle": 0.8
+      },
+      "model": "witchery:item/poppet_shelf_compass_4"
+    },
+    {
+      "predicate": {
+        "witchery:angle": 1
+      },
+      "model": "witchery:item/poppet_shelf_compass_5"
+    }
+  ]
+}

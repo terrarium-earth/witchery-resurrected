@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "sbs",
+    "b b",
+    "sbs"
+  ],
+  "key": {
+    "b": {
+      "type": "neoforge:components",
+      "items": "witchery_mutations:critter_snare",
+      "components": {
+        "witchery_mutations:trapped_creature": {
+          "id": "minecraft:bat"
+        }
+      }
+    },
+    "s": {
+      "item": "minecraft:slime_ball"
+    }
+  },
+  "result": {
+    "id": "witchery_mutations:concentrated_bat_ball"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "s",
+    "s",
+    "b"
+  ],
+  "key": {
+    "s": {
+      "tag": "witchery_werewolves:silver_deposit"
+    },
+    "b": {
+      "item": "minecraft:golden_sword"
+    }
+  },
+  "result": {
+    "id": "witchery_werewolves:silver_sword"
+  }
+}

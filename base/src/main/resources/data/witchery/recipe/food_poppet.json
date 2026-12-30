@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " a ",
+    "b#b",
+    " a "
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:rotten_flesh"
+    },
+    "b": {
+      "item": "minecraft:glistering_melon_slice"
+    },
+    "#": {
+      "item": "witchery:poppet"
+    }
+  },
+  "result": {
+    "id": "witchery:hunger_protection_poppet"
+  }
+}

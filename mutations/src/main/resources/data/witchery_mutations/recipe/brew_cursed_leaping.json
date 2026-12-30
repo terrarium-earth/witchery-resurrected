@@ -1,0 +1,30 @@
+{
+  "type": "witchery:kettle",
+  "hat_bonus": 1,
+  "ingredients": [
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "minecraft:apple"
+    },
+    {
+      "item": "witchery:brew_of_sprouting"
+    },
+    {
+      "item": "witchery:belladonna_flower"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "minecraft:cod"
+    }
+  ],
+  "heat_sources": "#witchery:heat_sources/normal_or_better",
+  "familiar_power": "#witchery:familiar_power/curse_mastery",
+  "result": {
+    "id": "witchery_mutations:brew_of_cursed_leaping",
+    "count": 3
+  }
+}

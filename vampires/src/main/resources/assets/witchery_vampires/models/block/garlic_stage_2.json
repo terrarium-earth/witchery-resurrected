@@ -1,0 +1,7 @@
+{
+	"parent": "block/crop",
+	"textures": {
+		"crop": "witchery_vampires:block/garlic/garlic_stage_2"
+	},
+	"render_type": "cutout"
+}

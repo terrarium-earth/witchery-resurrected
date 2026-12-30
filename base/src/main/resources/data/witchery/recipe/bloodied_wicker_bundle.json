@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#b#",
+    "###"
+  ],
+  "key": {
+    "b": {
+      "item": "witchery:demonic_blood"
+    },
+    "#": {
+      "item": "witchery:wicker_bundle"
+    }
+  },
+  "result": {
+    "id": "witchery:bloodied_wicker_bundle",
+    "count": 5
+  }
+}

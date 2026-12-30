@@ -1,0 +1,6 @@
+{
+  "parent": "witchery_dreams:block/dream_weaver",
+  "textures": {
+    "main": "witchery_dreams:block/dream_weaver_of_fleet_foot"
+  }
+}

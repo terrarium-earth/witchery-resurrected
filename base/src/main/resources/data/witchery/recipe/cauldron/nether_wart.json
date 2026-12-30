@@ -1,0 +1,28 @@
+{
+  "type": "witchery:witch_cauldron",
+  "group": "nether_wart",
+  "cauldron_block": "witchery:witch_cauldron",
+  "ingredients": [
+    {
+      "item": "witchery:mandrake_root"
+    },
+    {
+      "item": "witchery:tear_of_the_goddess"
+    },
+    {
+      "item": "witchery:diamond_vapor"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    },
+    {
+      "item": "minecraft:wheat"
+    }
+  ],
+  "trigger_ingredient": {
+    "item": "witchery:mutandis"
+  },
+  "result": {
+    "id": "minecraft:nether_wart"
+  }
+}

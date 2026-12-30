@@ -1,0 +1,7 @@
+{
+  "type": "witchery:player_form",
+  "form": "witchery_werewolves:wolfman",
+  "traits": [
+    "witchery:stronger_reflection"
+  ]
+}

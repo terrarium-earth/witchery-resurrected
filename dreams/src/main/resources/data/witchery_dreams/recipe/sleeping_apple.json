@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " g ",
+    "mam",
+    "gsg"
+  ],
+  "key": {
+    "a": {
+      "item": "witchery:wormy_apple"
+    },
+    "s": {
+      "item": "witchery_dreams:brew_of_sleeping"
+    },
+    "g": {
+      "item": "witchery:mutandis"
+    },
+    "m": {
+      "item": "witchery:reek_of_misfortune"
+    }
+  },
+  "result": {
+    "id": "minecraft:apple",
+    "components": {
+      "witchery_dreams:sleeping_curse": {}
+    }
+  }
+}

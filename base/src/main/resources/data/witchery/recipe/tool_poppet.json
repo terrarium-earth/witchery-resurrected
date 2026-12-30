@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " a ",
+    "b#b",
+    " a "
+  ],
+  "key": {
+    "a": {
+      "item": "witchery:reek_of_misfortune"
+    },
+    "b": {
+      "item": "witchery:drop_of_luck"
+    },
+    "#": {
+      "item": "witchery:poppet"
+    }
+  },
+  "result": {
+    "id": "witchery:tool_protection_poppet"
+  }
+}

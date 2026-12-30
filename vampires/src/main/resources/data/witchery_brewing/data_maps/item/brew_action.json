@@ -1,0 +1,10 @@
+{
+  "values": {
+    "witchery_vampires:garlic": {
+      "type": "witchery_brewing:potion_effect",
+      "capacity_required": 4,
+      "potion": "witchery_vampires:weaken_vampires",
+      "duration": 1800
+    }
+  }
+}

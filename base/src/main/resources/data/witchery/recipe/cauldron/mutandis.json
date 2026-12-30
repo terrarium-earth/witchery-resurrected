@@ -1,0 +1,20 @@
+{
+  "type": "witchery:witch_cauldron",
+  "group": "mutandis",
+  "cauldron_block": "witchery:witch_cauldron",
+  "ingredients": [
+    {
+      "item": "witchery:mandrake_root"
+    },
+    {
+      "item": "witchery:exhale_of_the_horned_one"
+    }
+  ],
+  "trigger_ingredient": {
+    "item": "minecraft:egg"
+  },
+  "result": {
+    "id": "witchery:mutandis",
+    "count": 6
+  }
+}

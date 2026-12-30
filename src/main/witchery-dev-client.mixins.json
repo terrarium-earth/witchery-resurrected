@@ -1,0 +1,9 @@
+{
+  "compatibilityLevel": "JAVA_21",
+  "package": "net.msrandom.witchery.dev.client.mixin",
+  "required": true,
+  "client": [
+    "DebugRendererMixin",
+    "RenderSystemMixin"
+  ]
+}

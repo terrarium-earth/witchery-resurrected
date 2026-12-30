@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "witchery_brewing:item/player_compass/player_compass_26"
+  }
+}

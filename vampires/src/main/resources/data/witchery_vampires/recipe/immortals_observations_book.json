@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#s#",
+    "#b#",
+    "#g#"
+  ],
+  "key": {
+    "b": {
+      "item": "minecraft:book"
+    },
+    "s": {
+      "item": "minecraft:nether_star"
+    },
+    "#": {
+      "item": "minecraft:nether_wart"
+    },
+    "g": {
+      "item": "witchery_vampires:garlic"
+    }
+  },
+  "result": {
+    "id": "witchery_vampires:immortals_observations_book"
+  }
+}

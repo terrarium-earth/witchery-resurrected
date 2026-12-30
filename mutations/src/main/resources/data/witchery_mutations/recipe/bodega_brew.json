@@ -1,0 +1,30 @@
+{
+  "type": "witchery:kettle",
+  "hat_bonus": 1,
+  "ingredients": [
+    {
+      "item": "minecraft:brown_mushroom"
+    },
+    {
+      "item": "minecraft:wheat_seeds"
+    },
+    {
+      "item": "witchery:brew_of_thorns"
+    },
+    {
+      "item": "witchery:wool_of_bat"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "witchery_mutations:owlets_wing"
+    }
+  ],
+  "heat_sources": "#witchery:heat_sources/normal_or_better",
+  "familiar_power": "#witchery:familiar_power/broom_mastery",
+  "result": {
+    "id": "witchery_mutations:brew_of_bodega",
+    "count": 3
+  }
+}

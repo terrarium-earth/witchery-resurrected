@@ -1,0 +1,33 @@
+{
+  "type": "witchery:kettle",
+  "power_required": 4000,
+  "ingredients": [
+    {
+      "item": "witchery:redstone_soup"
+    },
+    {
+      "type": "neoforge:components",
+      "items": "minecraft:potion",
+      "components": {
+        "potion_contents": "minecraft:long_regeneration"
+      }
+    },
+    {
+      "item": "minecraft:oxidized_copper"
+    },
+    {
+      "item": "witchery:attuned_stone"
+    },
+    {
+      "item": "witchery:mandrake_root"
+    },
+    {
+      "item": "witchery:rowan_sapling"
+    }
+  ],
+  "heat_sources": "#witchery:heat_sources/high",
+  "result": {
+    "id": "witchery_infusions:soul_of_the_world",
+    "count": 2
+  }
+}

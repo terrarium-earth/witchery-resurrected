@@ -1,0 +1,7 @@
+{
+  "type": "witchery:impregnated_leather_repair",
+  "ingredient": {
+    "item": "witchery_dreams:biting_belt"
+  },
+  "required": 4
+}

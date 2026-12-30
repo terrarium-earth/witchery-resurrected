@@ -1,0 +1,10 @@
+{
+    "variants": {
+      "axis=z": {
+        "model": "witchery_dreams:block/spirit_portal_ew"
+      },
+      "axis=x": {
+        "model": "witchery_dreams:block/spirit_portal_ns"
+      }
+    }
+}

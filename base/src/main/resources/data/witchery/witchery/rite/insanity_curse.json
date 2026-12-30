@@ -1,0 +1,69 @@
+{
+  "requirements": [
+    {
+      "type": "witchery:thunder"
+    }
+  ],
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery:bound_taglock_kit"
+        },
+        "identifier": "taglock"
+      },
+      {
+        "ingredient": {
+          "item": "witchery:exhale_of_the_horned_one"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:poisonous_potato"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:sugar"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery:brew_of_the_grotesque"
+        }
+      }
+    ],
+    "power": 2000
+  },
+  "circles": [
+    {
+      "glyph": "witchery:infernal_circle_glyph",
+      "size": 2
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery:misfortune_curse",
+    "next": "witchery:sinking_curse"
+  },
+  "result": {
+    "type": "witchery:curse",
+    "curse": "witchery:insanity",
+    "target": "taglock",
+    "caster_buffs": [
+      {
+        "buff": 1,
+        "predicate": {
+          "type_specific": {
+            "type": "witchery:familiar_present",
+            "powers": "#witchery:familiar_power/curse_mastery"
+          }
+        }
+      }
+    ],
+    "coven_buffs": {
+      "3": 1,
+      "6": 2
+    }
+  },
+  "group": "witchery:curse"
+}

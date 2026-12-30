@@ -1,0 +1,28 @@
+{
+  "type": "witchery:kettle",
+  "hat_bonus": 1,
+  "ingredients": [
+    {
+      "item": "minecraft:ink_sac"
+    },
+    {
+      "item": "witchery:quicklime"
+    },
+    {
+      "item": "witchery:oil_of_vitriol"
+    },
+    {
+      "item": "minecraft:slime_ball"
+    },
+    {
+      "item": "witchery:belladonna_flower"
+    },
+    {
+      "item": "witchery:rowan_berries"
+    }
+  ],
+  "result": {
+    "id": "witchery:brew_of_ink",
+    "count": 3
+  }
+}

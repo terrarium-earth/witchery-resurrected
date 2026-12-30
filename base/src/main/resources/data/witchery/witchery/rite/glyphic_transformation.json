@@ -1,0 +1,28 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery:gypsum"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery:arthana"
+        },
+        "returns": {
+          "type": "witchery:self"
+        }
+      }
+    ],
+    "power": 1000
+  },
+  "sorting_hints": {
+    "previous": "witchery:attuned_stone_charging",
+    "next": "witchery:position_waystone_transposition"
+  },
+  "result": {
+    "type": "witchery:glyphic_transformation"
+  },
+  "group": "witchery:setup"
+}

@@ -1,0 +1,37 @@
+{
+  "type": "witchery:kettle",
+  "power_required": 4000,
+  "ingredients": [
+    {
+      "item": "witchery:redstone_soup"
+    },
+    {
+      "type": "neoforge:components",
+      "items": "minecraft:potion",
+      "components": {
+        "potion_contents": "minecraft:long_invisibility"
+      }
+    },
+    {
+      "type": "neoforge:components",
+      "items": "minecraft:potion",
+      "components": {
+        "potion_contents": "minecraft:long_fire_resistance"
+      }
+    },
+    {
+      "item": "witchery:fire_protection_poppet"
+    },
+    {
+      "item": "minecraft:torch"
+    },
+    {
+      "item": "witchery:tongue_of_dog"
+    }
+  ],
+  "heat_sources": "#witchery:heat_sources/high",
+  "result": {
+    "id": "witchery_infusions:ghost_of_the_light",
+    "count": 2
+  }
+}

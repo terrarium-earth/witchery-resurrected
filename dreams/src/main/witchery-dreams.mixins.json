@@ -1,0 +1,11 @@
+{
+  "compatibilityLevel": "JAVA_21",
+  "package": "net.msrandom.witchery.dreams.mixin",
+  "required": true,
+  "mixins": [
+    "LevelTimeAccessMixin",
+    "LevelReaderMixin",
+    "BlockStateBaseMixin",
+    "NoiseChunkInterpolatedStateAccessor"
+  ]
+}

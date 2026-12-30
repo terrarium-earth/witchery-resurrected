@@ -1,0 +1,31 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery_infusions:ghost_of_the_light"
+        }
+      }
+    ],
+    "power": 2000
+  },
+  "circles": [
+    {
+      "glyph": "witchery:ritual_circle_glyph",
+      "size": 1
+    },
+    {
+      "glyph": "witchery:ritual_circle_glyph",
+      "size": 2
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery:witch_summoning",
+    "next": "witchery_infusions:earth_infusion"
+  },
+  "result": {
+    "type": "witchery_infusions:infuse_player",
+    "infusion": "witchery_infusions:light"
+  },
+  "group": "witchery:infusion"
+}

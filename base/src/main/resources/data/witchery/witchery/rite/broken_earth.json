@@ -1,0 +1,27 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery:brew_of_erosion"
+        },
+        "identifier": "brew"
+      }
+    ]
+  },
+  "circles": [
+    {
+      "glyph": "witchery:ritual_circle_glyph",
+      "size": 1
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery:portable_total_eclipse",
+    "next": "witchery:moving_earth_4"
+  },
+  "result": {
+    "type": "witchery:broken_earth",
+    "foci": "brew"
+  },
+  "group": "witchery:nature"
+}
