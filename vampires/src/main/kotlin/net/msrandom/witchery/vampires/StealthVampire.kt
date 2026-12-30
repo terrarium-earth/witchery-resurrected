@@ -2,7 +2,9 @@ package net.msrandom.witchery.vampires
 
 import net.minecraft.core.registries.Registries
 import net.minecraft.tags.TagKey
+import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.level.gameevent.GameEvent
 import net.msrandom.witchery.tags.hasCreatureTrait
 
@@ -12,6 +14,10 @@ object StealthVampire {
 
     fun isStealthVampire(entity: Entity?): Boolean {
         if (entity == null) {
+            return false
+        }
+
+        if (entity is LivingEntity && entity.hasEffect(MobEffects.GLOWING)) {
             return false
         }
 
