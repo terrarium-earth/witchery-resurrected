@@ -370,10 +370,10 @@ object MysticBranchClientHandler : MysticBranchHandler {
             start = Point(
                 null,
                 mutableListOf(),
-                0,
-                0,
-                0,
-                0,
+                0f,
+                0f,
+                0f,
+                0f,
                 0,
                 Point.Type.Drawn,
             )
@@ -381,10 +381,10 @@ object MysticBranchClientHandler : MysticBranchHandler {
             last = Point(
                 start!!,
                 mutableListOf(),
-                0,
-                0,
-                0,
-                0,
+                0f,
+                0f,
+                0f,
+                0f,
                 0,
                 Point.Type.Drawing,
             )
@@ -409,18 +409,18 @@ object MysticBranchClientHandler : MysticBranchHandler {
         val previous = last!!
 
         previous.type = Point.Type.Drawn
-        previous.x = stroke.x
-        previous.y = stroke.y
+        previous.x = stroke.x.toFloat()
+        previous.y = stroke.y.toFloat()
 
         last = Point(
             previous,
             mutableListOf(),
+            0f,
+            0f,
+            0f,
+            0f,
             0,
-            0,
-            0,
-            0,
-            0,
-            Point.Type.Drawn,
+            Point.Type.Drawing,
         )
 
         previous.next.add(last!!)
@@ -503,6 +503,9 @@ object MysticBranchClientHandler : MysticBranchHandler {
         initializeGlState()
         guiGraphics.pose().pushPose()
         val buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR)
+
+        last!!.x = yawDiff.coerceAtMost(STROKE_THRESHOLD) / STROKE_THRESHOLD
+        last!!.y = pitchDiff.coerceAtMost(STROKE_THRESHOLD) / STROKE_THRESHOLD
 
         render(buffer, guiGraphics.pose(), start!!)
         guiGraphics.pose().popPose()
@@ -821,16 +824,26 @@ object MysticBranchClientHandler : MysticBranchHandler {
             return
         }
 
+        poseStack.pushPose()
+        poseStack.translate(point.currentX, point.currentY, 0f)
+
         for (center in point.next) {
             if (center.next.isEmpty()) {
                 render(buffer, poseStack, point, center)
             } else {
                 for (end in center.next) {
                     render(buffer, poseStack, point, center, end)
+
+                    poseStack.pushPose()
+                    poseStack.translate(center.currentX, center.currentY, 0f)
+                    poseStack.translate(end.currentX, end.currentY, 0f)
                     render(buffer, poseStack, end)
+                    poseStack.popPose()
                 }
             }
         }
+
+        poseStack.popPose()
     }
 
     fun render(buffer: VertexConsumer, poseStack: PoseStack, from: Point, to: Point) {
@@ -841,11 +854,11 @@ object MysticBranchClientHandler : MysticBranchHandler {
 
         repeat(HALF_VERTEX_COUNT * 2 - 1) {
             val t = it / (HALF_VERTEX_COUNT * 2f - 1f)
-            val x = lerp(from.currentX, to.currentX, t)
-            val y = lerp(from.currentY, to.currentY, t)
+            val x = lerp(from.currentX, from.currentX + to.currentX, t)
+            val y = lerp(from.currentY, from.currentY + to.currentY, t)
 
             val color = FastColor.ARGB32.lerp(t * 2f, from.color, to.color)
-            val distance = 0.5f
+            val distance = STROKE_RADIUS
 
             quadStrip(
                 it,
@@ -873,20 +886,27 @@ object MysticBranchClientHandler : MysticBranchHandler {
     fun render(buffer: VertexConsumer, poseStack: PoseStack, from: Point, center: Point, to: Point) {
         val pose = poseStack.last()
 
+        val ax = from.currentX
+        val ay = from.currentY
+        val bx = ax + center.currentX
+        val by = ay + center.currentY
+        val cx = bx + to.currentX
+        val cy = by + to.currentY
+
         repeat(HALF_VERTEX_COUNT * 4 - 1) {
             val t = it / (HALF_VERTEX_COUNT * 4f - 1f)
             val t1 = (it + 1) / (HALF_VERTEX_COUNT * 4f - 1f)
 
-            val x = getPoint(from.currentX, center.currentX, to.currentX, t)
-            val y = getPoint(from.currentY, center.currentY, to.currentY, t)
+            val x = getPoint(ax, bx, cx, t)
+            val y = getPoint(ay, by, cy, t)
 
-            val x1 = getPoint(from.currentX, center.currentX, to.currentX, t1)
-            val y1 = getPoint(from.currentY, center.currentY, to.currentY, t1)
+            val x1 = getPoint(ax, bx, cx, t1)
+            val y1 = getPoint(ay, by, cy, t1)
 
             val angle = atan2(y1 - y, x1 - x) + Mth.HALF_PI
             val xDir = Mth.cos(angle)
             val yDir = Mth.sin(angle)
-            val distance = 0.5f
+            val distance = STROKE_RADIUS
 
             val color = if (t < 0.5f) {
                 FastColor.ARGB32.lerp(t * 2f, from.color, center.color)
@@ -945,10 +965,10 @@ object MysticBranchClientHandler : MysticBranchHandler {
     class Point(
         val previous: Point?,
         val next: MutableList<Point>,
-        var x: Int,
-        var y: Int,
-        val lastX: Int,
-        val lastY: Int,
+        var x: Float,
+        var y: Float,
+        val lastX: Float,
+        val lastY: Float,
         val lastChange: Long,
         var type: Type,
     ) {
