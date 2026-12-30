@@ -1,4 +1,12 @@
 cloche {
+    metadata {
+        name = "Witchery: Resurrected - Covens"
+
+        description = """
+            Everything a Witch needs to form, call, and participate in a Coven of their peers.
+            Try not to upset them.
+        """
+    }
     singleTarget {
         neoforge {
             mixins.from("src/main/witchery-covens.mixins.json")

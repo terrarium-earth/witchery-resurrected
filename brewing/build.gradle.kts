@@ -1,4 +1,12 @@
 cloche {
+    metadata {
+        name = "Witchery: Resurrected - Brewing"
+
+        description = """
+            Everything a Witch needs to perform Rituals and bottle Brews around their Cauldron's roiling hellbroth.
+            Claim one of Leonard's urns only once prepared.
+        """
+    }
     singleTarget {
         neoforge {
             mixins.from(

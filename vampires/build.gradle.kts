@@ -1,4 +1,12 @@
 cloche {
+    metadata {
+        name = "Witchery: Resurrected - Vampires"
+
+        description = """
+            Everything a Witch needs to taint their blood with Lilith's Curse, becoming an undying, bloodthirsty Gentlewitch.
+            Just watch out for the sun.
+        """
+    }
     singleTarget {
         neoforge {
             accessWideners.from(files("witchery_vampires.accessWidener"))
