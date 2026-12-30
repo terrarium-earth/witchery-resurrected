@@ -37,7 +37,7 @@
   },
   "block.bear_trap.click": {
     "sounds": [
-      "witchery:random/click"
+      "witchery_werewolves:random/click"
     ]
   },
   "block.bear_trap.mantrap": {
