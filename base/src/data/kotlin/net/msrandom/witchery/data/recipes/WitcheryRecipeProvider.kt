@@ -132,7 +132,6 @@ class WitcheryRecipeProvider(output: PackOutput, registries: CompletableFuture<H
 
             SimpleCookingRecipeBuilder
                 .smelting(Ingredient.of(sapling), RecipeCategory.BREWING, WitcheryIngredientItems.WOOD_ASH, 0f, 200)
-                .unlockedBy("has_the_recipe", RecipeUnlockedTrigger.unlocked(id))
                 .unlockedBy("has_sapling", has(sapling))
                 .save(recipeOutput, WitcheryResurrected.identifier("smelting_wood_ash/$saplingKey"))
 

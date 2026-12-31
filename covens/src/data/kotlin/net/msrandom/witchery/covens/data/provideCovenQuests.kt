@@ -52,7 +52,7 @@ fun provideCovenQuests(context: BootstrapContext<CovenQuest>) {
 
     register(
         "seer_stone",
-        FetchItemCovenQuest(Ingredient.of(WitcheryCovens.seerStone), 2, 1, 0, true, ConstantValue.exactly(0f), Optional.empty(), AdvancementRewards.EMPTY)
+        FetchItemCovenQuest(Ingredient.of(WitcheryCovens.seerStone), 2, Optional.of(1), 0, true, ConstantValue.exactly(0f), Optional.empty(), AdvancementRewards.EMPTY)
     )
 
     register("bone", Items.BONE, 30, 1, 0f)
