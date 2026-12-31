@@ -238,10 +238,6 @@ object WitcheryVampiresClient {
                     -1
                 }
             },
-            /*            TransformationItems.dawnHunterHat,
-                        TransformationItems.dawnHunterCoat,
-                        TransformationItems.dawnHunterLeggings,
-                        TransformationItems.dawnHunterBoots,*/
             VampireItems.vampireTopHat,
             VampireItems.vampireHelmet,
             VampireItems.vampireWaistCoat,
@@ -249,16 +245,6 @@ object WitcheryVampiresClient {
             VampireItems.vampireChestplate,
             VampireItems.vampirePants,
             VampireItems.vampireSkirt,
-            VampireItems.vampireShoes
         )
-        /*
-                event.register(
-                    { stack, tintIndex ->
-                        if (tintIndex == 0 && stack.hasTag() && stack.getOrCreateTag().contains("Color")) stack.getOrCreateTag()
-                            .getInt("Color") else -1
-                    },
-                    VampireItems.sunGrenade
-                )
-                */
     }
 }

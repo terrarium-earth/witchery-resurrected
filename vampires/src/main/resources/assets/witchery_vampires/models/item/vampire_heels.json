@@ -1,7 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "witchery_vampires:item/vampire_shoes",
-    "layer1": "witchery_vampires:item/vampire_shoes"
+    "layer0": "witchery_vampires:item/vampire_heels"
   }
 }

@@ -34,39 +34,53 @@ class RiteEffectSummonFamiliar(private val radius: Int) : SimpleRiteEffect() {
     override val type get() = WitcheryRiteEffectTypes.familiarSummoning
 
     override fun update(world: Level, position: BlockPos, ticks: Int, ritual: ActiveRite, context: Unit): RiteStep.Result {
-        if (!world.isClientSide) {
-            val r = radius
-            val bounds = AABB.encapsulatingFullBlocks(position.offset(-r, 0, -r), position.offset(r, 1, r))
-            var bound = false
-            val boundPlayers = world.getEntitiesOfClass(Player::class.java, bounds)
+        val r = radius
+        val bounds = AABB.encapsulatingFullBlocks(position.offset(-r, 0, -r), position.offset(r, 1, r))
+        var bound = false
+        val boundPlayers = world.getEntitiesOfClass(Player::class.java, bounds)
 
-            for (player in boundPlayers) {
-                val familiar = player.boundFamiliar
+        for (player in boundPlayers) {
+            val familiar = player.boundFamiliar ?: continue
 
-                if (familiar == null) {
+            val entity = getBoundFamiliarEntityById(player, familiar.id)
+
+            if (entity != null) {
+                TeleportationUtil.teleport(player.x, player.y, player.z, player.level().dimension(), entity)
+            } else {
+                if (player.summonFamiliar(familiar, position.x + 0.5, position.y + 0.001, position.z + 0.5) == null) {
                     continue
                 }
 
-                val entity = getBoundFamiliarEntityById(player, familiar.id)
-
-                if (entity != null) {
-                    TeleportationUtil.teleport(player.x, player.y, player.z, player.level().dimension(), entity)
-                } else {
-                    if (player.summonFamiliar(familiar, position.x + 0.5, position.y + 0.001, position.z + 0.5) == null) {
-                        continue
-                    }
-
-                    world.addNewParticles(ParticleTypes.INSTANT_EFFECT, position.x + 0.5, position.y + 0.001, position.z + 0.5, 0.0, 20, 1.0, 1.0)
-                }
-
-                bound = true
+                world.addNewParticles(
+                    ParticleTypes.INSTANT_EFFECT,
+                    position.x + 0.5,
+                    position.y + 0.001,
+                    position.z + 0.5,
+                    0.0,
+                    20,
+                    1.0,
+                    1.0
+                )
             }
-            if (!bound) {
-                return RiteStep.Result.Abort
-            }
-            world.playSound(null, position, SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.5f, world.randomPitch)
-            world.addNewParticles(ParticleTypes.INSTANT_EFFECT, position.x + 0.5, position.y.toDouble(), position.z + 0.5, 0.0, 20, 1.0, 2.0)
+
+            bound = true
         }
+        if (!bound) {
+            return RiteStep.Result.Abort
+        }
+
+        world.playSound(null, position, SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.5f, world.randomPitch)
+        world.addNewParticles(
+            ParticleTypes.INSTANT_EFFECT,
+            position.x + 0.5,
+            position.y.toDouble(),
+            position.z + 0.5,
+            0.0,
+            20,
+            1.0,
+            2.0
+        )
+
         return RiteStep.Result.Complete
     }
 }

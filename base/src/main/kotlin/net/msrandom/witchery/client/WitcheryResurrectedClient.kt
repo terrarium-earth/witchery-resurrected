@@ -384,8 +384,6 @@ object WitcheryResurrectedClient {
                     0f
                 }
             })
-
-
     }
 
     fun registerBlockRenderTypes(setBlockRenderType: (Block, RenderType) -> Unit) {

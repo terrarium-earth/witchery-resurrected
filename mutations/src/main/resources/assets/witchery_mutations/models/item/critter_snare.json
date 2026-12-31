@@ -1,0 +1,14 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "witchery_mutations:item/critter_snare"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "witchery_mutations:full": 1
+      },
+      "model": "witchery_mutations:item/full_critter_snare"
+    }
+  ]
+}

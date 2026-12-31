@@ -234,6 +234,11 @@ fun Player.summonFamiliar(info: FamiliarInstance, x: Double, y: Double, z: Doubl
         entity.health = entity.maxHealth
     }
 
+    if (entity is TamableAnimal) {
+        entity.setTame(true, false)
+        entity.ownerUUID = this.uuid
+    }
+
     level().addFreshEntity(entity)
     level().broadcastEntityEvent(entity, EntityEvent.TAMING_SUCCEEDED)
 

@@ -5,11 +5,14 @@ import net.minecraft.client.model.geom.builders.CubeDeformation
 import net.minecraft.client.renderer.ItemBlockRenderTypes
 import net.minecraft.client.renderer.RenderType
 import net.minecraft.client.renderer.entity.EntityRenderers
+import net.minecraft.client.renderer.item.ItemProperties
 import net.minecraft.util.FastColor
 import net.minecraft.world.item.DyeColor
+import net.msrandom.witchery.WitcheryResurrected
 import net.msrandom.witchery.client.WitcheryResurrectedClient
 import net.msrandom.witchery.client.WitcheryResurrectedClient.bindItemRenderer
 import net.msrandom.witchery.client.setRenderer
+import net.msrandom.witchery.init.items.WitcheryGeneralItems
 import net.msrandom.witchery.mutations.WitcheryPlayerForms
 import net.msrandom.witchery.mutations.block.MutationBlocks
 import net.msrandom.witchery.mutations.block.entity.MutationTileEntities
@@ -22,6 +25,7 @@ import net.msrandom.witchery.mutations.client.renderer.entity.RenderOwl
 import net.msrandom.witchery.mutations.client.renderer.entity.RenderWingedMonkey
 import net.msrandom.witchery.mutations.client.renderer.entity.model.ModelOwl
 import net.msrandom.witchery.mutations.entity.MutationEntities
+import net.msrandom.witchery.mutations.item.MutationComponents
 import net.msrandom.witchery.mutations.item.MutationItems
 import net.neoforged.api.distmarker.Dist
 import net.neoforged.bus.api.SubscribeEvent
@@ -69,6 +73,17 @@ object MutationsClient {
             WitcheryResurrectedClient.addPlayerFormRenderer(WitcheryPlayerForms.NEWT, ::NewtFormRenderer)
 
             WitcheryResurrectedClient.registerBookItemScreen(MutationItems.mutationsBook, ::MutationsBookScreen)
+
+            ItemProperties.register(
+                MutationBlocks.critterSnare.asItem(),
+                WitcheryMutations.identifier("full")
+            ) { stack, _, _, _ ->
+                if (stack.has(MutationComponents.trappedCreature)) {
+                    1f
+                } else {
+                    0f
+                }
+            }
         }
     }
 

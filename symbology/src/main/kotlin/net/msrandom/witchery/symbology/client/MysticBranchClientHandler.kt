@@ -26,12 +26,6 @@ import java.util.*
 import kotlin.math.abs
 import kotlin.math.atan2
 
-// Reference: around crosshair, all directions besides the one being drawn get shrunk as its drawn
-// Cells: points with 4 possible directions flagged on them, a line is drawn from the edge of the cell in each direction to the center
-// Ghost: a special cell that predicts the "inferred" directions that will be created after a cell is added
-// For lerping:
-//   The line currently being drawn should simply be lerped across its points
-//   The ghost should be rotated to match the direction of its new for, and the directions that don't match should shrink
 object MysticBranchClientHandler : MysticBranchHandler {
     val LAYER_ID = WitcherySymbology.identifier("mystic_branch")
 
@@ -108,7 +102,8 @@ object MysticBranchClientHandler : MysticBranchHandler {
         gridPosX -= stroke.x
         gridPosY -= stroke.y
 
-        val connections = grid[gridPosX][gridPosY]
+        val connections = grid.getOrNull(gridPosX)?.getOrNull(gridPosY) ?: return
+
         connections.add(stroke)
 
         previous.type = Point.Type.Drawn
