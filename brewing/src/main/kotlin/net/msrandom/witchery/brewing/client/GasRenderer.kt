@@ -10,12 +10,15 @@ import net.minecraft.client.renderer.ShaderInstance
 import net.msrandom.witchery.brewing.WitcheryBrewing
 import net.msrandom.witchery.brewing.block.entity.TileEntityGasBrew
 import net.neoforged.neoforge.client.event.RegisterShadersEvent
+import net.neoforged.neoforge.client.model.pipeline.VertexConsumerWrapper
+import org.joml.Vector4f
 import org.lwjgl.opengl.GL11
 import org.lwjgl.opengl.GL12
 import org.lwjgl.opengl.GL30
 import org.lwjgl.opengl.GL32
 import org.lwjgl.system.MemoryUtil
 import java.util.*
+import kotlin.math.log
 import kotlin.math.log2
 import kotlin.math.pow
 
@@ -175,14 +178,14 @@ object GasRenderer {
 
         densityShader.apply()
 
-        //GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, densityFramebufferId)
+        GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, densityFramebufferId)
 
-/*        RenderSystem.viewport(
+        RenderSystem.viewport(
             0,
             0,
             mainRenderTarget.width / RESOLUTION_SCALE,
             mainRenderTarget.height / RESOLUTION_SCALE
-        )*/
+        )
 
         val nearPlane = 0.01f
         val farPlane = Minecraft.getInstance().gameRenderer.depthFar
@@ -198,7 +201,7 @@ object GasRenderer {
                 upload()
             }
 
-            //GL30.glFramebufferTextureLayer(GL30.GL_DRAW_FRAMEBUFFER, GL30.GL_COLOR_ATTACHMENT0, densityTextureId, 0, z)
+            GL30.glFramebufferTextureLayer(GL30.GL_DRAW_FRAMEBUFFER, GL30.GL_COLOR_ATTACHMENT0, densityTextureId, 0, z)
 
             triangleVertexBuffer.draw()
         }
@@ -224,6 +227,9 @@ object GasRenderer {
 
         val poseStack = PoseStack()
         val cameraPosition = minecraft.gameRenderer.mainCamera.position
+        val nearPlane = 0.01f
+        val farPlane = Minecraft.getInstance().gameRenderer.depthFar
+        val depthScale = farPlane / nearPlane
 
         minecraft.levelRenderer.iterateVisibleBlockEntities { entity ->
             if (entity !is TileEntityGasBrew) {
@@ -242,36 +248,52 @@ object GasRenderer {
                 DefaultVertexFormat.POSITION_COLOR
             )
 
-            quad(builder, poseStack.last(), color)
+            val consumer = object : VertexConsumerWrapper(builder) {
+                override fun addVertex(x: Float, y: Float, z: Float): VertexConsumer {
+                    val transformedPos = Vector4f(x, y, z, 1f).mul(RenderSystem.getModelViewMatrix())
+
+                    val depth = -transformedPos.z()
+
+                    val planeIndex = (log(depth / nearPlane, depthScale) * DENSITY_TEXTURE_DEPTH).toInt()
+
+                    if (planeIndex >= 0) {
+                        occupiedPlanes.set(planeIndex)
+                    }
+
+                    return super.addVertex(x, y, z)
+                }
+            }
+
+            quad(consumer, poseStack.last(), color)
 
             poseStack.pushPose()
             poseStack.translate(0f, 0f, 1f)
             poseStack.mulPose(Axis.YP.rotationDegrees(90f))
-            quad(builder, poseStack.last(), color)
+            quad(consumer, poseStack.last(), color)
             poseStack.popPose()
 
             poseStack.pushPose()
             poseStack.translate(1f, 0f, 1f)
             poseStack.mulPose(Axis.YP.rotationDegrees(180f))
-            quad(builder, poseStack.last(), color)
+            quad(consumer, poseStack.last(), color)
             poseStack.popPose()
 
             poseStack.pushPose()
             poseStack.translate(1f, 0f, 0f)
             poseStack.mulPose(Axis.YP.rotationDegrees(270f))
-            quad(builder, poseStack.last(), color)
+            quad(consumer, poseStack.last(), color)
             poseStack.popPose()
 
             poseStack.pushPose()
             poseStack.translate(0f, 1f, 0f)
             poseStack.mulPose(Axis.XP.rotationDegrees(90f))
-            quad(builder, poseStack.last(), color)
+            quad(consumer, poseStack.last(), color)
             poseStack.popPose()
 
             poseStack.pushPose()
             poseStack.translate(0f, 0f, 1f)
             poseStack.mulPose(Axis.XP.rotationDegrees(270f))
-            quad(builder, poseStack.last(), color)
+            quad(consumer, poseStack.last(), color)
             poseStack.popPose()
 
             poseStack.popPose()
