@@ -48,7 +48,7 @@ class RiteEffectSummonCreature(
         while (y.y <= pos.y + 3) {
             var obstructed = false
 
-            CircleUtils.filled(4) { x, z ->
+            CircleUtils.filled(3) { x, z ->
                 if (x == 0 && z == 0) {
                     return@filled
                 }
