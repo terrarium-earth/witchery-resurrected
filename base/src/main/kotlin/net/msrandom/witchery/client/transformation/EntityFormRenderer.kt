@@ -89,8 +89,8 @@ abstract class EntityFormRenderer<E : LivingEntity, R : LivingEntityRenderer<E, 
         proxyEntity.swinging = player.swinging
         proxyEntity.attackAnim = player.attackAnim
         proxyEntity.oAttackAnim = player.oAttackAnim
-        proxyEntity.yBodyRot = if (gui) 0.0f else player.yBodyRot
-        proxyEntity.yBodyRotO = if (gui) 0.0f else player.yBodyRotO
+        proxyEntity.yBodyRot = player.yBodyRot
+        proxyEntity.yBodyRotO = player.yBodyRotO
         proxyEntity.tickCount = player.tickCount
         // proxyEntity.removed = false
         proxyEntity.hurtMarked = player.hurtMarked
@@ -103,8 +103,14 @@ abstract class EntityFormRenderer<E : LivingEntity, R : LivingEntityRenderer<E, 
         proxyEntity.fallFlyTicks = player.fallFlyingTicks
 
         if (shouldRenderArm()) {
-            proxyEntity.setItemInHand(InteractionHand.MAIN_HAND, player.mainHandItem)
-            proxyEntity.setItemInHand(InteractionHand.OFF_HAND, player.offhandItem)
+            if (shouldRenderItems(InteractionHand.MAIN_HAND)) {
+                proxyEntity.setItemInHand(InteractionHand.MAIN_HAND, player.mainHandItem)
+            }
+
+            if (shouldRenderItems(InteractionHand.OFF_HAND)) {
+                proxyEntity.setItemInHand(InteractionHand.OFF_HAND, player.offhandItem)
+            }
+
             if (player.swinging) {
                 proxyEntity.setLivingEntityFlag(2, player.usedItemHand == InteractionHand.OFF_HAND)
             } else {

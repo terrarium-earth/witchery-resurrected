@@ -34,5 +34,9 @@ abstract class CreatureFormProxyRenderer<R : LivingEntityRenderer<out LivingEnti
 
     protected abstract fun setProxyRenderer(renderer: PlayerRenderer)
 
-    protected fun getYaw(entity: LivingEntity, gui: Boolean, partialTicks: Float) = if (gui) 0f else entity.yRotO + (entity.yRot - entity.yRotO) * partialTicks
+    protected fun getYaw(entity: LivingEntity, gui: Boolean, partialTicks: Float) = if (gui) {
+        0f
+    } else {
+        entity.yRotO + (entity.yRot - entity.yRotO) * partialTicks
+    }
 }

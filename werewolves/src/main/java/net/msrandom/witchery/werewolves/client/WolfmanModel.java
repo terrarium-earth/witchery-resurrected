@@ -25,16 +25,19 @@ public class WolfmanModel extends HumanoidModel<EntityWolfman> {
         MeshDefinition meshdefinition = new MeshDefinition();
         PartDefinition partdefinition = meshdefinition.getRoot();
 
-        PartDefinition head = partdefinition.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -6.0F, -7.0F, 8.0F, 8.0F, 8.0F)
+        PartDefinition head = partdefinition.addOrReplaceChild("head", CubeListBuilder.create()
+                .texOffs(0, 0).addBox(-4.0F, -6.0F, -7.0F, 8.0F, 8.0F, 8.0F)
                 .texOffs(30, 8).addBox(-4.0F, 2.0F, -7.0F, 8.0F, 4.0F, 8.0F)
                 .texOffs(82, 0).addBox(-4.0F, -6.0F, 1.0F, 8.0F, 8.0F, 4.0F)
                 .texOffs(30, 0).addBox(-2.0F, -2.0F, -11.0F, 4.0F, 4.0F, 4.0F)
                 .texOffs(68, 4).addBox(-2.0F, 2.0F, -11.0F, 4.0F, 1.0F, 0.0F), PartPose.offset(0.0F, -1.8889F, -5.5225F));
 
-        PartDefinition right_ear_r1 = head.addOrReplaceChild("right_ear_r1", CubeListBuilder.create().texOffs(32, 8).addBox(-1.0F, -4.0F, 0.0F, 2.0F, 5.0F, 0.0F)
+        PartDefinition right_ear_r1 = head.addOrReplaceChild("right_ear_r1", CubeListBuilder.create()
+                .texOffs(32, 8).addBox(-1.0F, -4.0F, 0.0F, 2.0F, 5.0F, 0.0F)
                 .texOffs(32, 8).mirror().addBox(5.0F, -4.0F, 0.0F, 2.0F, 5.0F, 0.0F), PartPose.offsetAndRotation(-3.0F, -6.0F, -3.95F, -0.3927F, 0.0F, 0.0F));
 
-        PartDefinition right_ear_r2 = head.addOrReplaceChild("right_ear_r2", CubeListBuilder.create().texOffs(25, 1).addBox(-1.0F, -4.0F, 0.0F, 2.0F, 5.0F, 0.0F)
+        PartDefinition right_ear_r2 = head.addOrReplaceChild("right_ear_r2", CubeListBuilder.create()
+                .texOffs(25, 1).addBox(-1.0F, -4.0F, 0.0F, 2.0F, 5.0F, 0.0F)
                 .texOffs(25, 1).mirror().addBox(5.0F, -4.0F, 0.0F, 2.0F, 5.0F, 0.0F), PartPose.offsetAndRotation(-3.0F, -6.0F, -4.0F, -0.3927F, 0.0F, 0.0F));
 
         PartDefinition top_fluff_r1 = head.addOrReplaceChild("top_fluff_r1", CubeListBuilder.create().texOffs(65, 7).addBox(-4.0F, -2.0F, 0.0F, 8.0F, 2.0F, 0.0F), PartPose.offsetAndRotation(0.0F, -6.0F, -7.0F, -0.7854F, 0.0F, 0.0F));
@@ -43,7 +46,8 @@ public class WolfmanModel extends HumanoidModel<EntityWolfman> {
 
         PartDefinition left_fluff_r1 = head.addOrReplaceChild("left_fluff_r1", CubeListBuilder.create().texOffs(55, 1).mirror().addBox(0.0F, -4.5F, 0.0F, 4.0F, 9.0F, 0.0F), PartPose.offsetAndRotation(4.0F, -1.5F, -7.0F, 0.0F, -0.7854F, 0.0F));
 
-        PartDefinition body = partdefinition.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 16).addBox(-5.5F, 0.0F, -3.0F, 11.0F, 10.0F, 8.0F)
+        PartDefinition body = partdefinition.addOrReplaceChild("body", CubeListBuilder.create()
+                .texOffs(0, 16).addBox(-5.5F, 0.0F, -3.0F, 11.0F, 10.0F, 8.0F)
                 .texOffs(0, 75).addBox(-5.5F, 10.0F, -3.0F, 11.0F, 3.0F, 8.0F)
                 .texOffs(0, 34).addBox(-5.0F, 10.0F, -3.0F, 10.0F, 7.0F, 6.0F)
                 .texOffs(26, 56).addBox(-5.0F, 17.0F, -3.0F, 10.0F, 3.0F, 6.0F), PartPose.offsetAndRotation(0.0F, -4.0631F, -4.2262F, 0.4363F, 0.0F, 0.0F));
@@ -55,16 +59,18 @@ public class WolfmanModel extends HumanoidModel<EntityWolfman> {
 
         PartDefinition hat = partdefinition.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
 
-        PartDefinition left_arm = partdefinition.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(38, 22).mirror().addBox(0.0F, -1.0F, -2.5F, 4.0F, 19.0F, 5.0F)
+        PartDefinition left_arm = partdefinition.addOrReplaceChild("left_arm", CubeListBuilder.create()
+                .texOffs(38, 22).mirror().addBox(0.0F, -1.0F, -2.5F, 4.0F, 19.0F, 5.0F)
                 .texOffs(59, 28).mirror().addBox(1.0F, 18.0F, 2.5F, 3.0F, 3.0F, 0.0F)
                 .texOffs(59, 28).mirror().addBox(1.0F, 18.0F, -2.5F, 3.0F, 3.0F, 0.0F)
                 .texOffs(58, 32).mirror().addBox(1.0F, 18.0F, -1.0F, 3.0F, 4.0F, 2.0F)
-                .texOffs(42, 65).addBox(4.0F, 1.0F, -0.5F, 4.0F, 16.0F, 0.0F), PartPose.offset(5.5F, -2.2505F, -3.3809F));
+                .texOffs(42, 65).mirror(false).addBox(4.0F, 1.0F, -0.5F, 4.0F, 16.0F, 0.0F), PartPose.offset(5.5F, -2.2505F, -3.3809F));
 
         PartDefinition right_leg = partdefinition.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(0, 47).addBox(-2.5F, 0.0F, -3.0F, 5.0F, 9.0F, 5.0F)
                 .texOffs(0, 61).addBox(-2.5F, 6.0F, 2.0F, 5.0F, 9.0F, 5.0F), PartPose.offsetAndRotation(-3.0F, 10.4378F, 2.5357F, -0.6109F, 0.0F, 0.0F));
 
-        PartDefinition right_arm = partdefinition.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(38, 22).addBox(-4.0F, -1.0F, -2.5F, 4.0F, 19.0F, 5.0F)
+        PartDefinition right_arm = partdefinition.addOrReplaceChild("right_arm", CubeListBuilder.create()
+                .texOffs(38, 22).addBox(-4.0F, -1.0F, -2.5F, 4.0F, 19.0F, 5.0F)
                 .texOffs(58, 32).addBox(-4.0F, 18.0F, -1.0F, 3.0F, 4.0F, 2.0F)
                 .texOffs(59, 28).addBox(-4.0F, 18.0F, -2.5F, 3.0F, 3.0F, 0.0F)
                 .texOffs(59, 28).addBox(-4.0F, 18.0F, 2.5F, 3.0F, 3.0F, 0.0F)
