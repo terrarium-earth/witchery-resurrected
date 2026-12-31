@@ -18,6 +18,10 @@ class ItemSleepingBrew(properties: Properties) : ItemGlassBrew(properties) {
             return
         }
 
+        if (entity.getData(DreamsDataExtensions.MANIFESTED_GHOST)) {
+            return
+        }
+
         entity.setData(DreamsDataExtensions.SLEEPING_ITEM, stack.copyWithCount(1))
 
         world.playSound(null, entity.blockPosition(), SoundEvents.PLAYER_BURP, entity.soundSource, 0.5f, world.random.nextFloat() * 0.1f + 0.9f)

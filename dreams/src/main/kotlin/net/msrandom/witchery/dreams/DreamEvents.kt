@@ -67,6 +67,10 @@ object DreamEvents {
         val entity = event.entity
         val level = entity.level()
 
+        if (entity.getData(DreamsDataExtensions.MANIFESTED_GHOST)) {
+            return
+        }
+
         if (level.dimensionTypeRegistration().value().bedWorks() && !level.isClientSide) {
             val result = event.resultStack
             event.resultStack = ItemStack.EMPTY
@@ -110,7 +114,7 @@ object DreamEvents {
         } else if (from == WitcheryDreams.SPIRIT_WORLD) {
             if (manifestedAsGhost) {
                 // Manifest as ghost, via spirit world
-                SpiritWorldHandler.preManifestPlayerInOverworldAsGhost(player)
+                SpiritWorldHandler.preManifestAsGhost(player)
             }
         }
     }
@@ -124,7 +128,7 @@ object DreamEvents {
         if (event.to == WitcheryDreams.SPIRIT_WORLD) {
             if (manifestedAsGhost) {
                 // Return from manifesting as a ghost, like when using icy needle or when time is up
-                SpiritWorldHandler.postReturnGhostPlayerToSpiritWorld(player)
+                SpiritWorldHandler.postReturnGhostToSpiritWorld(player)
             } else {
                 // Go to spirit world while being awake, like from the brew of sleeping or a command
                 SpiritWorldHandler.useSpiritWorldData(player)
@@ -132,7 +136,7 @@ object DreamEvents {
         } else if (event.from == WitcheryDreams.SPIRIT_WORLD) {
             if (manifestedAsGhost) {
                 // Manifest as ghost, via spirit world
-                SpiritWorldHandler.postManifestPlayerInOverworldAsGhost(player)
+                SpiritWorldHandler.postManifestAsGhost(player)
             } else {
                 // Wake up, like from dying or using an icy needle
                 SpiritWorldHandler.returnPlayerToOverworld(player, false)
@@ -188,13 +192,12 @@ object DreamEvents {
             event.cancellationResult = InteractionResult.sidedSuccess(level.isClientSide)
             event.isCanceled = true
 
-            player.setData(DreamsDataExtensions.MANIFESTED_GHOST, false)
-
             if (level.isClientSide) {
                 return
             }
 
             SpiritWorldHandler.teleportToSpiritWorld(player)
+            player.setData(DreamsDataExtensions.MANIFESTED_GHOST, false)
         }
     }
 
@@ -287,8 +290,8 @@ object DreamEvents {
         }
 
         if (timeRemaining <= 0) {
-            player.setData(DreamsDataExtensions.MANIFESTED_GHOST, false)
             SpiritWorldHandler.teleportToSpiritWorld(player)
+            player.setData(DreamsDataExtensions.MANIFESTED_GHOST, false)
         } else {
             player.setData(DreamsDataExtensions.MANIFESTATION_TICKS_REMAINING, timeRemaining)
         }

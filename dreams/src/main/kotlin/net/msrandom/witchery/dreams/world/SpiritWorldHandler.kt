@@ -95,9 +95,8 @@ object SpiritWorldHandler {
             player.yRot,
             0.0f
         )
-        player.level().addFreshEntity(sleepingBody)
 
-        player.setData(DreamsDataExtensions.SLEEPING_BODY_ID, Optional.of(sleepingBody.getUUID()))
+        player.level().addFreshEntity(sleepingBody)
 
         dropPlayerBackpack(player)
     }
@@ -146,8 +145,8 @@ object SpiritWorldHandler {
     }
 
     @JvmStatic
-    fun returnPlayerToOverworld(player: Player?, fromGhostWalking: Boolean) {
-        if (player == null || player.level().isClientSide) {
+    fun returnPlayerToOverworld(player: Player, fromGhostWalking: Boolean) {
+        if (player.level().isClientSide) {
             return
         }
 
@@ -160,15 +159,6 @@ object SpiritWorldHandler {
         if (fromSpiritWorld) {
             preserveItems(player, PRESERVE_FROM_SPIRIT_WORLD) {
                 returnFromSpiritWorld(player)
-
-                val sleepingBodyId = player.getData(DreamsDataExtensions.SLEEPING_BODY_ID).orElse(null)
-                val sleepingBody = if (sleepingBodyId == null) {
-                    null
-                } else {
-                    (player.level() as ServerLevel).getEntity(sleepingBodyId)
-                }
-
-                sleepingBody?.discard()
             }
         } else {
             // TODO Put items in spirit world inventory if they're under the tag PRESERVE_FROM_GHOST_WALKING but not PRESERVE_FROM_SPIRIT_WORLD.
@@ -176,8 +166,6 @@ object SpiritWorldHandler {
                 stopManifestingInOverworld(player)
             }
         }
-
-        player.removeData(DreamsDataExtensions.SLEEPING_BODY_ID)
 
         player.setData(DreamsDataExtensions.NIGHTMARE_TYPES, emptyList())
         player.clearFire()
@@ -191,7 +179,7 @@ object SpiritWorldHandler {
         dropPlayerBackpack(player)
     }
 
-    fun postReturnGhostPlayerToSpiritWorld(player: Player) {
+    fun postReturnGhostToSpiritWorld(player: Player) {
         player.setData(DreamsDataExtensions.MANIFESTED_GHOST, false)
 
         preserveItems(player, PRESERVE_FROM_GHOST_WALKING) {
@@ -199,21 +187,17 @@ object SpiritWorldHandler {
         }
     }
 
-    fun preManifestPlayerInOverworldAsGhost(player: Player) {
+    fun preManifestAsGhost(player: Player) {
         dropPlayerBackpack(player)
     }
 
-    fun postManifestPlayerInOverworldAsGhost(player: Player) {
+    fun postManifestAsGhost(player: Player) {
         preserveItems(player, PRESERVE_TO_GHOST_WALKING) {
             manifestAsGhost(player)
         }
     }
 
     fun teleportToSpiritWorld(player: Player): Boolean {
-        if (player.getData(DreamsDataExtensions.MANIFESTED_GHOST)) {
-            return false
-        }
-
         val spiritWorld = player.server!!.getLevel(WitcheryDreams.SPIRIT_WORLD)
 
         if (spiritWorld != null) {
