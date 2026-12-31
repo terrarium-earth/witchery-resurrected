@@ -6,7 +6,7 @@ import net.minecraft.world.entity.Entity
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
-import net.msrandom.witchery.brewing.block.BrewingBlocks.temporaryHold
+import net.msrandom.witchery.brewing.block.BrewingBlocks
 import net.msrandom.witchery.util.CircleUtils.filledSphere
 
 class TidalHoldBrewEffect : BrewEffect(0) {
@@ -33,7 +33,7 @@ class TidalHoldBrewEffect : BrewEffect(0) {
             val pos = position.offset(x, y, z)
 
             if (world.getBlockState(pos).`is`(Blocks.WATER)) {
-                temporaryHold.hold(world, pos, duration, thrower, playerThrown)
+                BrewingBlocks.heldWater.hold(world, pos, duration, thrower, playerThrown)
             }
         }
     }

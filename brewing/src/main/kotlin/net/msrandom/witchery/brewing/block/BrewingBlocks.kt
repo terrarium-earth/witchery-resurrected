@@ -4,7 +4,6 @@ import net.msrandom.witchery.brewing.WitcheryBrewing
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.SlabBlock
 import net.minecraft.world.item.BlockItem
-import net.msrandom.witchery.WitcheryResurrected
 import net.msrandom.witchery.brewing.item.BrewingItems
 import net.msrandom.witchery.init.WitcheryBlocks
 import net.minecraft.sounds.SoundEvents
@@ -45,10 +44,33 @@ object BrewingBlocks : BlockContentRegistrar(WitcheryBrewing.MOD_ID) {
     )
 
     @JvmStatic
-    val temporaryHold by create(
-        "removed",
-        { HoldBlock(BlockBehaviour.Properties.of().noCollission().mapColor(MapColor.NONE).noLootTable()) },
-        null
+    val heldWater by create(
+        "held_water",
+        {
+            TemporaryHoldBlock(
+                Blocks.WATER.defaultBlockState(),
+                BlockBehaviour.Properties.of()
+                    .noCollission()
+                    .mapColor(MapColor.NONE)
+                    .noLootTable()
+            )
+        },
+        null,
+    )
+
+    @JvmStatic
+    val heldLava by create(
+        "held_lava",
+        {
+            TemporaryHoldBlock(
+                Blocks.LAVA.defaultBlockState(),
+                BlockBehaviour.Properties.of()
+                    .noCollission()
+                    .mapColor(MapColor.NONE)
+                    .noLootTable()
+            )
+        },
+        null,
     )
 
     @JvmStatic

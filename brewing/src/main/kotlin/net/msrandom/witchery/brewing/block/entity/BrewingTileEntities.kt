@@ -25,12 +25,4 @@ object BrewingTileEntities : ContentRegistrar<BlockEntityType<*>>(Registries.BLO
             BrewingBlocks.gasBrew,
         )
     }
-
-    @JvmStatic
-    val hold by WitcheryTileEntities.create("hold", this) {
-        BlockEntityType.Builder.of(
-            ::HoldBlockEntity,
-            BrewingBlocks.temporaryHold,
-        )
-    }
 }

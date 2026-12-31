@@ -33,7 +33,7 @@ class LavaHoldBrewEffect : BrewEffect(0) {
             val pos = position.offset(x, y, z)
 
             if (world.getBlockState(pos).`is`(Blocks.LAVA)) {
-                BrewingBlocks.temporaryHold.hold(world, pos, duration, thrower, playerThrown)
+                BrewingBlocks.heldLava.hold(world, pos, duration, thrower, playerThrown)
             }
         }
     }
