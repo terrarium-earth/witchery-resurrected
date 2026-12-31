@@ -31,13 +31,6 @@ object DreamsDataExtensions :
     )
 
     @JvmField
-    val SLEEPING_BODY_ID = optionalAttachment<Player, UUID>(
-        "sleeping_body_id",
-        this,
-        UUIDUtil.CODEC,
-    )
-
-    @JvmField
     val NIGHTMARE_TYPES = ExtendedDataType<Player, List<Holder<NightmareType>>>(
         "nightmare_types",
         this,

@@ -45,7 +45,8 @@ import kotlin.jvm.optionals.getOrNull
 
 class BlockCritterSnare(properties: Properties) : BushBlock(properties) {
     companion object {
-        private val SHAPE = Shapes.box(0.05, 0.0, 0.05, 0.95, 1.0, 0.95)
+        private val COLLISION_SHAPE = Shapes.box(0.05, 0.0, 0.05, 0.95, 0.1875, 0.95)
+        private val INTERACTION_SHAPE = Shapes.box(0.05, 0.0, 0.05, 0.95, 0.8125, 0.95)
 
         @JvmField
         val CLOSED: BooleanProperty = BooleanProperty.create("closed")
@@ -106,7 +107,13 @@ class BlockCritterSnare(properties: Properties) : BushBlock(properties) {
 
     override fun codec(): MapCodec<BlockCritterSnare> = simpleCodec(::BlockCritterSnare)
 
-    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape = SHAPE
+    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape = INTERACTION_SHAPE
+    override fun getCollisionShape(
+        state: BlockState,
+        level: BlockGetter,
+        pos: BlockPos,
+        context: CollisionContext
+    ) = COLLISION_SHAPE
 
     override fun entityInside(state: BlockState, level: Level, pos: BlockPos, entity: Entity) {
         if (!isTrappable(entity)) {
@@ -127,6 +134,8 @@ class BlockCritterSnare(properties: Properties) : BushBlock(properties) {
 
         entity.setPos(trapPosition)
         entity.makeStuckInBlock(closedState, Vec3.ZERO)
+        entity.deltaMovement = Vec3.ZERO
+        entity.setOnGround(true)
     }
 
     override fun useWithoutItem(

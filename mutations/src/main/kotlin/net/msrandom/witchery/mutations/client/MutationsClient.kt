@@ -69,6 +69,7 @@ object MutationsClient {
             MutationTileEntities.grassper.setRenderer(::GrassperRenderer)
 
             ItemBlockRenderTypes.setRenderLayer(MutationBlocks.bloodPoppy, RenderType.cutout())
+            ItemBlockRenderTypes.setRenderLayer(MutationBlocks.critterSnare, RenderType.cutout())
 
             WitcheryResurrectedClient.addPlayerFormRenderer(WitcheryPlayerForms.NEWT, ::NewtFormRenderer)
 

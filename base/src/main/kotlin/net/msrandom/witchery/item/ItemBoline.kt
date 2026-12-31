@@ -101,9 +101,9 @@ class ItemBoline(tier: Tier, properties: Properties) : SwordItem(tier, propertie
         val TOOL = Tool(
             listOf(
                 Tool.Rule.minesAndDrops(listOf(Blocks.COBWEB), 15.0f),
-                Tool.Rule.overrideSpeed(BlockTags.LEAVES, 15.0f),
+                Tool.Rule.minesAndDrops(BlockTags.LEAVES, 15.0f),
                 Tool.Rule.overrideSpeed(BlockTags.WOOL, 5.0f),
-                Tool.Rule.overrideSpeed(listOf(Blocks.VINE, Blocks.GLOW_LICHEN, WitcheryBlocks.SPANISH_MOSS, WitcheryBlocks.EMBER_MOSS), 2.0f),
+                Tool.Rule.minesAndDrops(listOf(Blocks.VINE, Blocks.GLOW_LICHEN, WitcheryBlocks.SPANISH_MOSS, WitcheryBlocks.EMBER_MOSS), 2.0f),
             ),
             1f,
             1,

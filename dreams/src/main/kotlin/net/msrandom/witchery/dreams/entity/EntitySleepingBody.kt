@@ -24,6 +24,7 @@ import net.msrandom.witchery.dreams.hasNightmare
 import net.msrandom.witchery.dreams.world.SpiritWorldHandler.endGhostWalking
 import net.msrandom.witchery.dreams.world.SpiritWorldHandler.returnPlayerToOverworld
 import net.msrandom.witchery.dreams.world.SpiritWorldHandler.teleportBack
+import net.msrandom.witchery.extensions.get
 import net.msrandom.witchery.util.findEntity
 import net.msrandom.witchery.util.get
 import net.msrandom.witchery.util.getValue
@@ -74,6 +75,10 @@ class EntitySleepingBody(type: EntityType<EntitySleepingBody>, world: Level) : M
             return super.hurt(damageSource, amount)
         }
 
+        if (damageSource.entity == null) {
+            return false
+        }
+
         // Only killable if real player is online
         val player = this.level().findEntity(profile.id.getOrNull()) as? Player ?: return false
 
@@ -104,20 +109,25 @@ class EntitySleepingBody(type: EntityType<EntitySleepingBody>, world: Level) : M
             // Player must be teleported back to the dimension they slept from
             player.setData(DreamsDataExtensions.MANIFESTED_GHOST, false)
 
-            teleportBack(
-                player
-            ) { teleportedPlayer: Entity? -> returnPlayerToOverworld(teleportedPlayer as Player, true) }
+            teleportBack(player) { teleportedPlayer ->
+                returnPlayerToOverworld(teleportedPlayer as Player, true)
+            }
         }
     }
 
     override fun tick() {
         super.tick()
 
-        if (!this.level().isClientSide) {
-            val player = this.level().findEntity(profile.id.getOrNull()) as? Player ?: return
-            if (player.isAlive) {
-                this.isHavingANightmare = player.hasNightmare
-            }
+        if (this.level().isClientSide) {
+            return
+        }
+
+        val player = this.level().findEntity(profile.id.getOrNull()) as? Player ?: return
+
+        if (player.level().dimension() != WitcheryDreams.SPIRIT_WORLD && !DreamsDataExtensions.MANIFESTED_GHOST[player]) {
+            discard()
+        } else if (player.isAlive) {
+            this.isHavingANightmare = player.hasNightmare
         }
     }
 
