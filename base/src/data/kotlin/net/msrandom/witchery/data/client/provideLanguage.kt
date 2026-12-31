@@ -520,9 +520,6 @@ fun LanguageProvider.addWitcheryTranslations(modContainer: ModContainer) {
     lang("curse.witchery.insanity.goddess_removal", "insanity")
     lang("curse.witchery.sinking.goddess_removal", "sinking problem")
     lang("curse.witchery.overheating.goddess_removal", "temperature problem")
-    lang("entity.witchery.illusion_creeper.name", "Creeper")
-    lang("entity.witchery.illusion_spider.name", "Spider")
-    lang("entity.witchery.illusion_zombie", "Zombie")
 
     lang(WitcheryIngredientItems.WORMY_APPLE)
 
