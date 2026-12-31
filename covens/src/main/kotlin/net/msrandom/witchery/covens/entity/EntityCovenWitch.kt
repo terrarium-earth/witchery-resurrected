@@ -375,12 +375,8 @@ class EntityCovenWitch(type: EntityType<EntityCovenWitch>, world: Level) : Tamab
                     }
 
                     if (addToPlayerCoven(player, betrayalChance)) {
-                        player.sendChatMessage(
-                            translationComponent(
-                                getMessage("joined_coven"),
-                                customName ?: Component.empty()
-                            ).withStyle(ChatFormatting.BLUE)
-                        )
+                        val key = quest!!.key!!.location()
+                        talkQuest(key.namespace, "${key.path}.joined_coven", player)
 
                         if (player is ServerPlayer) {
                             questValue.options.rewards.grant(player)

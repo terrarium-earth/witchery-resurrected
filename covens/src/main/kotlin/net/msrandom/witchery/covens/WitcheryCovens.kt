@@ -19,6 +19,7 @@ import net.msrandom.kotlinutils.registry.RegistryRegistrar
 import net.msrandom.witchery.MutablePlayerData
 import net.msrandom.witchery.WitcheryResurrected
 import net.msrandom.witchery.config.WitcheryConfigOptions
+import net.msrandom.witchery.covens.entity.CommonEvents
 import net.msrandom.witchery.covens.entity.CovenDataExtensions
 import net.msrandom.witchery.covens.entity.CovenQuestBetrayalAction
 import net.msrandom.witchery.covens.entity.CovenQuestBetrayalActions

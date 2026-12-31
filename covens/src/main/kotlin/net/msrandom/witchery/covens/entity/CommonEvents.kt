@@ -1,4 +1,4 @@
-package net.msrandom.witchery.covens
+package net.msrandom.witchery.covens.entity
 
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundEvents
@@ -7,14 +7,17 @@ import net.minecraft.world.entity.EntityEvent
 import net.minecraft.world.entity.player.Player
 import net.msrandom.witchery.block.BlockHeartGlyph.Companion.activateBlock
 import net.msrandom.witchery.config.WitcheryConfigOptions.allowCovenWitchVisits
+import net.msrandom.witchery.covens.WitcheryCovens
 import net.msrandom.witchery.covens.entity.CovenDataExtensions.covenWitches
-import net.msrandom.witchery.covens.entity.EntityCovenWitch
 import net.msrandom.witchery.covens.entity.EntityCovenWitch.Companion.summonCovenMember
 import net.msrandom.witchery.extensions.get
+import net.msrandom.witchery.extensions.set
 import net.msrandom.witchery.util.randomPitch
 import net.neoforged.bus.api.SubscribeEvent
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
 import net.neoforged.neoforge.event.tick.EntityTickEvent
+import kotlin.jvm.optionals.getOrNull
 
 object CommonEvents {
     @SubscribeEvent
@@ -97,6 +100,21 @@ object CommonEvents {
 
         if (pos != null && pos.distSqr(player.blockPosition()) < 256) {
             summonCovenMember(level, player, 1800)
+        }
+    }
+
+    @SubscribeEvent
+    fun entityKilled(event: LivingDeathEvent) {
+        val killer = event.source.entity
+
+        if (killer !is Player) {
+            return
+        }
+
+        val petId = CovenDataExtensions.covenWitchQuestPetId[killer].getOrNull()
+
+        if (event.entity.uuid == petId) {
+            CovenDataExtensions.killedCovenWitchQuestPet[killer] = true
         }
     }
 }
