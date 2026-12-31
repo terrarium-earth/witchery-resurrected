@@ -1,8 +1,10 @@
 package net.msrandom.witchery.covens.data
 
+import net.minecraft.advancements.AdvancementRewards
 import net.msrandom.witchery.covens.WitcheryCovens
 import net.minecraft.core.HolderSet
 import net.minecraft.core.Registry
+import net.minecraft.core.registries.Registries
 import net.minecraft.data.worldgen.BootstrapContext
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.ListTag
@@ -26,6 +28,9 @@ import net.msrandom.witchery.rite.curse.Curse
 import net.msrandom.witchery.symbology.item.SymbologyItems
 import java.util.*
 
+@JvmField
+internal val BOUND_DEATH_PROTECTION_POPPET_REWARD = ResourceKey.create(Registries.LOOT_TABLE, WitcheryCovens.identifier("bound_death_protection_poppet_quest_reward"))
+
 fun provideCovenQuests(context: BootstrapContext<CovenQuest>) {
     fun register(name: String, quest: CovenQuest) =
         context.register(ResourceKey.create(CovenQuest.REGISTRY, WitcheryCovens.identifier(name)), quest)
@@ -36,17 +41,19 @@ fun provideCovenQuests(context: BootstrapContext<CovenQuest>) {
             FetchItemCovenQuest(
                 Ingredient.of(item),
                 count,
+                Optional.empty(),
                 level,
                 false,
                 ConstantValue.exactly(betrayalChance),
                 Optional.empty(),
+                AdvancementRewards.EMPTY,
             ),
         )
 
     register(
         "seer_stone",
-        FetchItemCovenQuest(Ingredient.of(WitcheryCovens.seerStone), 2, 0, true, ConstantValue.exactly(0f), Optional.empty())
-    ) // todo (release) take only one
+        FetchItemCovenQuest(Ingredient.of(WitcheryCovens.seerStone), 2, 1, 0, true, ConstantValue.exactly(0f), Optional.empty(), AdvancementRewards.EMPTY)
+    )
 
     register("bone", Items.BONE, 30, 1, 0f)
     register("mandrake_root", WitcheryIngredientItems.MANDRAKE_ROOT, 5, 1, 0f)
@@ -56,7 +63,15 @@ fun provideCovenQuests(context: BootstrapContext<CovenQuest>) {
 
     register(
         "spider",
-        FightPetCovenQuest(EntityType.SPIDER, emptyMap(), 1, false, ConstantValue.exactly(0f), Optional.empty())
+        FightPetCovenQuest(
+            EntityType.SPIDER,
+            emptyMap(),
+            1,
+            false,
+            ConstantValue.exactly(0f),
+            Optional.empty(),
+            AdvancementRewards.EMPTY,
+        )
     )
 
     register(
@@ -68,6 +83,7 @@ fun provideCovenQuests(context: BootstrapContext<CovenQuest>) {
             false,
             ConstantValue.exactly(0f),
             Optional.empty(),
+            AdvancementRewards.EMPTY,
         )
     )
 
@@ -92,6 +108,7 @@ fun provideCovenQuests(context: BootstrapContext<CovenQuest>) {
         "mystic_branch", FetchItemCovenQuest(
             Ingredient.of(SymbologyItems.mysticBranch),
             1,
+            Optional.empty(),
             3,
             false,
             ConstantValue.exactly(0.03f), Optional.of(
@@ -102,7 +119,8 @@ fun provideCovenQuests(context: BootstrapContext<CovenQuest>) {
                         })
                     })
                 )
-            )
+            ),
+            AdvancementRewards.EMPTY,
         )
     )
     //register("eye_of_newt", WitcheryEquipmentItems.WITCH_ROBES, 1, 3, 0.03f)
@@ -126,10 +144,14 @@ fun provideCovenQuests(context: BootstrapContext<CovenQuest>) {
         FetchItemCovenQuest(
             Ingredient.of(WitcheryGeneralItems.BOUND_TAGLOCK_KIT),
             8,
+            Optional.empty(),
             3,
             false,
             ConstantValue.exactly(0.3f),
             Optional.of(CursePlayerBetrayalAction(taglockKitBetrayalCurses)),
+            AdvancementRewards.Builder
+                .loot(BOUND_DEATH_PROTECTION_POPPET_REWARD)
+                .build()
         )
     )
 

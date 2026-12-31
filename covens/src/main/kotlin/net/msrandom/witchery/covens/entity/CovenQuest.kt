@@ -6,6 +6,7 @@ import com.mojang.serialization.Codec
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.ChatFormatting
+import net.minecraft.advancements.AdvancementRewards
 import net.minecraft.util.ExtraCodecs
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.player.Player
@@ -28,6 +29,7 @@ abstract class CovenQuest(
     val repeat: Boolean,
     val betrayalChance: NumberProvider,
     val betrayalAction: Optional<CovenQuestBetrayalAction>,
+    val rewards: AdvancementRewards,
 ) {
     companion object {
         @JvmField
@@ -36,11 +38,12 @@ abstract class CovenQuest(
         @JvmField
         val REGISTRY = WitcheryCovens.REGISTRIES.data(WitcheryCovens.identifier("coven_quest"), DIRECT_CODEC)
 
-        fun <T : CovenQuest> basicOptions(instance: RecordCodecBuilder.Instance<T>): Products.P4<RecordCodecBuilder.Mu<T>, Int, Boolean, NumberProvider, Optional<CovenQuestBetrayalAction>> = instance.group(
+        fun <T : CovenQuest> basicOptions(instance: RecordCodecBuilder.Instance<T>): Products.P5<RecordCodecBuilder.Mu<T>, Int, Boolean, NumberProvider, Optional<CovenQuestBetrayalAction>, AdvancementRewards> = instance.group(
             ExtraCodecs.NON_NEGATIVE_INT.fieldOf("level").forGetter(CovenQuest::level),
             Codec.BOOL.optionalFieldOf("repeat", false).forGetter(CovenQuest::repeat),
             NumberProviders.CODEC.optionalFieldOf("betrayal_chance", ConstantValue.exactly(0f)).forGetter(CovenQuest::betrayalChance),
             CovenQuestBetrayalAction.CODEC.optionalFieldOf("betrayal_action").forGetter(CovenQuest::betrayalAction),
+            AdvancementRewards.CODEC.optionalFieldOf("rewards", AdvancementRewards.EMPTY).forGetter(CovenQuest::rewards)
         )
     }
 
@@ -72,11 +75,13 @@ fun interface CovenQuestSerializer<T : CovenQuest> {
 class FetchItemCovenQuest(
     private val item: Ingredient,
     private val count: Int,
+    private val take: Optional<Int>,
     level: Int,
     repeat: Boolean,
     betrayalChance: NumberProvider,
     betrayalAction: Optional<CovenQuestBetrayalAction>,
-) : CovenQuest("go", level, repeat, betrayalChance, betrayalAction) {
+    rewards: AdvancementRewards,
+) : CovenQuest("go", level, repeat, betrayalChance, betrayalAction, rewards) {
     override val type: CovenQuestSerializer<*>
         get() = Serializer
 
@@ -98,8 +103,14 @@ class FetchItemCovenQuest(
         val itemsUsed = if (player.abilities.instabuild) {
             this.count
         } else {
+            val take = this.take.orElse(this.count)!!
+
             val value = itemsNeeded.coerceAtMost(stack.count)
-            stack.shrink(value)
+
+            if (itemsAcquired < take) {
+                stack.shrink((take - itemsAcquired).coerceAtMost(stack.count))
+            }
+
             value
         }
 
@@ -121,7 +132,8 @@ class FetchItemCovenQuest(
             it.group(
                 Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(FetchItemCovenQuest::item),
                 ExtraCodecs.POSITIVE_INT.optionalFieldOf("count", 1).forGetter(FetchItemCovenQuest::count),
-            ).and(basicOptions(it)).apply(it, ::FetchItemCovenQuest)
+                ExtraCodecs.POSITIVE_INT.optionalFieldOf("take").forGetter(FetchItemCovenQuest::take),
+                ).and(basicOptions(it)).apply(it, ::FetchItemCovenQuest)
         }
     }
 }

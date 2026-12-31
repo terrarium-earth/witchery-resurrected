@@ -373,6 +373,10 @@ class EntityCovenWitch(type: EntityType<EntityCovenWitch>, world: Level) : Tamab
 
                         if (addToPlayerCoven(player, betrayalChance)) {
                             player.sendChatMessage(translationComponent(getMessage("joined_coven"), customName ?: Component.empty()).withStyle(ChatFormatting.BLUE))
+
+                            if (player is ServerPlayer) {
+                                questValue.rewards.grant(player)
+                            }
                         } else {
                             player.sendChatMessage(translationComponent(getMessage("tricked"), customName ?: Component.empty()).withStyle(ChatFormatting.BLUE))
 

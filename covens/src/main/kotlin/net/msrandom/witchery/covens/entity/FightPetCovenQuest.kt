@@ -5,6 +5,7 @@ import com.mojang.serialization.Codec
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.ChatFormatting
+import net.minecraft.advancements.AdvancementRewards
 import net.minecraft.core.Holder
 import net.minecraft.core.particles.ColorParticleOption
 import net.minecraft.core.particles.ParticleTypes
@@ -37,8 +38,9 @@ class FightPetCovenQuest(
     repeat: Boolean,
     betrayalChance: NumberProvider,
     betrayalAction: Optional<CovenQuestBetrayalAction>,
+    rewards: AdvancementRewards,
 ) :
-    CovenQuest(null, level, repeat, betrayalChance, betrayalAction) {
+    CovenQuest(null, level, repeat, betrayalChance, betrayalAction, rewards) {
     override val type: CovenQuestSerializer<*>
         get() = Serializer
 

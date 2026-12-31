@@ -56,6 +56,7 @@ fun gatherData(event: GatherDataEvent) {
         emptySet(),
         listOf(
             LootTableProvider.SubProviderEntry(::CovensChestLootSubProvider, LootContextParamSets.CHEST),
+            LootTableProvider.SubProviderEntry(::CovenQuestRewardsLootTableSubProvider, LootContextParamSets.ADVANCEMENT_REWARD)
         ),
         lookupProvider,
     ))
