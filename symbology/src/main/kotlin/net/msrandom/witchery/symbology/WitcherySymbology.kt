@@ -23,7 +23,7 @@ import net.msrandom.witchery.init.WitcherySpellEffects
 import net.msrandom.witchery.init.items.CREATIVE_MODE_TAB
 import net.msrandom.witchery.network.WitcheryNetworkChannel.registerServerboundMessage
 import net.msrandom.witchery.spell.SpellEffect
-import net.msrandom.witchery.symbology.block.LumosBlock
+import net.msrandom.witchery.symbology.block.LightBlock
 import net.msrandom.witchery.symbology.item.MysticBranchHandler
 import net.msrandom.witchery.symbology.item.SymbologyItems
 import net.msrandom.witchery.symbology.network.PacketSpellPrepared
@@ -134,7 +134,7 @@ class WitcherySymbology(bus: IEventBus) {
         )
 
         @JvmStatic
-        val lumos by WitcheryBlocks.register("lumos", { LumosBlock(BlockBehaviour.Properties.of().noCollission().lightLevel { 14 }.strength(0f)) }, null, blockRegistrar)
+        val light by WitcheryBlocks.register("light", { LightBlock(BlockBehaviour.Properties.of().noCollission().lightLevel { 14 }.strength(0f)) }, null, blockRegistrar)
 
         private val knowledgeSpells by lazy {
             val set = mutableSetOf<SpellEffect>(WitcherySpellEffects.rot)

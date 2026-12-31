@@ -21,6 +21,9 @@ class SymbologyLanguageProvider(output: PackOutput) : LanguageProvider(output, W
         add("rite.witchery_symbology.mystic_branch_infusion", "Rite of Infusion")
         add("rite.witchery_symbology.mystic_branch_infusion.info", "Infuse a Mystic Branch. Perform at Night.")
 
+        add("item.witchery_symbology.mystic_branch.unknown_symbol", "Unknown Spell")
+        add("witchery_symbology.knowledge.knowledge_granted", "Knowledge Granted")
+
         for (effect in SymbologySpellEffects.entries) {
             lang(effect)
         }

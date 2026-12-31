@@ -26,7 +26,7 @@ class LightSpellEffect : ProjectileSpellEffect() {
             val pos = hit.blockPos.relative(hit.direction)
             val state = world.getBlockState(pos)
             if (world.checkPermissions(spell.findSourceOwner(), pos, spell.playerCast) && (world.isAir(pos, state) || state.`is`(Blocks.SNOW))) {
-                world.setBlock(pos, WitcherySymbology.lumos.defaultBlockState(), Block.UPDATE_ALL)
+                world.setBlock(pos, WitcherySymbology.light.defaultBlockState(), Block.UPDATE_ALL)
             }
         }
     }

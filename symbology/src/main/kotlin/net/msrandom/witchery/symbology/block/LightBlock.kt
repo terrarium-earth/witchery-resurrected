@@ -13,7 +13,7 @@ import net.minecraft.world.phys.shapes.Shapes
 import net.minecraft.world.phys.shapes.VoxelShape
 
 // TODO (release) Custom chunk render type to allow bloom
-class LumosBlock(properties: Properties) : Block(properties) {
+class LightBlock(properties: Properties) : Block(properties) {
     override fun getRenderShape(state: BlockState) = RenderShape.INVISIBLE
 
     override fun getShape(

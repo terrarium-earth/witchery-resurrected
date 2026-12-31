@@ -21,5 +21,14 @@ class BrewingBlockTagsProvider(
         tag(BlockTags.DOORS).add(BrewingBlocks.perpetualIceDoor)
         tag(BlockTags.PRESSURE_PLATES).add(BrewingBlocks.perpetualIcePressurePlate)
         tag(BlockTags.STAIRS).add(BrewingBlocks.perpetualIceStairs)
+
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
+            BrewingBlocks.perpetualIceDoor,
+            BrewingBlocks.perpetualIceFence,
+            BrewingBlocks.perpetualIceFenceGate,
+            BrewingBlocks.perpetualIcePressurePlate,
+            BrewingBlocks.perpetualIceSlab,
+            BrewingBlocks.perpetualIceStairs
+        )
     }
 }

@@ -17,6 +17,7 @@ class DreamsBlockTagsProvider(
 ) : BlockTagsProvider(packOutput, provider, WitcheryDreams.MOD_ID, existingFileHelper) {
     override fun addTags(provider: HolderLookup.Provider) {
         tag(WitcheryDreams.SPIRITS_SPAWNABLE_ON).addTags(BlockTags.ANIMALS_SPAWNABLE_ON, BlockTags.SAND)
+        tag(BlockTags.MINEABLE_WITH_AXE).add(DreamBlocks.spinningWheel)
 
         tag(Tags.Blocks.RELOCATION_NOT_SUPPORTED).add(DreamBlocks.wormwoodCrop)
     }

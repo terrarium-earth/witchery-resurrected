@@ -59,7 +59,27 @@
       "entries": [
         {
           "type": "item",
-          "name": "witchery_mutations:owlets_wing"
+          "name": "witchery_mutations:owlets_wing",
+          "functions": [
+            {
+              "add": "false",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 0,
+                "max": 1
+              },
+              "function": "minecraft:set_count"
+            },
+            {
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              },
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
+            }
+          ]
         }
       ]
     }

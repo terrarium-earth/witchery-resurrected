@@ -27,6 +27,8 @@ class DreamsLanguageProvider(output: PackOutput) : LanguageProvider(output, Witc
         add("item.witchery_dreams.hawthorn_bark_belt.info", "So this is how an Ent feels...")
         add("item.witchery_dreams.rowan_bark_belt.info", "So this is how an Ent feels...")
 
+        add("commands.witchery_dreams.manifestation_ticks", "Manifestation Ticks set to %s")
+
         add("${WitcheryDreams.MOD_ID}.manifestation.can_not_manifest", "Cannot manifest.")
         add("${WitcheryDreams.MOD_ID}.manifestation.can_manifest", "Can manifest for %s seconds.")
         add("","")

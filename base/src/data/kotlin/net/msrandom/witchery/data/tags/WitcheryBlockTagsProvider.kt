@@ -45,6 +45,9 @@ class WitcheryBlockTagsProvider(
         tag(BlockTags.SAPLINGS).add(sapling)
         tag(BlockTags.LOGS_THAT_BURN).add(log)
         tag(WitcheryTags.MAGICAL_LEAVES).add(leaves)
+        tag(BlockTags.MINEABLE_WITH_AXE).add(wood, strippedWood, strippedLog,)
+        tag(BlockTags.SIGNS).add(sign, wallSign)
+        tag(BlockTags.ALL_HANGING_SIGNS).add(hangingSign, wallHangingSign)
 
         tag(logsBlockTag).add(log, wood, strippedLog, strippedWood)
     }
@@ -59,6 +62,11 @@ class WitcheryBlockTagsProvider(
             WitcheryBlocks.ALDER_DOOR,
             WitcheryBlocks.DISGUISED_ALDER_DOOR,
             WitcheryBlocks.hawthornDoor,
+        )
+
+        tag(BlockTags.MINEABLE_WITH_HOE).add(
+            WitcheryBlocks.WICKER_BUNDLE,
+            WitcheryBlocks.BLOODIED_WICKER_BUNDLE
         )
 
         tag(WitcheryTags.CAN_BE_REPLACED_BY_CACTUS)
@@ -95,6 +103,15 @@ class WitcheryBlockTagsProvider(
             WitcheryBlocks.CANDELABRA_5,
             WitcheryBlocks.CANDELABRA_7,
             WitcheryBlocks.CANDELABRA_9,
+            WitcheryBlocks.STATUE_GODDESS,
+            WitcheryBlocks.WITCHES_OVEN,
+            WitcheryBlocks.FUME_FUNNEL,
+            WitcheryBlocks.FILTERED_FUME_FUNNEL,
+            WitcheryBlocks.ALTAR,
+            WitcheryBlocks.KETTLE,
+            WitcheryBlocks.POPPET_SHELF,
+            WitcheryBlocks.DISTILLERY,
+            WitcheryBlocks.fluidCauldron
         )
 
         tag(BlockTags.MOB_INTERACTABLE_DOORS).add(WitcheryBlocks.ALDER_DOOR, WitcheryBlocks.DISGUISED_ALDER_DOOR)

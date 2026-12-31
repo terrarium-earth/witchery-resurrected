@@ -169,6 +169,15 @@
   "item.witchery_brewing.witches_brews_book.section.rituals": "Cauldron Rituals",
   "item.witchery_brewing.witches_brews_book.section.crafting": "Crafting",
 
+  "spell.witchery_brewing.endless_brew": "Endless Brew",
+  "spell.witchery_brewing.bottomless_brew": "Bottomless Brew",
+  "spell.witchery_brewing.boundless_brew": "Boundless Brew",
+  "spell.witchery_brewing.eternal_brew": "Eternal Brew",
+  "spell.witchery_brewing.endless_brew.info": "Use Leonard's Urn",
+  "spell.witchery_brewing.bottomless_brew.info": "Use Leonard's Urn",
+  "spell.witchery_brewing.boundless_brew.info": "Use Leonard's Urn",
+  "spell.witchery_brewing.eternal_brew.info": "Use Leonard's Urn",
+
   "block.witchery_brewing.ice_door": "Ice Door",
   "block.witchery_brewing.ice_fence": "Ice Fence",
   "block.witchery_brewing.ice_fence_gate": "Ice Fence Gate",
