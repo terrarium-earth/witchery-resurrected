@@ -70,8 +70,9 @@ class WitcheryVillages(bus: IEventBus) {
         const val MODULE_ID = "villages"
         const val MOD_ID = WitcheryResurrected.MOD_ID + "_" + MODULE_ID
 
+        val spawnEggRegistrar = ContentRegistrar(Registries.ITEM, WitcheryVillages.MOD_ID)
+
         private val entityTypeRegistrar = ContentRegistrar(Registries.ENTITY_TYPE, WitcheryVillages.MOD_ID)
-        private val spawnEggRegistrar = ContentRegistrar(Registries.ITEM, WitcheryVillages.MOD_ID)
         private val villagerProfessionRegistrar = ContentRegistrar(Registries.VILLAGER_PROFESSION, MOD_ID)
         private val poiTypeRegistrar = ContentRegistrar(Registries.POINT_OF_INTEREST_TYPE, MOD_ID)
 
