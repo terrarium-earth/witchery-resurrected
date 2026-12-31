@@ -6,6 +6,7 @@ import net.minecraft.core.registries.Registries
 import net.minecraft.data.PackOutput
 import net.minecraft.data.tags.ItemTagsProvider
 import net.minecraft.resources.ResourceLocation
+import net.minecraft.tags.BlockTags
 import net.minecraft.tags.ItemTags
 import net.minecraft.tags.TagKey
 import net.minecraft.world.level.block.Block
@@ -29,5 +30,12 @@ class WerewolvesBlockTagsProvider(
             .add(Blocks.BLAST_FURNACE)
 
         tag(Tags.Blocks.RELOCATION_NOT_SUPPORTED).add(WerewolvesBlocks.wolfAltar)
+
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
+            WerewolvesBlocks.beartrap,
+            WerewolvesBlocks.wolftrap,
+            WerewolvesBlocks.wolfAltar,
+            WerewolvesBlocks.silverVat
+        )
     }
 }

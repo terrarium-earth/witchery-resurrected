@@ -66,6 +66,7 @@ fun gatherData(event: GatherDataEvent) {
     event.addProvider(VillageJigsawModifiers(output, lookupProvider))
     event.addProvider(VillagesPoiTagsProvider(output, lookupProvider, existingFileHelper))
     event.addProvider(VillagesRecipeProvider(output, lookupProvider))
+    event.addProvider(VillagesBlockTagsProvider(output, lookupProvider, existingFileHelper))
 
     event.addProvider(
         LootTableProvider(

@@ -17,5 +17,6 @@ class VampiresBlockTagsProvider(
     override fun addTags(provider: HolderLookup.Provider) {
         tag(BlockTags.CROPS).add(VampireBlocks.garlic)
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(VampireBlocks.bloodCrucible, VampireBlocks.sunCollector)
+        tag(BlockTags.MINEABLE_WITH_AXE).addAll(VampireBlocks.COFFINS.values.map { it.key!! })
     }
 }

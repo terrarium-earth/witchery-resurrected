@@ -176,10 +176,17 @@ fun LanguageProvider.addWitcheryTranslations(modContainer: ModContainer) {
     lang(WitcheryGeneralItems.DIVINER_LAVA)
     lang(WitcheryIngredientItems.ENT_TWIG)
 
+    lang("item.witchery.brew_bag", "Brew Bag")
+
     lang(WitcheryBlocks.HEART_GLYPH)
     lang(WitcheryBlocks.GLYPH_RITUAL)
     lang(WitcheryBlocks.GLYPH_OTHERWHERE)
     lang(WitcheryBlocks.GLYPH_INFERNAL)
+
+    add("witchery.familiar.set", "Familiar Set")
+    add("gui.witchery.reset", "Reset")
+    add("player_trait.witchery_werewolves.lycanthropy", "Lycanthropy")
+    add("player_trait.witchery_vampires.vampirism", "Vampirism")
 
     lang(WitcheryBlocks.HEART_GLYPH.asItem())
     lang(WitcheryBlocks.GLYPH_RITUAL.asItem())
