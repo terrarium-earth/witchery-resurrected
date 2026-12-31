@@ -16,7 +16,7 @@ object WitcheryArmorMaterials : ContentRegistrar<ArmorMaterial>(Registries.ARMOR
             leather.enchantmentValue(),
             leather.equipSound(),
             leather.repairIngredient(), // TODO Impregnated leather?
-            listOf(ArmorMaterial.Layer(WitcheryResurrected.identifier("witch_clothes"), "", true)),
+            listOf(ArmorMaterial.Layer(WitcheryResurrected.identifier("witches_clothes"), "", true)),
             leather.toughness(),
             leather.knockbackResistance(),
         )
