@@ -9,6 +9,7 @@ uniform sampler3D DensityFieldSampler;
 
 uniform mat4 WorldProjMat;
 uniform mat4 WorldModelViewMat;
+uniform vec3 CameraPosition;
 
 uniform float FarPlane;
 uniform vec2 OutSize;
@@ -95,7 +96,7 @@ vec4 samplePointDensity(vec3 point, float lod) {
     float nearPlane = 0.01;
 
     float depthScale = FarPlane / nearPlane;
-    vec4 viewSpacePos = WorldModelViewMat * vec4(point, 1.0);
+    vec4 viewSpacePos = WorldModelViewMat * vec4(point - CameraPosition, 1.0);
     vec4 clipSpacePos = WorldProjMat * viewSpacePos;
     vec2 uv = (clipSpacePos.xy / clipSpacePos.w) * 0.5 + 0.5;
     float uvz = logBase(-viewSpacePos.z / nearPlane, depthScale);
@@ -105,14 +106,14 @@ vec4 samplePointDensity(vec3 point, float lod) {
 
 vec4 castRay(vec3 stepDirection, float endDepth) {
     float highestDensity = 0.0;
-    vec3 densityPoint = vec3(0.0);
+    vec3 densityPoint = CameraPosition;
 
     float stepDistance = 0.0;
     float coarseStep = 3.0;
     bool found = false;
 
     for (int i = 0; i < 20; ++i) {
-        vec3 point = stepDirection * stepDistance;
+        vec3 point = CameraPosition + stepDirection * stepDistance;
 
         float distanceFactor = samplePointDensity(point, 2.0).a;
         //float pointDensity = distanceFactor;
