@@ -14,6 +14,10 @@ class VillagesLanguageProvider(output: PackOutput) : LanguageProvider(output, Wi
             lang(block)
         }
 
+        for (item in WitcheryVillages.spawnEggRegistrar.entries) {
+            lang(item)
+        }
+
         add("${WitcheryVillages.MOD_ID}.village.low_reputation", "Your reputation is too low to promote guards.",)
         add("${WitcheryVillages.MOD_ID}.village.small_village", "This village is too small for more guards.",)
         add("${WitcheryVillages.MOD_ID}.village.already_guarded", "This village already has a full complement of guards.",)

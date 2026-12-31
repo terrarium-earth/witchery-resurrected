@@ -29,6 +29,10 @@ class MutationsLanguageProvider(output: PackOutput) : LanguageProvider(output, W
             }
         }
 
+        for (item in MutationEntities.spawnEggRegistrar.entries) {
+            lang(item)
+        }
+
         add(
             MutationItems.mutationsBook,
             "${ChatFormatting.ITALIC}${ChatFormatting.BOLD}Witchcraft${ChatFormatting.RESET}${ChatFormatting.ITALIC}: Mutations",

@@ -3,6 +3,7 @@ package net.msrandom.witchery.dreams.data.client
 import net.minecraft.data.PackOutput
 import net.msrandom.witchery.data.client.lang
 import net.msrandom.witchery.dreams.WitcheryDreams
+import net.msrandom.witchery.dreams.entity.DreamEntities
 import net.msrandom.witchery.dreams.item.DreamItems
 import net.neoforged.neoforge.common.data.LanguageProvider
 
@@ -11,6 +12,11 @@ class DreamsLanguageProvider(output: PackOutput) : LanguageProvider(output, Witc
         for (item in DreamItems.entries) {
             lang(item)
         }
+
+        for (item in DreamEntities.spawnEggRegistrar.entries) {
+            lang(item)
+        }
+
         add("rite.witchery_dreams.manifestation", "Rite of Manifestation")
         add("rite.witchery_dreams.manifestation.info", "Allows you to manifest as a Ghost from the spirit realm")
         add("rite.witchery_dreams.necromantic_stone_necromancy", "Rite of Necromancy")

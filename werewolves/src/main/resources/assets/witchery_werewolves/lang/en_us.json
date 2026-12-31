@@ -43,6 +43,8 @@
   "item.witchery_werewolves.silver_sword.tip": "2x unblockable damage against werewolves.",
   "entity.witchery_werewolves.werewolf": "Werewolf",
   "entity.witchery_werewolves.hellhound": "Hellhound",
+  "item.witchery_werewolves.hellhound_spawn_egg": "Hellhound Spawn Egg",
+  "item.witchery_werewolves.werewolf_spawn_egg": "Werewolf Spawn Egg",
   "item.witchery_werewolves.wolfsbane_seeds": "Wolfsbane Seeds",
   "item.witchery_werewolves.wolfsbane": "Wolfsbane",
   "item.witchery_werewolves.silver_deposits": "Silver Deposits",

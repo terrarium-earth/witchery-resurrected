@@ -162,6 +162,8 @@
   "item.witchery.biomes_book.tip": "§oCraft the book with a piece of paper,\n§oto copy the current biome page (used\n§oin some rituals).",
   "entity.witchery_brewing.shade_of_leonard": "Shade of Leonard",
   "entity.witchery_brewing.lost_soul": "Lost Soul",
+  "item.witchery_brewing.lost_soul_spawn_egg": "Lost Soul Spawn Egg",
+  "item.witchery_brewing.shade_of_leonard_spawn_egg": "Shade of Leonard Spawn Egg",
   "item.witchery_brewing.witches_brews_book": "Witches' Brews",
   "item.witchery_brewing.witches_brews_book.tip": "The definitive guide to cauldrons and potion brewing.",
   "item.witchery_brewing.witches_brews_book.section.introduction": "Introduction",

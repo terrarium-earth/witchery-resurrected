@@ -11,6 +11,9 @@
   "witchery_covens.coven.coven_size": "%s witches in coven.",
   "witchery_covens.coven.assistance": "A coven witch is calling for aid: Use your seer stone to teleport.",
 
+  "entity.witchery_covens.coven_witch": "Coven Witch",
+  "item.witchery_covens.coven_witch_spawn_egg": "Coven Witch Spawn Egg",
+
   "entity.witchery_covens.coven_witch.quest.chant": "I vow to join this coven, to bind myself in membership, to serve and be served in kind. So mote it be.",
 
   "entity.witchery_covens.coven_witch.say.not_interested.1": "You have no familiar! You are no witch!",

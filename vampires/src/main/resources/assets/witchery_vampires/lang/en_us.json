@@ -1,6 +1,7 @@
 {
   "player_trait.witchery_vampires.vampirism": "Vampirism",
   "entity.witchery_vampires.vampire": "Vampire",
+  "item.witchery_vampires.vampire_spawn_egg": "Vampire Spawn Egg",
   "entity.witchery_vampires.vampire.level_up": "Your thirst grows stronger!",
   "item.witchery_vampires.garlic": "Garlic",
   "item.witchery_vampires.garlic.info": "A flavor for food at day, at night it keeps vampires away. It grows in tilled earth in stages. Tall grass yields seeds.",
@@ -58,6 +59,7 @@
   "block.witchery_vampires.sun_collector": "Sun Collector",
   "block.witchery_vampires.blood_crucible": "Blood Crucible",
   "entity.witchery_vampires.lilith": "Lilith",
+  "item.witchery_vampires.lilith_spawn_egg": "Lilith Spawn Egg",
   "entity.witchery_vampires.elle": "Elle",
   "brew.witchery_vampires.weaken_vampires": "Weaken Vampires",
   "item.witchery_vampires.woven_cruor": "Woven Cruor",
