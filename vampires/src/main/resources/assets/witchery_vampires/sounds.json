@@ -6,17 +6,17 @@
   },
   "entity.vampire.drink": {
     "sounds": [
-      "witchery:random/blood"
+      "witchery_vampires:random/blood"
     ]
   },
   "entity.vampire.staked": {
     "sounds": [
-      "witchery:random/blood"
+      "witchery_vampires:random/blood"
     ]
   },
   "entity.vampire.poof": {
     "sounds": [
-      "witchery:random/poof"
+      "witchery_vampires:random/poof"
     ]
   },
   "entity.lilith.death": {

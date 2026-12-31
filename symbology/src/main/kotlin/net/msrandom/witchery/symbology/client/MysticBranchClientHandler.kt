@@ -72,8 +72,12 @@ object MysticBranchClientHandler : MysticBranchHandler {
         }
     }
 
-    fun distanceFromCenter(t: Float, extent: Float): Float {
-        return (Mth.sin((2 * Mth.PI * t + (Mth.sin(2 * Mth.PI * t - 1.0284293f) * 0.75f + 0.5f) + 0.6f) - 2.0284293f) + 1.5f) * 0.5f * extent
+    fun distanceFromCenter(t: Float): Float {
+        val preparationT = preparationT()
+        val extent = lerp(1f, 0.5f, preparationT)
+        val offset = lerp(0f, 0.25f, preparationT)
+
+        return Mth.sin((2 * Mth.PI * t + (Mth.sin(2 * Mth.PI * t - 1.0284293f) * 0.75f + 0.5f) + 0.6f) - 2.0284293f) * extent * 0.5f + 0.75f + offset
     }
 
     override fun draw() {
@@ -156,17 +160,30 @@ object MysticBranchClientHandler : MysticBranchHandler {
 
         fun addConnection(direction: MysticBranchDirection) {
             if (connectsTo(gridPosX, gridPosY, connections, direction)) {
-                previous.next.add(
-                    Point(
-                        previous,
-                        mutableListOf(),
-                        stroke.x * 0.5f,
-                        stroke.y * 0.5f,
-                        0f,
-                        0f,
-                        0,
-                        Point.Type.Drawn,
-                    )
+                val next = Point(
+                    previous,
+                    mutableListOf(),
+                    direction.x.toFloat(),
+                    direction.y.toFloat(),
+                    0f,
+                    0f,
+                    Util.getMillis(),
+                    Point.Type.Automatic,
+                )
+
+                previous.next.add(next)
+
+                next.next.add(
+                   Point(
+                       previous,
+                       mutableListOf(),
+                       direction.x.toFloat(),
+                       direction.y.toFloat(),
+                       0f,
+                       0f,
+                       Util.getMillis(),
+                       Point.Type.Automatic,
+                   )
                 )
             }
         }
@@ -203,6 +220,36 @@ object MysticBranchClientHandler : MysticBranchHandler {
 
         last = null
 
+        if (effect.extraConnection.isPresent) {
+            val direction = effect.extraConnection.get()
+
+            val next = Point(
+                previous,
+                mutableListOf(),
+                direction.x.toFloat(),
+                direction.y.toFloat(),
+                0f,
+                0f,
+                Util.getMillis(),
+                Point.Type.Automatic,
+            )
+
+            previous.next.add(next)
+
+            next.next.add(
+                Point(
+                    previous,
+                    mutableListOf(),
+                    direction.x.toFloat(),
+                    direction.y.toFloat(),
+                    0f,
+                    0f,
+                    Util.getMillis(),
+                    Point.Type.Automatic,
+                )
+            )
+        }
+
         // TODO Inverse control here
         //  The server knows everything that it needs to know to get what spell is being prepared.
         //  so instead of the client telling the server what spell is prepared, the server should check and prepare the spell, while the client only uses its value for rendering
@@ -227,6 +274,8 @@ object MysticBranchClientHandler : MysticBranchHandler {
             }
         }
 
+        gridPosX = -1
+        gridPosY = -1
         last = null
         start = null
         currentStrokes.clear()
@@ -290,40 +339,31 @@ object MysticBranchClientHandler : MysticBranchHandler {
             last!!.y = y * 2
         }
 
+        var totalMovementX = 0f
+        var totalMovementY = 0f
         for (stroke in currentStrokes) {
-            guiGraphics.pose().translate(stroke.x * STROKE_LENGTH.toFloat(), stroke.y * STROKE_LENGTH.toFloat(), 0f)
+            val strokeX = stroke.x * STROKE_LENGTH.toFloat()
+            val strokeY = stroke.y * STROKE_LENGTH.toFloat()
+
+            guiGraphics.pose().translate(strokeX, strokeY, 0f)
+
+            totalMovementX += strokeX
+            totalMovementY += strokeY
         }
 
-        guiGraphics.pose().translate(x * STROKE_LENGTH, y * STROKE_LENGTH, 0f)
+        if (currentEffect == null) {
+            guiGraphics.pose().translate(x * STROKE_LENGTH, y * STROKE_LENGTH, 0f)
+        } else {
+            val preparationT = preparationT()
+            guiGraphics.pose().translate((totalMovementX * -0.5f) * preparationT, (totalMovementY * -0.5f) * preparationT, 0f)
+            guiGraphics.pose().translate(STROKE_LENGTH * -0.5f, 0f, 0f)
+        }
 
         render(buffer, guiGraphics.pose(), start!!)
         guiGraphics.pose().popPose()
         buffer.build()?.let(BufferUploader::drawWithShader)
-        revertGlState()
-        guiGraphics.pose().popPose()
-        return
 
-        if (effect == null) {
-            //renderBranchLines(guiGraphics.pose(), buffer, yawDiff, pitchDiff, FINALIZED_STROKE_COLOR, 0f)
-            guiGraphics.pose().popPose()
-            BufferUploader.drawWithShader(buffer.buildOrThrow())
-            revertGlState()
-        } else {
-            val color = if (effect.result is ProjectileSpellEffect) {
-                FastColor.ARGB32.color(255, effect.result.color).toUInt()
-            } else if (effect.result.isCurse) {
-                0xffFF0000u
-            } else {
-                0xff00FF00u
-            }
-
-            val spellPreparedTime = (Util.getMillis() - spellPreparedTime) * 0.02f
-
-            //renderBranchLines(guiGraphics.pose(), buffer, yawDiff, pitchDiff, color, spellPreparedTime)
-            guiGraphics.pose().popPose()
-            BufferUploader.drawWithShader(buffer.buildOrThrow())
-            revertGlState()
-
+        if (effect != null) {
             val text = effect.result.description
 
             guiGraphics.drawString(
@@ -336,7 +376,17 @@ object MysticBranchClientHandler : MysticBranchHandler {
             )
         }
 
+        revertGlState()
         guiGraphics.pose().popPose()
+        return
+    }
+
+    private fun preparationT(): Float {
+        return if (currentEffect != null) {
+            ((Util.getMillis() - spellPreparedTime) * 0.02f).coerceAtMost(1f)
+        } else {
+            0f
+        }
     }
 
     fun render(buffer: VertexConsumer, poseStack: PoseStack, point: Point) {
@@ -349,7 +399,7 @@ object MysticBranchClientHandler : MysticBranchHandler {
             val midY = y + center.currentY * 0.5f
 
             if (center.next.isEmpty()) {
-                render(buffer, x, y, midX, midY, previousColor, center.color, d, poseStack)
+                render(buffer, x, y, midX, midY, previousColor, center.color, d, d + center.drawnEndDistance(), poseStack)
                 return
             }
 
@@ -358,6 +408,8 @@ object MysticBranchClientHandler : MysticBranchHandler {
 
                 val localEndX = midX + end.currentX * 0.5f
                 val localEndY = midY + end.currentY * 0.5f
+
+                val d2 = d + end.drawnEndDistance()
 
                 render(
                     buffer,
@@ -371,6 +423,7 @@ object MysticBranchClientHandler : MysticBranchHandler {
                     center.color,
                     nextColor,
                     d,
+                    d2,
                     poseStack,
                 )
 
@@ -379,12 +432,14 @@ object MysticBranchClientHandler : MysticBranchHandler {
                     end,
                     localEndX,
                     localEndY,
-                    d + 1f,
+                    d2,
                 )
             }
         }
 
-        val baseDt = -timeOffset() * 0.25f
+        val timeOffset = -timeOffset()
+        val preparationT = preparationT()
+        val baseDt = lerp(timeOffset * 0.25f, timeOffset, preparationT)
 
         for (center in point.next) {
             val midX = point.currentX + center.currentX * 0.5f
@@ -392,9 +447,22 @@ object MysticBranchClientHandler : MysticBranchHandler {
 
             val midColor = FastColor.ARGB32.lerp(0.5f, point.color.toInt(), center.color.toInt()).toUInt()
 
-            render(buffer, 0f, 0f, midX, midY, point.color, midColor, baseDt, poseStack)
+            val d2 = baseDt + center.drawnEndDistance()
 
-            spline(midColor, center, midX, midY, baseDt + 1f)
+            render(
+                buffer,
+                0f,
+                0f,
+                midX,
+                midY,
+                FastColor.ARGB32.lerp(preparationT, point.color.toInt(), 0).toUInt(),
+                FastColor.ARGB32.lerp(preparationT, midColor.toInt(), 0).toUInt(),
+                baseDt,
+                d2,
+                poseStack,
+            )
+
+            spline(FastColor.ARGB32.lerp(preparationT, midColor.toInt(), 0).toUInt(), center, midX, midY, d2)
         }
     }
 
@@ -456,7 +524,8 @@ object MysticBranchClientHandler : MysticBranchHandler {
         y2: Float,
         color1: UInt,
         color2: UInt,
-        d: Float,
+        d1: Float,
+        d2: Float,
         poseStack: PoseStack,
     ) {
         val angle = atan2(y2 - y1, x2 - x1) + Mth.HALF_PI
@@ -464,43 +533,63 @@ object MysticBranchClientHandler : MysticBranchHandler {
         val yDir = Mth.sin(angle)
         val pose = poseStack.last()
 
-        repeat(HALF_VERTEX_COUNT * 2 - 1) {
-            val t = it / (HALF_VERTEX_COUNT * 2f - 1f)
+        val vertexCount = HALF_VERTEX_COUNT * 2 - 1
+
+        repeat(vertexCount) {
+            val t = (it + 1) / vertexCount.toFloat()
+            val t1 = (it + 1) / vertexCount.toFloat()
             val x = lerp(x1, x2, t)
             val y = lerp(y1, y2, t)
-            val distanceT = d + t
+            val x1 = lerp(x1, x2, t1)
+            val y1 = lerp(y1, y2, t1)
 
-            val color = FastColor.ARGB32.lerp(t, color1.toInt(), color2.toInt())
-            val distance = distanceFromCenter(distanceT, 1f) * STROKE_RADIUS
-
-            buffer.addVertex(
-                pose,
-                x - xDir * distance,
-                y - yDir * distance,
-                0f,
-            ).setColor(color)
+            val baseColor = FastColor.ARGB32.lerp(t, color1.toInt(), color2.toInt())
+            val preparedColor = preparationColor(baseColor)
+            val distance = distanceFromCenter(lerp(d1, d2, t)) * STROKE_RADIUS
+            val distance1 = distanceFromCenter(lerp(d1, d2, t1)) * STROKE_RADIUS
 
             buffer.addVertex(
                 pose,
                 x - xDir * distance,
                 y - yDir * distance,
                 0f,
-            ).setColor(color)
+            ).setColor(preparedColor)
+
+            buffer.addVertex(
+                pose,
+                x1 - xDir * distance1,
+                y1 - yDir * distance1,
+                0f,
+            ).setColor(preparedColor)
+
+            buffer.addVertex(
+                pose,
+                x1 + xDir * distance1,
+                y1 + yDir * distance1,
+                0f,
+            ).setColor(preparedColor)
 
             buffer.addVertex(
                 pose,
                 x + xDir * distance,
                 y + yDir * distance,
                 0f,
-            ).setColor(color)
-
-            buffer.addVertex(
-                pose,
-                x + xDir * distance,
-                y + yDir * distance,
-                0f,
-            ).setColor(color)
+            ).setColor(preparedColor)
         }
+    }
+
+    fun preparationColor(base: Int): Int {
+        val effect = currentEffect ?: return base
+
+        val color = if (effect.result is ProjectileSpellEffect) {
+            FastColor.ARGB32.color(255, effect.result.color).toUInt()
+        } else if (effect.result.isCurse) {
+            0xffFF0000u
+        } else {
+            0xff00FF00u
+        }
+
+        return FastColor.ARGB32.lerp(preparationT(), base, color.toInt())
     }
 
     fun render(
@@ -514,10 +603,12 @@ object MysticBranchClientHandler : MysticBranchHandler {
         color1: UInt,
         color2: UInt,
         color3: UInt,
-        d: Float,
+        d1: Float,
+        d2: Float,
         poseStack: PoseStack,
     ) {
         val pose = poseStack.last()
+        val midD = lerp(d1, d2, 0.5f)
 
         val vertexCount = HALF_VERTEX_COUNT * 4 - 1
         repeat(vertexCount) {
@@ -533,42 +624,46 @@ object MysticBranchClientHandler : MysticBranchHandler {
             val angle = atan2(y1 - y, x1 - x) + Mth.HALF_PI
             val xDir = Mth.cos(angle)
             val yDir = Mth.sin(angle)
-            val distanceT = smoothCurve(d, d + 0.5f, d + 1f, t)
-            val distance = distanceFromCenter(distanceT, 1f) * STROKE_RADIUS
+            val distanceT = smoothCurve(d1, midD, d2, t)
+            val distanceT1 = smoothCurve(d1, midD, d2, t1)
+            val distance = distanceFromCenter(distanceT) * STROKE_RADIUS
+            val distance1 = distanceFromCenter(distanceT1) * STROKE_RADIUS
 
-            val color = FastColor.ARGB32.lerp(
+            val baseColor = FastColor.ARGB32.lerp(
                 t,
                 FastColor.ARGB32.lerp(t, color1.toInt(), color2.toInt()),
                 FastColor.ARGB32.lerp(t, color2.toInt(), color3.toInt()),
             )
 
-            buffer.addVertex(
-                pose,
-                x - xDir * distance,
-                y - yDir * distance,
-                0f,
-            ).setColor(color)
+            val preparedColor = preparationColor(baseColor)
 
             buffer.addVertex(
                 pose,
                 x - xDir * distance,
                 y - yDir * distance,
                 0f,
-            ).setColor(color)
+            ).setColor(preparedColor)
+
+            buffer.addVertex(
+                pose,
+                x1 - xDir * distance1,
+                y1 - yDir * distance1,
+                0f,
+            ).setColor(preparedColor)
+
+            buffer.addVertex(
+                pose,
+                x1 + xDir * distance1,
+                y1 + yDir * distance1,
+                0f,
+            ).setColor(preparedColor)
 
             buffer.addVertex(
                 pose,
                 x + xDir * distance,
                 y + yDir * distance,
                 0f,
-            ).setColor(color)
-
-            buffer.addVertex(
-                pose,
-                x + xDir * distance,
-                y + yDir * distance,
-                0f,
-            ).setColor(color)
+            ).setColor(preparedColor)
         }
     }
 
@@ -606,14 +701,22 @@ object MysticBranchClientHandler : MysticBranchHandler {
         val color: UInt
             get() = when (type) {
                 Type.Initial -> INITIAL_COLOR
+                Type.Automatic -> FINALIZED_STROKE_COLOR
                 Type.Drawn -> FINALIZED_STROKE_COLOR
                 Type.Drawing -> STANDARD_GHOST_STROKE_COLOR
                 Type.Ghost -> INTERSECTION_GHOST_STROKE_COLOR
                 Type.Reference -> REFERENCE_COLOR
             }
 
+        fun drawnEndDistance() = if (type == Type.Drawn) {
+            t
+        } else {
+            1f
+        }
+
         enum class Type {
             Initial,
+            Automatic,
             Drawn,
             Drawing,
             Ghost,

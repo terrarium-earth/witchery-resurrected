@@ -310,6 +310,34 @@ class EntityEnchantedBroom(type: EntityType<out EntityEnchantedBroom>, world: Le
         }
 
         this.checkInsideBlocks()
+
+        val collidingEntities = this.level().getEntities(this, this.boundingBox.inflate(0.2, -0.01, 0.2), EntitySelector.pushableBy(this))
+
+        if (collidingEntities.isEmpty()) {
+            return
+        }
+
+        val noRider = !this.level().isClientSide && this.getControllingPassenger() !is Player
+
+        for (entity in collidingEntities) {
+            if (entity.hasPassenger(this)) {
+                continue
+            }
+
+            if (
+                noRider &&
+                this.passengers.size < 2 &&
+                !entity.isPassenger &&
+                this.hasEnoughSpaceFor(entity) &&
+                entity is LivingEntity &&
+                (entity !is WaterAnimal) &&
+                (entity !is Player)
+            ) {
+                entity.startRiding(this)
+            } else {
+                this.push(entity)
+            }
+        }
     }
 
     private fun tickLerp() {

@@ -6,6 +6,9 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -23,6 +26,7 @@ import net.msrandom.witchery.dreams.ContainerSpinningWheel;
 import net.msrandom.witchery.dreams.SpinningWheelRecipe;
 import net.msrandom.witchery.dreams.WitcheryDreams;
 import net.msrandom.witchery.util.WitcheryUtils;
+import org.jetbrains.annotations.Nullable;
 
 import static net.msrandom.witchery.util.WitcheryWorldUtils.sendBlockUpdated;
 
@@ -347,5 +351,15 @@ public class TileEntitySpinningWheel extends BaseContainerBlockEntity implements
     @Override
     public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) {
         return side != Direction.UP && side != Direction.DOWN && slot == OUTPUT_SLOT;
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveCustomOnly(registries);
+    }
+
+    @Override
+    public @Nullable Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
     }
 }
