@@ -1,8 +1,5 @@
 package net.msrandom.witchery.brewing.client
 
-import com.google.gson.JsonSyntaxException
-import com.mojang.blaze3d.pipeline.RenderTarget
-import com.mojang.blaze3d.shaders.Uniform
 import com.mojang.blaze3d.systems.RenderSystem
 import com.mojang.blaze3d.vertex.VertexConsumer
 import net.minecraft.client.Minecraft
@@ -60,26 +57,14 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers
 import net.neoforged.neoforge.fluids.FluidStack
-import org.apache.logging.log4j.LogManager
 import org.joml.Matrix4f
 import org.joml.Quaternionf
-import org.lwjgl.opengl.GL11
-import org.lwjgl.opengl.GL12
-import org.lwjgl.opengl.GL13
-import java.io.IOException
 import kotlin.math.atan2
 
 @EventBusSubscriber(value = [Dist.CLIENT], modid = WitcheryBrewing.MOD_ID)
 object WitcheryBrewingClient {
     private val WATER_STILL = ResourceLocation.withDefaultNamespace("block/water_still")
     private val WATER_FLOW = ResourceLocation.withDefaultNamespace("block/water_flow")
-
-    private val LOGGER = LogManager.getLogger()
-
-    private var gasShader: ShaderInstance? = null
-
-    var gasPostShader: PostChain? = null
-        private set
 
     @SubscribeEvent
     fun initialize(event: FMLClientSetupEvent) {
@@ -274,11 +259,13 @@ object WitcheryBrewingClient {
         val renderers =
             (entityRenderDispatcher.renderers.values.asSequence() + entityRenderDispatcher.playerRenderers.values).filterIsInstance<LivingEntityRenderer<LivingEntity, EntityModel<LivingEntity>>>()
 
+        /*
         for (renderer in renderers) {
             renderer.addLayer(LayerPotionOverlay(renderer, BrewingPotions.vines, vinesTexture))
             renderer.addLayer(LayerPotionOverlay(renderer, BrewingPotions.thorns, thornsTexture))
             renderer.addLayer(LayerPotionOverlay(renderer, BrewingPotions.disease, diseaseTexture))
         }
+        */
     }
 
     @SubscribeEvent
@@ -353,48 +340,10 @@ object WitcheryBrewingClient {
 
     @SubscribeEvent
     fun registerShaders(event: RegisterShadersEvent) {
-        val gasShaderId = WitcheryBrewing.identifier("gas")
-
-/*
-        try {
-            val shader =
-                ShaderInstance(event.resourceProvider, gasShaderId, DefaultVertexFormat.BLOCK)
-
-            event.registerShader(shader) {
-                gasShader = it
-            }
-        } catch (exception: IOException) {
-            LOGGER.warn("Failed to load shader: $gasShaderId", exception)
-            gasShader = null
-        } catch (exception: JsonSyntaxException) {
-            LOGGER.warn("Failed to load shader: $gasShaderId", exception)
-            gasShader = null
-        }
-
-*/
         val client = Minecraft.getInstance()
 
         GasRenderer.loadShaders(client, event)
-
-        val gasPostShaderId = WitcheryBrewing.identifier("shaders/post/gas.json")
-
-        gasPostShader?.close()
-
-        try {
-            gasPostShader =
-                PostChain(client.textureManager, event.resourceProvider, client.mainRenderTarget, gasPostShaderId).apply {
-                    resize(client.window.width, client.window.height)
-                }
-        } catch (exception: IOException) {
-            LOGGER.warn("Failed to load shader: $gasPostShaderId", exception)
-            gasPostShader = null
-        } catch (exception: JsonSyntaxException) {
-            LOGGER.warn("Failed to load shader: $gasPostShaderId", exception)
-            gasPostShader = null
-        }
     }
-
-    private var modelViewMat = Matrix4f()
 
     @SubscribeEvent
     fun renderGasFluids(event: RenderLevelStageEvent) {
@@ -404,7 +353,6 @@ object WitcheryBrewingClient {
             }
             RenderLevelStageEvent.Stage.AFTER_PARTICLES -> {
                 GasRenderer.drawVolumes()
-                modelViewMat = RenderSystem.getModelViewMatrix()
             }
         }
     }
@@ -412,35 +360,11 @@ object WitcheryBrewingClient {
     @SubscribeEvent
     fun resize(event: ResizePostProcessingEffectsEvent) {
         GasRenderer.reload(event.width, event.height)
-        gasPostShader?.resize(event.width, event.height)
     }
 
     @SubscribeEvent
     fun blitGases(event: RenderPostProcessingEffectsEvent) {
-        gasPostShader?.passes?.get(0)?.effect?.let {
-            val gameRenderer = Minecraft.getInstance().gameRenderer
-
-            it.safeGetUniform("WorldProjMat").set(Matrix4f(RenderSystem.getProjectionMatrix()))
-            it.safeGetUniform("WorldModelViewMat").set(Matrix4f(modelViewMat))
-            it.safeGetUniform("CameraPosition").set(gameRenderer.mainCamera.position.toVector3f())
-            it.safeGetUniform("FarPlane").set(gameRenderer.depthFar)
-            it.safeGetUniform("GameTime").set(RenderSystem.getShaderGameTime())
-
-            val textureIndex = it.samplerNames.indexOf("DensityFieldSampler")
-
-            if (textureIndex >= 0) {
-                val samplerLocation = it.samplerLocations[textureIndex]
-
-                it.apply()
-                RenderSystem.activeTexture(GL13.GL_TEXTURE0 + textureIndex)
-                GL11.glBindTexture(GL12.GL_TEXTURE_3D, GasRenderer.densityTextureId)
-                Uniform.uploadInteger(samplerLocation, textureIndex)
-            }
-        }
-
-        //gasPostShader?.process(event.partialTick)
-
-        GasRenderer.clear()
+        GasRenderer.post(event.partialTick)
     }
 
     @SubscribeEvent

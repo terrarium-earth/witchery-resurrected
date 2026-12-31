@@ -47,12 +47,11 @@ class PotionDissipate : WitcheryPotion(MobEffectCategory.HARMFUL, 0), WitcheryBr
                         world.playSound(null, point, SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, 1.0f, 2.0f)
                     }
                 } else if (amplifier >= 1) {
-                    if (state.block is LiquidBlock) {
-                        val fluidBlock = state.block as LiquidBlock
-                        if (fluidBlock.fluid != null && fluidBlock.fluid.fluidType.isLighterThanAir && world.isBlockBreakable(permissionEntity, playerThrown, point) && world.allowedToSet(permissionEntity, playerThrown, point)) {
-                            world.removeBlock(point, false)
-                            world.playSound(null, point, SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, 1.0f, 2.0f)
-                        }
+                    val fluidState = state.fluidState
+
+                    if (!fluidState.isEmpty && fluidState.fluidType.isLighterThanAir && world.isBlockBreakable(permissionEntity, playerThrown, point) && world.allowedToSet(permissionEntity, playerThrown, point)) {
+                        world.removeBlock(point, false)
+                        world.playSound(null, point, SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, 1.0f, 2.0f)
                     }
                 }
             }

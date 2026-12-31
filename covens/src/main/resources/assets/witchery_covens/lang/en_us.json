@@ -18,8 +18,7 @@
   "entity.witchery_covens.coven_witch.say.not_interested.3": "You are not ready for a witches' coven.",
   "entity.witchery_covens.coven_witch.say.not_interested.4": "Cultivate yourself before seeking a partnership.",
   "entity.witchery_covens.coven_witch.say.not_interested.5": "You need to be a proper witch first. Get a %s familiar.",
-  "entity.witchery_covens.coven_witch.say.not_interested.6": "%sNo, I will not join your coven.",
-  "entity.witchery_covens.coven_witch.say.not_interested.6.no_familiar": "No %s. ",
+  "entity.witchery_covens.coven_witch.say.not_interested.6": "No Cat. No Newt. No Owl. No, I will not join your coven.",
   "entity.witchery_covens.coven_witch.say.not_interested.7": "Bind a servant to yourself. Then we can talk.",
 
   "entity.witchery_covens.coven_witch.quest.generic.progress.1": "You're still short %s.",

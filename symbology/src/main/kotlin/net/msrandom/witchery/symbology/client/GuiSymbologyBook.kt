@@ -1,5 +1,8 @@
 package net.msrandom.witchery.symbology.client
 
+import com.mojang.blaze3d.vertex.DefaultVertexFormat
+import com.mojang.blaze3d.vertex.Tesselator
+import com.mojang.blaze3d.vertex.VertexFormat
 import net.msrandom.witchery.symbology.WitcherySymbology
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.InteractionHand
@@ -15,9 +18,27 @@ import net.msrandom.witchery.util.asTranslated
 import net.msrandom.witchery.util.makeDescriptionId
 
 class GuiSymbologyBook(stack: ItemStack, hand: InteractionHand) : WitcheryGuiDynamicBook(stack, hand) {
-    private val symbols = Minecraft.getInstance().level!!.registryAccess().registryOrThrow(SpellSymbol.REGISTRY)
+    private val symbols = Minecraft.getInstance()
+        .level!!
+        .registryAccess()
+        .registryOrThrow(SpellSymbol.REGISTRY)
+        .asSequence()
+        .sortedBy { it.level }
+        .filter { !it.isHidden }
+        .distinctBy { it.result }
+        .toList()
 
-    override val lastPage get() = symbols.size()
+    override val lastPage get() = symbols.size
+
+    override fun init() {
+        super.init()
+
+        if (page > 0) {
+            val spell = symbols[page - 1]
+
+            MysticBranchClientHandler.prepareStatic(spell)
+        }
+    }
 
     override fun render(guiGraphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
         super.render(guiGraphics, mouseX, mouseY, partialTick)
@@ -29,7 +50,7 @@ class GuiSymbologyBook(stack: ItemStack, hand: InteractionHand) : WitcheryGuiDyn
             guiGraphics.drawWordWrap(font, "${stack.descriptionId}.description".asTranslated, xStart + 36, 42 + height, 116, 0)
         } else {
             var y = 34
-            val spell = symbols.byId(page - 1)!!
+            val spell = symbols[page - 1]
             SpellEffect.REGISTRY.getKey(spell.result)?.let {
                 val descriptionId = makeDescriptionId("spell", it)
                 val description = Component.empty().append(descriptionId.asTranslated.withStyle(ChatFormatting.UNDERLINE))
@@ -43,7 +64,11 @@ class GuiSymbologyBook(stack: ItemStack, hand: InteractionHand) : WitcheryGuiDyn
                 y += textOffset
             }
 
-            // TODO draw symbol
+            val buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR)
+            guiGraphics.pose().pushPose()
+            guiGraphics.pose().translate(xStart.toFloat(), y.toFloat(), 0.0f)
+            MysticBranchClientHandler.render(buffer, guiGraphics.pose())
+            guiGraphics.pose().popPose()
         }
     }
 }

@@ -27,27 +27,27 @@ public class PotionAttractProjectiles extends WitcheryPotion {
         Level world = target.level();
         double radius = (1.0 + amplifier) * 3.0;
         AABB bounds = target.getBoundingBox().inflate(radius);
-        List<Entity> projectileList = world.getEntitiesOfClass(Entity.class, bounds);
-        for (Entity projetile : projectileList) {
-            if (projetile instanceof Projectile) {
-                double velocitySq = projetile.getDeltaMovement().lengthSqr();
-                double fastSpeedThreshold = 0.25;
 
-                int projectileRequired = (velocitySq > fastSpeedThreshold) ? 1 : 10;
+        for (Projectile projectile :  world.getEntitiesOfClass(Projectile.class, bounds)) {
+            double velocitySq = projectile.getDeltaMovement().lengthSqr();
+            double fastSpeedThreshold = 0.25;
 
-                if (projetile.tickCount < projectileRequired) {
-                    continue;
-                }
+            int projectileRequired = (velocitySq > fastSpeedThreshold) ? 1 : 10;
 
-                double x = target.getX() - projetile.getX();
-                double y = target.getBoundingBox().minY + target.getBbHeight() * 0.75 - projetile.getY();
-                double z = target.getZ() - projetile.getZ();
-                double length = sqrt(x * x + z * z);
-                if (length < 1.0E-7) {
-                    continue;
-                }
-                ((Projectile) projetile).shoot(x, y, z, 1.0f, 1.0f);
+            if (projectile.tickCount < projectileRequired) {
+                continue;
             }
+
+            double x = target.getX() - projectile.getX();
+            double y = target.getBoundingBox().minY + target.getBbHeight() * 0.75 - projectile.getY();
+            double z = target.getZ() - projectile.getZ();
+            double length = sqrt(x * x + z * z);
+
+            if (length < 1.0E-7) {
+                continue;
+            }
+
+            projectile.shoot(x, y, z, 1.0f, 1.0f);
         }
 
         return true;

@@ -251,101 +251,103 @@ object CommonEvents {
     fun onLivingHurt(event: LivingDamageEvent.Pre) {
         val entity = event.entity
         val level = entity.level()
-        if (!level.isClientSide) {
+
+        if (level.isClientSide) {
+            return
+        }
+
+        if (entity is Player) {
+            if (
+                entity.currentForm?.`is`(WitcheryWerewolves.TRANSFORMED_LYCANTHROPE_FORM_TAG) == true &&
+                !event.source.`is`(DamageTypeTags.BYPASSES_INVULNERABILITY) &&
+                !event.source.isCreativePlayer &&
+                !event.source.`is`(DamageTypes.IN_WALL) &&
+                !event.source.`is`(DamageTypeTags.IS_DROWNING) &&
+                !event.source.`is`(DamageTypeTags.IS_FALL) &&
+                event.source.directEntity.let { it is LivingEntity && it !in WitcheryWerewolves.TRANSFORMED_LYCANTHROPE } &&
+                EntityWolfman.isSilverDamage(event.source)
+            ) {
+                // The "2x" damage against werewolves, the base damage for a silver sword is 1+4 so this is using that as the multiplier
+                event.newDamage += 5
+            }
+        }
+
+        val trueSource = event.source.entity
+
+        if (!event.source.`is`(DamageTypes.PLAYER_ATTACK)) {
+            return
+        }
+
+        if (trueSource !is Player) {
+            return
+        }
+
+        val totalBonus = trueSource.getAttributeValue(WerewolvesAttributes.TOTAL_DAMAGE_BONUS)
+        val noWeaponBonus = trueSource.getAttributeValue(WerewolvesAttributes.NO_WEAPON_DAMAGE_SPRINTING_BONUS)
+
+        event.newDamage += totalBonus.toFloat()
+
+        if (noWeaponBonus > 0) {
+            val stack = trueSource.mainHandItem
+
+            val modifiers = stack.attributeModifiers
+            val hasWeapon = modifiers.modifiers.any { it.slot() == EquipmentSlotGroup.MAINHAND && it.attribute == Attributes.ATTACK_DAMAGE }
+
+            if (hasWeapon) {
+                event.newDamage = 2.0f
+            } else if (trueSource.isSprinting) {
+                event.newDamage += noWeaponBonus.toFloat()
+            }
+        }
+
+        if (trueSource.getTraitLevel(WerewolvesPlayerTraits.lycanthropy) >= 3 && trueSource.currentForm == null && trueSource.isShiftKeyDown) {
+            val look = trueSource.lookAngle
+            val deltaMovement = Vec3(
+                look.x * 1.8,
+                0.9,
+                look.z * 1.8,
+            )
+
+            event.entity.deltaMovement = deltaMovement
+            event.entity.hurtMarked = true
+        }
+
+        if (trueSource.currentForm?.`is`(WerewolvesPlayerForms.WOLFMAN) != true) {
+            return
+        }
+
+        if (trueSource.getTraitLevel(WerewolvesPlayerTraits.lycanthropy) < 9) {
+            return
+        }
+
+        val armors = entity.armorAndBodyArmorSlots.toList()
+        val armor = armors[entity.random.nextInt(armors.size)]
+
+        if (armor.isEmpty) {
+            return
+        }
+
+        val slot = EquipmentSlot.entries.first {
+            it.isArmor && entity.getItemBySlot(it) == armor
+        }
+
+        if (armor.isDamageableItem) {
+            val damage = armor.damageValue
+            val rendAmount = Mth.ceil(armor.maxDamage * 0.25)
+            armor.hurtAndBreak(rendAmount, entity, slot)
+
             if (entity is Player) {
-                if (
-                    entity.currentForm?.`is`(WitcheryWerewolves.TRANSFORMED_LYCANTHROPE_FORM_TAG) == true &&
-                    !event.source.`is`(DamageTypeTags.BYPASSES_INVULNERABILITY) &&
-                    !event.source.isCreativePlayer &&
-                    !event.source.`is`(DamageTypes.IN_WALL) &&
-                    !event.source.`is`(DamageTypeTags.IS_DROWNING) &&
-                    !event.source.`is`(DamageTypeTags.IS_FALL) &&
-                    event.source.directEntity.let { it is LivingEntity && it !in WitcheryWerewolves.TRANSFORMED_LYCANTHROPE } &&
-                    EntityWolfman.isSilverDamage(event.source)
-                ) {
-                    // The "2x" damage against werewolves, the base damage for a silver sword is 1+4 so this is using that as the multiplier
-                    event.newDamage += 5
-                }
+                WerewolvesDataExtensions.SCHEDULED_ARMOR_REMOVAL[entity] =
+                    Optional.of(ScheduledArmorRemoval(slot, armor, damage))
             }
+        } else if (entity is Player) {
+            val canceled = CancellableEventArgs().also {
+                WitcheryResurrected.REMOVE_ARMOR_EVENT.accept(entity, it)
+            }.isCanceled
 
-            val trueSource = event.source.entity
-
-            if (!event.source.`is`(DamageTypes.PLAYER_ATTACK)) {
-                return
-            }
-
-            if (trueSource !is Player) {
-                return
-            }
-
-            val totalBonus = trueSource.getAttributeValue(WerewolvesAttributes.TOTAL_DAMAGE_BONUS)
-            val noWeaponBonus = trueSource.getAttributeValue(WerewolvesAttributes.NO_WEAPON_DAMAGE_SPRINTING_BONUS)
-
-            event.newDamage += totalBonus.toFloat()
-
-            if (noWeaponBonus > 0) {
-                val stack = trueSource.mainHandItem
-
-                val modifiers = stack.attributeModifiers
-                val hasWeapon =
-                    modifiers.modifiers.any { it.slot() == EquipmentSlotGroup.MAINHAND && it.attribute == Attributes.ATTACK_DAMAGE }
-
-                if (hasWeapon) {
-                    event.newDamage = 2.0f
-                } else if (trueSource.isSprinting) {
-                    event.newDamage += noWeaponBonus.toFloat()
-                }
-            }
-
-            if (trueSource.getTraitLevel(WerewolvesPlayerTraits.lycanthropy) >= 3 && trueSource.currentForm == null && trueSource.isShiftKeyDown) {
-                val look = trueSource.lookAngle
-                val deltaMovement = Vec3(
-                    look.x * 1.8,
-                    0.9,
-                    look.z * 1.8,
-                )
-
-                event.entity.deltaMovement = deltaMovement
-                event.entity.hurtMarked = true
-            }
-
-            if (trueSource.currentForm?.`is`(WerewolvesPlayerForms.WOLFMAN) != true) {
-                return
-            }
-
-            if (trueSource.getTraitLevel(WerewolvesPlayerTraits.lycanthropy) < 9) {
-                return
-            }
-
-            val armors = entity.armorAndBodyArmorSlots.toList()
-            val armor = armors[entity.random.nextInt(armors.size)]
-
-            if (armor.isEmpty) {
-                return
-            }
-
-            val slot = EquipmentSlot.entries.first {
-                it.isArmor && entity.getItemBySlot(it) == armor
-            }
-
-            if (armor.isDamageableItem) {
-                val damage = armor.damageValue
-                val rendAmount = Mth.ceil(armor.maxDamage * 0.25)
-                armor.hurtAndBreak(rendAmount, entity, slot)
-
-                if (entity is Player) {
-                    WerewolvesDataExtensions.SCHEDULED_ARMOR_REMOVAL[entity] =
-                        Optional.of(ScheduledArmorRemoval(slot, armor, damage))
-                }
-            } else if (entity is Player) {
-                val canceled = CancellableEventArgs().also {
-                    WitcheryResurrected.REMOVE_ARMOR_EVENT.accept(entity, it)
-                }.isCanceled
-
-                if (!canceled) {
-                    entity.setItemSlot(slot, ItemStack.EMPTY)
-                    entity.spawnAtLocation(armor, 1.0f)?.setPickUpDelay(100)
-                }
+            if (!canceled) {
+                entity.setItemSlot(slot, ItemStack.EMPTY)
+                entity.spawnAtLocation(armor, 1.0f)?.setPickUpDelay(100)
             }
         }
     }

@@ -124,7 +124,6 @@ class ItemTaglockKit(private val bound: Boolean, properties: Properties) : Item(
         return InteractionResult.CONSUME
     }
 
-    // TODO (release) Test if this works
     private fun bindPlayerBed(stack: ItemStack, player: Player, level: Level, pos: BlockPos, hand: InteractionHand): Boolean {
         var boundId: UUID? = null
         val boundEntity = getBoundEntity(level, stack)

@@ -389,7 +389,7 @@ class EntityEnchantedBroom(type: EntityType<out EntityEnchantedBroom>, world: Le
 
             if (passengers.isEmpty()) {
                 riderHasFamiliarBoost = player.hasFamiliarPower(FamiliarTags.FAMILIAR_GRANTS_BROOM_MASTERY)
-                // TODO (infusions)
+                // TODO (mutations)
                 riderHasSoaringBrew = false // WitcheryInfusedBrews.SOARING.isActive(player);
             }
 

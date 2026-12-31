@@ -80,61 +80,23 @@ object MysticBranchClientHandler : MysticBranchHandler {
         return Mth.sin((2 * Mth.PI * t + (Mth.sin(2 * Mth.PI * t - 1.0284293f) * 0.75f + 0.5f) + 0.6f) - 2.0284293f) * extent * 0.5f + 0.75f + offset
     }
 
-    override fun draw() {
-        val minecraft = Minecraft.getInstance()
-        val entity = minecraft.player!!
-        val level = minecraft.level!!
+    private fun setup() {
+        start = Point(
+            null,
+            mutableListOf(),
+            0f,
+            0f,
+            0f,
+            0f,
+            0,
+            Point.Type.Initial,
+        )
+    }
 
-        val yawDiff = yaw - entity.yHeadRot
-        val pitchDiff = pitch - entity.xRot
-
+    private fun updateGrid(stroke: MysticBranchDirection, previous: Point) {
         if (!::grid.isInitialized || grid.size < SymbologyConfig.maxBranchStrokes * 2 + 2) {
             grid = makeGrid()
         }
-
-        if (currentEffect != null || currentStrokes.size > SymbologyConfig.maxBranchStrokes) {
-            return
-        }
-
-        if (start == null) {
-            start = Point(
-                null,
-                mutableListOf(),
-                0f,
-                0f,
-                0f,
-                0f,
-                0,
-                Point.Type.Initial,
-            )
-
-            last = Point(
-                start!!,
-                mutableListOf(),
-                0f,
-                0f,
-                0f,
-                0f,
-                0,
-                Point.Type.Drawing,
-            )
-
-            start!!.next.add(last!!)
-        }
-
-        val stroke = MysticBranchDirection.byAngle(pitchDiff, yawDiff) ?: return
-
-        val enoughMovement = if (stroke.axis == Direction.Axis.Y) {
-            abs(pitchDiff) > STROKE_THRESHOLD
-        } else {
-            abs(yawDiff) > STROKE_THRESHOLD
-        }
-
-        if (!enoughMovement) {
-            return
-        }
-
-        currentStrokes.add(stroke)
 
         if (gridPosX == -1 || gridPosY == -1) {
             val offset = grid.size / 2
@@ -148,8 +110,6 @@ object MysticBranchClientHandler : MysticBranchHandler {
 
         val connections = grid[gridPosX][gridPosY]
         connections.add(stroke)
-
-        val previous = last!!
 
         previous.type = Point.Type.Drawn
         previous.lastX = previous.x * 0.5f
@@ -174,16 +134,16 @@ object MysticBranchClientHandler : MysticBranchHandler {
                 previous.next.add(next)
 
                 next.next.add(
-                   Point(
-                       previous,
-                       mutableListOf(),
-                       direction.x.toFloat(),
-                       direction.y.toFloat(),
-                       0f,
-                       0f,
-                       Util.getMillis(),
-                       Point.Type.Automatic,
-                   )
+                    Point(
+                        previous,
+                        mutableListOf(),
+                        direction.x.toFloat(),
+                        direction.y.toFloat(),
+                        0f,
+                        0f,
+                        Util.getMillis(),
+                        Point.Type.Automatic,
+                    )
                 )
             }
         }
@@ -192,34 +152,35 @@ object MysticBranchClientHandler : MysticBranchHandler {
         addConnection(MysticBranchDirection.DOWN)
         addConnection(MysticBranchDirection.LEFT)
         addConnection(MysticBranchDirection.RIGHT)
+    }
 
-        pitch = entity.xRot
-        yaw = entity.yHeadRot
+    fun prepareStatic(symbol: SpellSymbol) {
+        reset()
+        setup()
 
-        val strokes = StrokeArray(currentStrokes)
-
-        val registry = level.registryAccess().registryOrThrow(SpellSymbol.REGISTRY)
-        val effect = SpellSymbol.getEffect(registry, strokes)
-
-        if (effect == null) {
-            last = Point(
-                previous,
+        var last = start!!
+        for (direction in symbol.strokes) {
+            val next = Point(
+                last,
                 mutableListOf(),
-                0f,
-                0f,
+                direction.x.toFloat(),
+                direction.y.toFloat(),
                 0f,
                 0f,
                 0,
-                Point.Type.Drawing,
+                Point.Type.Drawn,
             )
 
-            previous.next.add(last!!)
+            last.next.add(next)
+            last = next
 
-            return
+            updateGrid(direction, last)
         }
 
-        last = null
+        finalizePoints(symbol, last)
+    }
 
+    private fun finalizePoints(effect: SpellSymbol, previous: Point) {
         if (effect.extraConnection.isPresent) {
             val direction = effect.extraConnection.get()
 
@@ -249,6 +210,85 @@ object MysticBranchClientHandler : MysticBranchHandler {
                 )
             )
         }
+    }
+
+    override fun draw() {
+        val minecraft = Minecraft.getInstance()
+        val entity = minecraft.player!!
+        val level = minecraft.level!!
+
+        val yawDiff = yaw - entity.yHeadRot
+        val pitchDiff = pitch - entity.xRot
+
+
+
+        if (currentEffect != null || currentStrokes.size > SymbologyConfig.maxBranchStrokes) {
+            return
+        }
+
+        setup()
+
+        if (last == null) {
+            last = Point(
+                start!!,
+                mutableListOf(),
+                0f,
+                0f,
+                0f,
+                0f,
+                0,
+                Point.Type.Drawing,
+            )
+
+            start!!.next.add(last!!)
+        }
+
+        val stroke = MysticBranchDirection.byAngle(pitchDiff, yawDiff) ?: return
+
+        val enoughMovement = if (stroke.axis == Direction.Axis.Y) {
+            abs(pitchDiff) > STROKE_THRESHOLD
+        } else {
+            abs(yawDiff) > STROKE_THRESHOLD
+        }
+
+        if (!enoughMovement) {
+            return
+        }
+
+        currentStrokes.add(stroke)
+
+        val previous = last!!
+
+        updateGrid(stroke, previous)
+
+        pitch = entity.xRot
+        yaw = entity.yHeadRot
+
+        val strokes = StrokeArray(currentStrokes)
+
+        val registry = level.registryAccess().registryOrThrow(SpellSymbol.REGISTRY)
+        val effect = SpellSymbol.getEffect(registry, strokes)
+
+        if (effect == null) {
+            last = Point(
+                previous,
+                mutableListOf(),
+                0f,
+                0f,
+                0f,
+                0f,
+                0,
+                Point.Type.Drawing,
+            )
+
+            previous.next.add(last!!)
+
+            return
+        }
+
+        last = null
+
+        finalizePoints(effect, previous)
 
         // TODO Inverse control here
         //  The server knows everything that it needs to know to get what spell is being prepared.
@@ -359,7 +399,7 @@ object MysticBranchClientHandler : MysticBranchHandler {
             guiGraphics.pose().translate(STROKE_LENGTH * -0.5f, 0f, 0f)
         }
 
-        render(buffer, guiGraphics.pose(), start!!)
+        render(buffer, guiGraphics.pose())
         guiGraphics.pose().popPose()
         buffer.build()?.let(BufferUploader::drawWithShader)
 
@@ -389,7 +429,9 @@ object MysticBranchClientHandler : MysticBranchHandler {
         }
     }
 
-    fun render(buffer: VertexConsumer, poseStack: PoseStack, point: Point) {
+    fun render(buffer: VertexConsumer, poseStack: PoseStack) {
+        val point = start!!
+
         if (point.next.isEmpty()) {
             return
         }
@@ -466,7 +508,7 @@ object MysticBranchClientHandler : MysticBranchHandler {
         }
     }
 
-    fun connectsTo(
+    private fun connectsTo(
         x: Int,
         y: Int,
         cellDirections: EnumSet<MysticBranchDirection>,
@@ -516,7 +558,7 @@ object MysticBranchClientHandler : MysticBranchHandler {
         return true
     }
 
-    fun render(
+    private fun render(
         buffer: VertexConsumer,
         x1: Float,
         y1: Float,
@@ -578,7 +620,7 @@ object MysticBranchClientHandler : MysticBranchHandler {
         }
     }
 
-    fun preparationColor(base: Int): Int {
+    private fun preparationColor(base: Int): Int {
         val effect = currentEffect ?: return base
 
         val color = if (effect.result is ProjectileSpellEffect) {
@@ -592,7 +634,7 @@ object MysticBranchClientHandler : MysticBranchHandler {
         return FastColor.ARGB32.lerp(preparationT(), base, color.toInt())
     }
 
-    fun render(
+    private fun render(
         buffer: VertexConsumer,
         x1: Float,
         y1: Float,
