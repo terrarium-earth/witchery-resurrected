@@ -27,7 +27,7 @@ import java.util.*
 object NewtAi {
     private const val SPEED_MULTIPLIER_WHEN_MAKING_LOVE = 1.0f
     private const val SPEED_MULTIPLIER_WHEN_TEMPTED_IN_WATER = 1.25f
-    private const val SPEED_MULTIPLIER_ON_LAND = 0.5f
+    private const val SPEED_MULTIPLIER_ON_LAND = 1f
     private const val SPEED_MULTIPLIER_WHEN_IDLING_IN_WATER = 1f
     private const val SPEED_MULTIPLIER_WHEN_CHASING_IN_WATER = 1.25f
     private const val SPEED_MULTIPLIER_WHEN_FLEEING_IN_WATER = 1.25f
@@ -68,7 +68,7 @@ object NewtAi {
         SensorType.NEAREST_LIVING_ENTITIES,
         SensorType.NEAREST_ADULT,
         SensorType.HURT_BY,
-        SensorType.AXOLOTL_ATTACKABLES,
+        MutationSensors.newtAttackables,
         MutationSensors.newtTemptations,
     )
 

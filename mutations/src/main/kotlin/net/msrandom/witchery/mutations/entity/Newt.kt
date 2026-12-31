@@ -2,23 +2,16 @@ package net.msrandom.witchery.mutations.entity
 
 import com.mojang.serialization.Dynamic
 import net.minecraft.core.BlockPos
-import net.minecraft.core.particles.ColorParticleOption
-import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.server.level.ServerLevel
-import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
-import net.minecraft.world.damagesource.DamageSource
-import net.minecraft.world.effect.MobEffectInstance
-import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.*
 import net.minecraft.world.entity.ai.Brain
-import net.minecraft.world.entity.ai.goal.*
-import net.minecraft.world.entity.ai.memory.MemoryModuleType
+import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl
 import net.minecraft.world.entity.animal.Animal
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.DyeColor
@@ -26,13 +19,9 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
-import net.msrandom.witchery.entity.familiar.isFamiliar
-import net.msrandom.witchery.init.WitcherySounds
+import net.minecraft.world.level.pathfinder.PathType
 import net.msrandom.witchery.init.items.WitcheryGeneralItems
 import net.msrandom.witchery.mutations.entity.ai.NewtAi
-import net.msrandom.witchery.util.getValue
-import net.msrandom.witchery.util.randomPitch
-import net.msrandom.witchery.util.setValue
 
 class Newt(entityType: EntityType<out Newt>, level: Level) : TamableAnimal(entityType, level) {
     companion object {
@@ -48,18 +37,9 @@ class Newt(entityType: EntityType<out Newt>, level: Level) : TamableAnimal(entit
             entityData[EYE_COLOR] = value.id.toByte()
         }
 
-    constructor(level: Level) : this(MutationEntities.newt, level)
-
-    override fun registerGoals() {
-        super.registerGoals()
-
-        goalSelector.addGoal(1, FloatGoal(this))
-        goalSelector.addGoal(2, SitWhenOrderedToGoal(this))
-        goalSelector.addGoal(4, TemptGoal(this, 1.25, ::isHealingItem, false))
-        goalSelector.addGoal(5, RandomStrollGoal(this, 1.0))
-        goalSelector.addGoal(6, BreedGoal(this, 1.0))
-        goalSelector.addGoal(9, LookAtPlayerGoal(this, Player::class.java, 8.0f))
-        goalSelector.addGoal(9, RandomLookAroundGoal(this))
+    init {
+        this.setPathfindingMalus(PathType.WATER, 0.0F)
+        this.moveControl = SmoothSwimmingMoveControl(this, 85, 10, 0.1F, 0.5F, false)
     }
 
     @Suppress("UNCHECKED_CAST")
@@ -173,7 +153,7 @@ class Newt(entityType: EntityType<out Newt>, level: Level) : TamableAnimal(entit
     override fun removeWhenFarAway(distanceToClosestPlayer: Double) = false
 
     override fun getBreedOffspring(serverLevel: ServerLevel, mate: AgeableMob): AgeableMob {
-        val entity = Newt(serverLevel)
+        val entity = MutationEntities.newt.create(serverLevel)!!
         if (ownerUUID != null) {
             entity.setPersistenceRequired()
             entity.eyeColor = eyeColor

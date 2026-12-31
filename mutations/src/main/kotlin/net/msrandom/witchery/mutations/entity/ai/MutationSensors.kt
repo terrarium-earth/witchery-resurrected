@@ -25,4 +25,9 @@ object MutationSensors : ContentRegistrar<SensorType<*>>(Registries.SENSOR_TYPE,
     val owlAttackables by registering {
         SensorType(::OwlAttackablesSensor)
     }
+
+    @JvmStatic
+    val newtAttackables by registering {
+        SensorType(::NewtAttackablesSensor)
+    }
 }
