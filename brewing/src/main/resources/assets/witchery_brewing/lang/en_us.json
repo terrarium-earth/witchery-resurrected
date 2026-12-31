@@ -209,24 +209,26 @@
   "item.witchery_brewing.witches_brews_book.casting_rituals.description.4": "For other rites, adding D will trigger the ritual directly upon the cauldron, but a bound waystone may be added immediately before to designate where the effect is summoned.",
 
   "item.witchery_brewing.witches_brews_book.constructing_spells": "Constructing Spells",
-  "item.witchery_brewing.witches_brews_book.constructing_spells.description.0": "The most common use of a cauldron is in creating more powerful, versatile witchcraft than the pitiful charms covered thus far.",
-  "item.witchery_brewing.witches_brews_book.constructing_spells.description.1": "Care must be taken in their creation, however, for it is possible to ruin your brew, wasting reagents and conjuring unintended mishaps.",
-  "item.witchery_brewing.witches_brews_book.constructing_spells.description.2": "Avoiding the fouled consequences of incompetence may seem daunting at first, but a simple formula exists for success.",
+  "item.witchery_brewing.witches_brews_book.constructing_spells.1.description.0": "The most common use of a cauldron is in creating more powerful, versatile witchcraft than the pitiful charms covered thus far.",
+  "item.witchery_brewing.witches_brews_book.constructing_spells.1.description.1": "Care must be taken in their creation, however, for it is possible to ruin your brew, wasting reagents and conjuring unintended ",
+  "item.witchery_brewing.witches_brews_book.constructing_spells.2.description": "mishaps.\nAvoiding the fouled consequences of incompetence may seem daunting at first, but a simple formula exists for success.",
 
   "item.witchery_brewing.witches_brews_book.crafting_charms": "Crafting Charms",
   "item.witchery_brewing.witches_brews_book.crafting_charms.description": "The most basic function of a Witches’ Cauldron is to craft lesser charms and trinkets that either advance the command of the art or otherwise provide a small, useful function or intermediate ingredients for other tangential aspects of witchcraft.",
 
   "item.witchery_brewing.witches_brews_book.capacity.description": "Added in order at the start of your brew, any of the following reagents may be skipped as long as the sum permits the contents of your spell.",
 
-  "item.witchery_brewing.witches_brews_book.effects": "A Practitioner may add any number of effects to their brew so long as the total combined value of their effects (before potency and duration modifiers) does not exceed the tincture’s capacity. Also, before each ingredient one can add, in order,",
-  "item.witchery_brewing.witches_brews_book.effect_strength": "to increase the strength of the effect, and/or ",
-  "item.witchery_brewing.witches_brews_book.effect_duration": "to increase the duration to 2x, 3x, or 4x the base length.",
+  "item.witchery_brewing.witches_brews_book.effects.1": "A Practitioner may add any number of effects to their brew so long as the total combined value of their effects (before potency and duration modifiers) does not exceed the tincture’s capacity. Also, before each ingredient one can add, in order,",
+  "item.witchery_brewing.witches_brews_book.effects.2.effect_strength": "to increase the strength of the effect, and/or ",
+  "item.witchery_brewing.witches_brews_book.effects.2.effect_duration": "to increase the duration to 2x, 3x, or 4x the base length.",
 
   "item.witchery_brewing.witches_brews_book.modifiers": "Beyond the standard evocations a Witch might invoke in their elixir, a witch may also add a number of other items to change the behavior of the magic once released into the world.",
-  "item.witchery_brewing.witches_brews_book.quaffing": "Additionally, to alter the brew for quicker consumption, the following items may be added, in order.",
 
-  "item.witchery_brewing.witches_brews_book.dispersals.0": "Perhaps one of the most overlooked benefits of a proper witches’ brew is the ability to package your magic for different methods of application. Of course, a witch may simply bottle the brew immediately upon finishing the prior steps, but the practitioner may find it more advantageous to first modify how the brew is administered, whether through instantaneous thrown brews (G or W), or lingering vapors (D), fluids (W), or gases (B). Additionally, traps can be devised for application to a lever, door, or other commonly interacted object by adding (Z).",
-  "item.witchery_brewing.witches_brews_book.dispersals.1": "With any of these methods of disperal, adding, in order, A B C may expand the area of the effect, and B L E will extend the duration for all but instant brews.",
+  "item.witchery_brewing.witches_brews_book.quaffing": "Additionally, to alter the brew for quicker consumption, the following items may be added, in order.",
+  "item.witchery_brewing.witches_brews_book.dispersals.1": "Perhaps one of the most overlooked benefits of a proper witches’ brew is the ability to package your magic for different methods of application. Of course, a witch may simply bottle the brew immediately upon finishing the prior steps, but the practitioner may find it more advantageous ",
+  "item.witchery_brewing.witches_brews_book.dispersals.2": "to first modify how the brew is administered, whether through instantaneous thrown brews (G or W), or lingering vapors (D), fluids (W), or gases (B).",
+  "item.witchery_brewing.witches_brews_book.dispersals.4": " Additionally, traps can be devised for application to a lever, door, or other commonly interacted object by adding (Z).",
+  "item.witchery_brewing.witches_brews_book.dispersals.3": "With any of these methods of dispersal, adding, in order, A B C may expand the area of the effect, and B L E will extend the duration for all but instant brews.",
 
   "item.witchery_brewing.witches_brews_book.bottling": "Once one is satisfied with their concoction, glass bottles are used to contain it for later use. Inexperienced witches will waste most of the brew, but practice improves this, and certain brews may greatly aid after even minimal experience with bottling.",
 
