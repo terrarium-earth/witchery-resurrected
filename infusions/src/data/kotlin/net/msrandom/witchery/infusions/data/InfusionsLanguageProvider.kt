@@ -4,6 +4,7 @@ import net.msrandom.witchery.infusions.WitcheryInfusions
 import net.minecraft.ChatFormatting
 import net.minecraft.data.PackOutput
 import net.msrandom.witchery.data.client.lang
+import net.msrandom.witchery.infusions.entity.InfusionEntities
 import net.msrandom.witchery.infusions.infusion.Infusion
 import net.msrandom.witchery.infusions.infusion.Infusions
 import net.msrandom.witchery.infusions.item.InfusionItems
@@ -20,6 +21,9 @@ class InfusionsLanguageProvider(output: PackOutput) : LanguageProvider(output, W
         lang(InfusionItems.witchesHand)
 
         lang(InfusionItems.infernalAnimus)
+
+        lang(InfusionEntities.shotSpiderWeb)
+        lang(InfusionEntities.thrownEarth)
 
         add("${Infusions.otherwhere.descriptionId}.recall_prompt", "Release mouse button to set Recall Point.")
         add("${Infusions.otherwhere.descriptionId}.recall_set", "Recall Point set to %s (%s, %s, %s).")

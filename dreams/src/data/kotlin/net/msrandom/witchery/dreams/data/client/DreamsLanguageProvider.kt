@@ -21,6 +21,8 @@ class DreamsLanguageProvider(output: PackOutput) : LanguageProvider(output, Witc
         add("rite.witchery_dreams.waking_nightmare_curse_removal.info", "Cleanse the taglocked being of Nightmares.")
 
         add("kettle_recipe.witchery_dreams.flowing_spirit_brew", "Must be brewed in the Spirit World.")
+        add("entity.witchery_dreams.minedrake", "Minedrake")
+        add("entity.witchery_dreams.sleeping_body", "Sleeping Body")
 
         add("item.witchery_dreams.biting_belt.info", "Careful, it bites")
         add("item.witchery_dreams.alder_bark_belt.info", "So this is how an Ent feels...")

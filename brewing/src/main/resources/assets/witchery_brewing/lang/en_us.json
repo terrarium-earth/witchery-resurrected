@@ -178,6 +178,12 @@
   "spell.witchery_brewing.boundless_brew.info": "Use Leonard's Urn",
   "spell.witchery_brewing.eternal_brew.info": "Use Leonard's Urn",
 
+  "entity.witchery_brewing.area_brew_effect_cloud": "Area Brew Effect Cloud",
+  "entity.witchery_brewing.brew": "Witches' Brew",
+  "entity.witchery_brewing.brew_spell": "Brew Spell",
+  "entity.witchery_brewing.flames": "Flames",
+  "entity.witchery_brewing.liquid_brew_droplet": "Liquid Brew Droplet",
+
   "block.witchery_brewing.ice_door": "Ice Door",
   "block.witchery_brewing.ice_fence": "Ice Fence",
   "block.witchery_brewing.ice_fence_gate": "Ice Fence Gate",
