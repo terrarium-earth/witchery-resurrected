@@ -55,6 +55,8 @@
   "entity.witchery_covens.coven_witch.quest.coven_member.2": "Speak to %s, I do not deal with outsiders.",
   "entity.witchery_covens.coven_witch.quest.coven_member.3": "Your coven? And what, leave my own? Ha! No.",
 
+  "entity.witchery_covens.coven_witch.pet": "Rocky",
+
   "entity.witchery_covens.coven_witch.quest.seer_stone.progress": "We both need seer stones. You need to make them.",
   "entity.witchery_covens.coven_witch.quest.seer_stone_1": "If we're forming a coven then we'll both need seer stones.",
   "entity.witchery_covens.coven_witch.quest.seer_stone_1.go": "I'll wait here, remember to bring two seer stones.",
@@ -97,7 +99,7 @@
   "entity.witchery_covens.coven_witch.quest.pet.progress.lost": "You've lost my pet? No matter, try again!",
   "entity.witchery_covens.coven_witch.quest.pet.progress.close": "My pet still lives, show me your worth!",
   "entity.witchery_covens.coven_witch.quest.spider": "I'm a fan of spiders, so versatile! If you can beat my pet, I'll join you.",
-  "entity.witchery_covens.coven_witch.quest.spider.go": "Rise my darling, Neith! Rise and slay this fool!",
+  "entity.witchery_covens.coven_witch.quest.spider.go": "Rise my darling! Rise and slay this fool!",
   "entity.witchery_covens.coven_witch.quest.spider.joined_coven": "Hmm. I think you've pointed out a flaw in this iteration. I must improve it.",
   "entity.witchery_covens.coven_witch.quest.spider.reward": "That was impressive. Though more arachnid tricks never hurt. Take this.",
   "entity.witchery_covens.coven_witch.quest.zombie": "I'll join you only if you can best my undead pet. Ready?",
@@ -196,7 +198,7 @@
   "entity.witchery_covens.coven_witch.quest.leonards_urn_1.go": "The Shade is said to be incredibly powerful. Good luck!",
   "entity.witchery_covens.coven_witch.quest.baba_yaga_hat.go": "You'll need to find a way to attract her ire. Oh, and survive. Go on now.",
   "entity.witchery_covens.coven_witch.quest.death_equipment.go": "Any will do, just bring it to me.",
-  "entity.witchery_covens.coven_witch.quest.potent_blood.go": "Remember, it needs to be powerful. Don't go slaying some meagre spawn and thinking it's enough, yes?",
+  "entity.witchery_covens.coven_witch.quest.potent_blood.go": "Remember, it needs to be powerful. Don't go bleeding some meager spawn and thinking it's enough, yes?",
   "entity.witchery_covens.coven_witch.quest.spear_of_the_huntsman.joined_coven": "You managed to take down an avatar? Good, then we should have no issues.",
   "entity.witchery_covens.coven_witch.quest.nether_star.joined_coven": "Marvelous, isn't it? I'll go put this to use. Call when you've need of me.",
   "entity.witchery_covens.coven_witch.quest.dragon_scale.joined_coven": "Fascinating... oh yes, yes, consider me in.",
