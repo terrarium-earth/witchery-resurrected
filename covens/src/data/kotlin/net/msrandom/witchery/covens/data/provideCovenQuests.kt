@@ -81,8 +81,8 @@ fun provideCovenQuests(context: BootstrapContext<CovenQuest>) {
     registerSeerStone("3")
     registerSeerStone("4")
     registerSeerStone("5")
-    registerSeerStone("reformed")
 
+    // registerSeerStone("reformed")
 
     register("bone", Items.BONE, 30, 1, 0f)
     register("mandrake_root", WitcheryIngredientItems.MANDRAKE_ROOT, 5, 1, 0f)
@@ -213,7 +213,7 @@ fun provideCovenQuests(context: BootstrapContext<CovenQuest>) {
 
     register("spear_of_the_huntsman", WitcheryGeneralItems.spearOfTheHuntsman, 1, 5, 0f)
     register("nether_star", Items.NETHER_STAR, 1, 5, 0f)
-    register("end_crystal", Items.END_CRYSTAL, 1, 5, 0f)
+    // register("dragon_scale", Items.END_CRYSTAL, 1, 5, 0f)
     // baba yaga's hat
     // death's hand or armor
     // max level vampire blood or lilith's blood
