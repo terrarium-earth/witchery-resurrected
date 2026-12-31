@@ -291,7 +291,7 @@ class WitcheryResurrected(bus: IEventBus) {
                     (Blocks.FLOWER_POT as FlowerPotBlock).addPlant(saplingKey, woodType::pottedSapling)
 
                     BlockEntityType.SIGN.validBlocks = BlockEntityType.SIGN.validBlocks + setOf(woodType.sign, woodType.wallSign)
-                    BlockEntityType.HANGING_SIGN.validBlocks = BlockEntityType.HANGING_SIGN.validBlocks + setOf(woodType.sign, woodType.wallHangingSign)
+                    BlockEntityType.HANGING_SIGN.validBlocks = BlockEntityType.HANGING_SIGN.validBlocks + setOf(woodType.hangingSign, woodType.wallHangingSign)
                 }
 
                 val superstitionMemories = sequenceOf(
