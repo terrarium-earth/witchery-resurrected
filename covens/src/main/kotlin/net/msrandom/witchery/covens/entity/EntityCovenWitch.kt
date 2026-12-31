@@ -349,59 +349,74 @@ class EntityCovenWitch(type: EntityType<EntityCovenWitch>, world: Level) : Tamab
         val existingQuestGiver = CovenDataExtensions.questGiver[player].getOrNull()
 
         if (isQuestAccepted) {
-            if (player.uuid == id) {
-                val questValue = quest!!.value()
+            if (player.uuid != id) {
+                return InteractionResult.FAIL
+            }
 
-                when {
-                    isCovenFull(player) -> {
+            val questValue = quest!!.value()
+
+            when {
+                isCovenFull(player) -> {
+                    isQuestAccepted = false
+                    questOfferedTo = null
+                    this.quest = null
+                    sayCovenFull(player)
+                }
+
+                questValue.tryCompleteQuest(player, hand, this) -> {
+                    CovenDataExtensions.questGiver[player] = Optional.empty();
+
+                    val betrayalChance = if (plottingRevenge) {
+                        1f
+                    } else {
+                        val context = EntityPredicate.createContext(player as ServerPlayer, this)
+
+                        questValue.options.betrayalChance.getFloat(context)
+                    }
+
+                    if (addToPlayerCoven(player, betrayalChance)) {
+                        player.sendChatMessage(
+                            translationComponent(
+                                getMessage("joined_coven"),
+                                customName ?: Component.empty()
+                            ).withStyle(ChatFormatting.BLUE)
+                        )
+
+                        if (player is ServerPlayer) {
+                            questValue.options.rewards.grant(player)
+                        }
+                    } else {
+                        val betrayalMessages = questValue.options.betrayalMessages
+
+                        val betrayalMessage = if (betrayalMessages.isEmpty()) {
+                            val messageId = "entity.witchery_covens.coven_witch.quest.generic.tricked." + (random.nextInt(5) + 1)
+
+                            messageId.asTranslated
+                        } else {
+                            betrayalMessages[random.nextInt(betrayalMessages.size)]
+                        }
+
+                        talk(betrayalMessage, player)
+
+                        questValue.options.betrayalAction.ifPresent {
+                            it.betray(this, player)
+                        }
+
+                        lastHurtByMob = player
+                        target = player
+                        isDrinkingPotion = true
+                        this.quest = null
                         isQuestAccepted = false
                         questOfferedTo = null
-                        this.quest = null
-                        say("full_coven", player)
                     }
 
-                    questValue.tryCompleteQuest(player, hand, this) -> {
-                        CovenDataExtensions.questGiver[player] = Optional.empty();
-
-                        val betrayalChance = if (plottingRevenge) {
-                            1f
-                        } else {
-                            val context = EntityPredicate.createContext(player as ServerPlayer, this)
-
-                            questValue.betrayalChance.getFloat(context)
-                        }
-
-                        if (addToPlayerCoven(player, betrayalChance)) {
-                            player.sendChatMessage(translationComponent(getMessage("joined_coven"), customName ?: Component.empty()).withStyle(ChatFormatting.BLUE))
-
-                            if (player is ServerPlayer) {
-                                questValue.rewards.grant(player)
-                            }
-                        } else {
-                            player.sendChatMessage(translationComponent(getMessage("tricked"), customName ?: Component.empty()).withStyle(ChatFormatting.BLUE))
-
-                            questValue.betrayalAction.ifPresent {
-                                it.betray(this, player)
-                            }
-
-                            lastHurtByMob = player
-                            target = player
-                            isDrinkingPotion = true
-                            this.quest = null
-                            isQuestAccepted = false
-                            questOfferedTo = null
-                        }
-
-                        playWitchTalk()
-                    }
-
-                    else -> {
-                        questValue.refresh(level(), this, player)
-                        poofAway()
-                    }
+                    playWitchTalk()
                 }
-            } else {
-                say("begone", player)
+
+                else -> {
+                    questValue.refresh(level(), this, player)
+                    poofAway()
+                }
             }
         } else if (player.uuid != id) {
             setPersistenceRequired()
@@ -410,13 +425,13 @@ class EntityCovenWitch(type: EntityType<EntityCovenWitch>, world: Level) : Tamab
             if (existingQuestGiver != null && existingQuestGiver.data.id != uuid) {
                 say("already_has_quest", player)
             } else if (isCovenFull(player)) {
-                say("full_coven", player)
+                sayCovenFull(player)
             } else if (registry.size() == 0 || player.activeFamiliarType == null) {
-                say("not_interested_" + (random.nextInt(3) + 1), player)
+                say("not_interested." + (random.nextInt(6) + 1), player)
             } else {
-                val maxLevel = registry.maxOf { it.level }
+                val maxLevel = registry.maxOf { it.options.level }
                 val covenQuestLevel = CovenDataExtensions.covenWitches[player].size.coerceAtMost(maxLevel)
-                val validQuests = registry.holders().filter { it.value().level == covenQuestLevel }.toList()
+                val validQuests = registry.holders().filter { it.value().options.level == covenQuestLevel }.toList()
 
                 val quest = Util.getRandomSafe(validQuests, random).orElseThrow()
 
@@ -430,23 +445,27 @@ class EntityCovenWitch(type: EntityType<EntityCovenWitch>, world: Level) : Tamab
             say("already_has_quest", player)
         } else if (isCovenFull(player)) {
             questOfferedTo = null
-            say("full_coven", player)
+            sayCovenFull(player)
         } else {
             this.isQuestAccepted = true
+
             quest?.let {
                 val id = it.key!!.location()
 
                 it.value().activate(level(), this, player)
 
-                if (!it.value().repeat) {
-                    CovenDataExtensions.questGiver[player] = Optional.of(QuestCovenWitchData(CovenWitchData(customName ?: Component.empty(), variant, uuid), it))
+                if (!it.value().options.repeat) {
+                    CovenDataExtensions.questGiver[player] = Optional.of(
+                        QuestCovenWitchData(
+                            CovenWitchData(customName ?: Component.empty(), variant, uuid),
+                            it
+                        )
+                    )
+
                     poofAway()
                 }
 
-                val startText = it.value().startText
-                if (startText != null) {
-                    talkQuest(id.namespace, startText, player)
-                }
+                talkQuest(id.namespace, "go", player)
             }
 
             playWitchTalk()
@@ -456,16 +475,28 @@ class EntityCovenWitch(type: EntityType<EntityCovenWitch>, world: Level) : Tamab
     }
 
     fun say(message: String, player: Player, vararg formatting: Any) =
-        talk(getMessage(message), player, customName ?: Component.empty(), *formatting)
+        talk(getMessage(message), player, *formatting)
 
-    private fun talkQuest(owner: String, message: String?, player: Player) =
-        talk("entity.$owner.coven_witch.quest.$message", player, customName ?: Component.empty())
+    fun talkQuest(owner: String, message: String?, player: Player) =
+        talk("entity.$owner.coven_witch.quest.$message", player)
+
+    private fun sayCovenFull(player: Player) {
+        say("coven_full." + (random.nextInt(5) + 1), player)
+    }
 
     internal fun getMessage(message: String) = "entity." + WitcheryCovens.MOD_ID + ".coven_witch.say." + message
     private fun isCovenFull(player: Player) = CovenDataExtensions.covenWitches[player].size >= MAX_COVEN_SIZE
 
-    private fun talk(message: String, player: Player, mainArg: Any, vararg formatting: Any) {
-        player.sendChatMessage(translationComponent(message, mainArg, *formatting).withStyle(ChatFormatting.BLUE))
+    private fun talk(message: String, player: Player, vararg formatting: Any) {
+        talk(Component.translatable(message, *formatting), player)
+    }
+
+    fun talk(message: Component, player: Player) {
+        val message = customName?.let {
+            "[".asComponent.append(it).append("] ").append(message)
+        } ?: message
+
+        player.sendChatMessage(message.copy().withStyle(ChatFormatting.BLUE))
         playWitchTalk()
     }
 

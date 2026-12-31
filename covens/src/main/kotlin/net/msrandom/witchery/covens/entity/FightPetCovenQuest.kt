@@ -10,6 +10,7 @@ import net.minecraft.core.Holder
 import net.minecraft.core.particles.ColorParticleOption
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.network.chat.Component
 import net.minecraft.util.StringRepresentable
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.EntityType
@@ -34,13 +35,8 @@ import kotlin.jvm.optionals.getOrNull
 class FightPetCovenQuest(
     private val entityType: EntityType<*>,
     private val equipment: Map<EquipmentSlot, ItemStack>,
-    level: Int,
-    repeat: Boolean,
-    betrayalChance: NumberProvider,
-    betrayalAction: Optional<CovenQuestBetrayalAction>,
-    rewards: AdvancementRewards,
-) :
-    CovenQuest(null, level, repeat, betrayalChance, betrayalAction, rewards) {
+    options: CommonCovenQuestOptions,
+) : CovenQuest(options) {
     override val type: CovenQuestSerializer<*>
         get() = Serializer
 
@@ -54,7 +50,7 @@ class FightPetCovenQuest(
         val nearby = EntityCovenWitch.entityAround(entityType, player, petId) { true }
 
         if (nearby != null) {
-            witch.say("task_not_finished", player)
+            witch.talkQuest(WitcheryCovens.MOD_ID, "pet.progress.close", player)
             return
         }
 
@@ -62,7 +58,7 @@ class FightPetCovenQuest(
 
         pet?.discard()
 
-        witch.say("pet_lost", player)
+        witch.talkQuest(WitcheryCovens.MOD_ID, "pet.progress.lost", player)
 
         activate(world, witch, player)
     }
@@ -135,7 +131,8 @@ class FightPetCovenQuest(
                     .codec()
                     .optionalFieldOf("equipment", emptyMap())
                     .forGetter(FightPetCovenQuest::equipment),
-            ).and(basicOptions(it)).apply(it, ::FightPetCovenQuest)
+                CommonCovenQuestOptions.CODEC.forGetter(CovenQuest::options),
+            ).apply(it, ::FightPetCovenQuest)
         }
     }
 }

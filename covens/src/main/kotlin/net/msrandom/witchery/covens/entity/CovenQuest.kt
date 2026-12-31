@@ -7,6 +7,8 @@ import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.ChatFormatting
 import net.minecraft.advancements.AdvancementRewards
+import net.minecraft.network.chat.Component
+import net.minecraft.network.chat.ComponentSerialization
 import net.minecraft.util.ExtraCodecs
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.player.Player
@@ -18,33 +20,42 @@ import net.minecraft.world.level.storage.loot.providers.number.NumberProviders
 import net.msrandom.kotlinutils.registry.ContentRegistrar
 import net.msrandom.witchery.extensions.get
 import net.msrandom.witchery.extensions.set
+import net.msrandom.witchery.util.asTranslated
 import net.msrandom.witchery.util.sendChatMessage
 import net.msrandom.witchery.util.translationComponent
 import net.neoforged.bus.api.IEventBus
 import java.util.*
 
-abstract class CovenQuest(
-    val startText: String?,
+data class CommonCovenQuestOptions(
     val level: Int,
     val repeat: Boolean,
     val betrayalChance: NumberProvider,
     val betrayalAction: Optional<CovenQuestBetrayalAction>,
     val rewards: AdvancementRewards,
+    val betrayalMessages: List<Component>,
 ) {
+    companion object {
+        @JvmField
+        val CODEC: MapCodec<CommonCovenQuestOptions> = RecordCodecBuilder.mapCodec {
+            it.group(
+                ExtraCodecs.NON_NEGATIVE_INT.fieldOf("level").forGetter(CommonCovenQuestOptions::level),
+                Codec.BOOL.optionalFieldOf("repeat", false).forGetter(CommonCovenQuestOptions::repeat),
+                NumberProviders.CODEC.optionalFieldOf("betrayal_chance", ConstantValue.exactly(0f)).forGetter(CommonCovenQuestOptions::betrayalChance),
+                CovenQuestBetrayalAction.CODEC.optionalFieldOf("betrayal_action").forGetter(CommonCovenQuestOptions::betrayalAction),
+                AdvancementRewards.CODEC.optionalFieldOf("rewards", AdvancementRewards.EMPTY).forGetter(CommonCovenQuestOptions::rewards),
+                ComponentSerialization.CODEC.listOf().optionalFieldOf("betrayal_messages", listOf()).forGetter(CommonCovenQuestOptions::betrayalMessages),
+            ).apply(it, ::CommonCovenQuestOptions)
+        }
+    }
+}
+
+abstract class CovenQuest(val options: CommonCovenQuestOptions) {
     companion object {
         @JvmField
         val DIRECT_CODEC: Codec<CovenQuest> = CovenQuestSerializer.REGISTRY.byNameCodec().dispatch(CovenQuest::type, CovenQuestSerializer<*>::codec)
 
         @JvmField
         val REGISTRY = WitcheryCovens.REGISTRIES.data(WitcheryCovens.identifier("coven_quest"), DIRECT_CODEC)
-
-        fun <T : CovenQuest> basicOptions(instance: RecordCodecBuilder.Instance<T>): Products.P5<RecordCodecBuilder.Mu<T>, Int, Boolean, NumberProvider, Optional<CovenQuestBetrayalAction>, AdvancementRewards> = instance.group(
-            ExtraCodecs.NON_NEGATIVE_INT.fieldOf("level").forGetter(CovenQuest::level),
-            Codec.BOOL.optionalFieldOf("repeat", false).forGetter(CovenQuest::repeat),
-            NumberProviders.CODEC.optionalFieldOf("betrayal_chance", ConstantValue.exactly(0f)).forGetter(CovenQuest::betrayalChance),
-            CovenQuestBetrayalAction.CODEC.optionalFieldOf("betrayal_action").forGetter(CovenQuest::betrayalAction),
-            AdvancementRewards.CODEC.optionalFieldOf("rewards", AdvancementRewards.EMPTY).forGetter(CovenQuest::rewards)
-        )
     }
 
     abstract val type: CovenQuestSerializer<*>
@@ -76,17 +87,20 @@ class FetchItemCovenQuest(
     private val item: Ingredient,
     private val count: Int,
     private val take: Optional<Int>,
-    level: Int,
-    repeat: Boolean,
-    betrayalChance: NumberProvider,
-    betrayalAction: Optional<CovenQuestBetrayalAction>,
-    rewards: AdvancementRewards,
-) : CovenQuest("go", level, repeat, betrayalChance, betrayalAction, rewards) {
+    val progressMessages: List<Component>,
+    options: CommonCovenQuestOptions,
+) : CovenQuest(options) {
     override val type: CovenQuestSerializer<*>
         get() = Serializer
 
     override fun refresh(world: Level, witch: EntityCovenWitch, player: Player) {
-        witch.say("task_not_finished", player)
+        val message = if (progressMessages.isEmpty()) {
+            ("entity.witchery_covens.coven_witch.quest.generic.progress." + (witch.random.nextInt(5) + 1)).asTranslated
+        } else {
+            progressMessages[witch.random.nextInt(progressMessages.size)]
+        }
+
+        witch.talk(message, player)
     }
 
     override fun tryCompleteQuest(player: Player, hand: InteractionHand, witch: EntityCovenWitch): Boolean {
@@ -133,7 +147,9 @@ class FetchItemCovenQuest(
                 Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(FetchItemCovenQuest::item),
                 ExtraCodecs.POSITIVE_INT.optionalFieldOf("count", 1).forGetter(FetchItemCovenQuest::count),
                 ExtraCodecs.POSITIVE_INT.optionalFieldOf("take").forGetter(FetchItemCovenQuest::take),
-                ).and(basicOptions(it)).apply(it, ::FetchItemCovenQuest)
+                ComponentSerialization.CODEC.listOf().optionalFieldOf("progress_messages", listOf()).forGetter(FetchItemCovenQuest::progressMessages),
+                CommonCovenQuestOptions.CODEC.forGetter(CovenQuest::options),
+            ).apply(it, ::FetchItemCovenQuest)
         }
     }
 }
