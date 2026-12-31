@@ -9,7 +9,6 @@ uniform sampler3D DensityFieldSampler;
 
 uniform mat4 WorldProjMat;
 uniform mat4 WorldModelViewMat;
-uniform vec3 CameraPosition;
 
 uniform float FarPlane;
 uniform vec2 OutSize;
@@ -96,7 +95,7 @@ vec4 samplePointDensity(vec3 point, float lod) {
     float nearPlane = 0.01;
 
     float depthScale = FarPlane / nearPlane;
-    vec4 viewSpacePos = WorldModelViewMat * vec4(point - CameraPosition, 1.0);
+    vec4 viewSpacePos = WorldModelViewMat * vec4(point, 1.0);
     vec4 clipSpacePos = WorldProjMat * viewSpacePos;
     vec2 uv = (clipSpacePos.xy / clipSpacePos.w) * 0.5 + 0.5;
     float uvz = logBase(-viewSpacePos.z / nearPlane, depthScale);
@@ -104,49 +103,16 @@ vec4 samplePointDensity(vec3 point, float lod) {
     return textureLod(DensityFieldSampler, vec3(uv, uvz), lod);
 }
 
-vec4 castRay(vec3 stepDirection) {
+vec4 castRay(vec3 stepDirection, float endDepth) {
     float highestDensity = 0.0;
-    vec3 densityPoint = CameraPosition;
+    vec3 densityPoint = vec3(0.0);
 
     float stepDistance = 0.0;
     float coarseStep = 3.0;
-    vec3 startPoint = CameraPosition;
     bool found = false;
 
-/*    for (int i = 0; i < 20; ++i) {
-        startPoint = CameraPosition + stepDirection * stepDistance;
-
-        float intensity = samplePointDensity(startPoint, coarseStep).a;
-
-        if (intensity <= 0.0) {
-            stepDistance += coarseStep;
-            continue;
-        }
-
-        int direction = -1;
-
-        do {
-            coarseStep *= 0.5;
-            startPoint += coarseStep * direction;
-
-            float newIntensity = samplePointDensity(startPoint, coarseStep).a;
-
-            if (newIntensity <= 0.0) {
-                direction *= -1;
-            }
-        } while (coarseStep > 0.5);
-
-        found = true;
-    }
-
-    if (!found) {
-        return vec4(CameraPosition, 0.0);
-    }
-
-    stepDistance = length((startPoint - CameraPosition) / stepDirection);*/
-
-    while (stepDistance < 3) {
-        vec3 point = CameraPosition + stepDirection * stepDistance;
+    for (int i = 0; i < 20; ++i) {
+        vec3 point = stepDirection * stepDistance;
 
         float distanceFactor = samplePointDensity(point, 2.0).a;
         //float pointDensity = distanceFactor;
@@ -163,6 +129,10 @@ vec4 castRay(vec3 stepDirection) {
         }
 
         stepDistance += 0.1;
+
+        if (stepDistance > endDepth) {
+            break;
+        }
     }
 
     return vec4(densityPoint, highestDensity);
@@ -182,9 +152,11 @@ void main() {
 
     vec3 stepDirection = normalize(worldRay.xyz);
 
+    float endDepth = linearlizeDepth(texture(DepthSampler, texCoord).r);
+
     vec4 color = vec4(vec3(0.0), 1.0);
 
-    vec4 rayHit = castRay(stepDirection);
+    vec4 rayHit = castRay(stepDirection, endDepth);
     float highestDensity = rayHit.w;
     vec3 densityPoint = rayHit.xyz;
 
