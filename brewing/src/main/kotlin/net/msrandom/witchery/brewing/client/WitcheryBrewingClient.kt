@@ -87,6 +87,7 @@ object WitcheryBrewingClient {
             ItemBlockRenderTypes.setRenderLayer(BrewingFluids.liquidBrew, RenderType.translucent())
             ItemBlockRenderTypes.setRenderLayer(BrewingFluids.flowingLiquidBrew, RenderType.translucent())
             ItemBlockRenderTypes.setRenderLayer(BrewingFluids.disease, RenderType.translucent())
+            ItemBlockRenderTypes.setRenderLayer(BrewingFluids.gasBrew, RenderType.translucent())
 
             ItemProperties.register(
                 BrewingItems.endlessWaterBrew,
@@ -197,6 +198,21 @@ object WitcheryBrewingClient {
             },
             BrewingBlocks.spreadingLily,
         )
+
+        event.register({ state, world, pos, tintIndex ->
+            if (tintIndex != 0) {
+                return@register -1
+            }
+
+            val state = state.fluidState
+            val type = IClientFluidTypeExtensions.of(state)
+
+            if (world != null && pos != null) {
+                type.getTintColor(state, world, pos)
+            } else {
+                type.tintColor
+            }
+        }, BrewingBlocks.gasBrew)
     }
 
     @SubscribeEvent
@@ -286,9 +302,9 @@ object WitcheryBrewingClient {
 
     @SubscribeEvent
     fun register(event: RegisterClientExtensionsEvent) {
-        fun brewColor(splashBrewData: SplashBrewData?, fallback: Int) =
+        fun brewColor(splashBrewData: SplashBrewData?, alpha: Int, fallback: Int) =
             splashBrewData?.color?.let {
-                FastColor.ARGB32.color(0xFF, it)
+                FastColor.ARGB32.color(alpha, it)
             } ?: fallback
 
         event.registerFluidType(object : IClientFluidTypeExtensions {
@@ -301,10 +317,10 @@ object WitcheryBrewingClient {
             override fun getTintColor() = 0xFF33AA33u.toInt()
 
             override fun getTintColor(state: FluidState, getter: BlockAndTintGetter, pos: BlockPos) =
-                brewColor((getter.getBlockEntity(pos) as? TileEntityFluidBrew<*>)?.brewData, tintColor)
+                brewColor((getter.getBlockEntity(pos) as? TileEntityFluidBrew<*>)?.brewData, 30, tintColor)
 
             override fun getTintColor(stack: FluidStack) =
-                brewColor(stack.get(BrewingComponents.splashBrewData), tintColor)
+                brewColor(stack.get(BrewingComponents.splashBrewData), 30, tintColor)
 
             override fun getFlowingTexture() = WATER_FLOW
             override fun getStillTexture() = WATER_STILL
@@ -322,10 +338,10 @@ object WitcheryBrewingClient {
             override fun getTintColor() = 0xFF000044u.toInt()
 
             override fun getTintColor(state: FluidState, getter: BlockAndTintGetter, pos: BlockPos) =
-                brewColor((getter.getBlockEntity(pos) as? TileEntityFluidBrew<*>)?.brewData, tintColor)
+                brewColor((getter.getBlockEntity(pos) as? TileEntityFluidBrew<*>)?.brewData, 200, tintColor)
 
             override fun getTintColor(stack: FluidStack) =
-                brewColor(stack.get(BrewingComponents.splashBrewData), tintColor)
+                brewColor(stack.get(BrewingComponents.splashBrewData), 200, tintColor)
 
             override fun getFlowingTexture() = WATER_FLOW
             override fun getStillTexture() = WATER_STILL

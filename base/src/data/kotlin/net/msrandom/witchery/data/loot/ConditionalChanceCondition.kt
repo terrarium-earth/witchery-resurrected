@@ -24,7 +24,7 @@ fun conditionalChanceCondition(
                 it,
             )
         }
-    }.orElse(LootItemRandomChanceCondition.randomChance(modifiedChance)),
+    }.orElse(LootItemRandomChanceCondition.randomChance(modifiedChance))!!,
     LootItemRandomChanceCondition.randomChance(normalChance)
 )
 
@@ -32,6 +32,5 @@ fun conditionalChanceCondition(
     condition: LootItemCondition.Builder,
     modifiedCondition: LootItemCondition.Builder,
     normalCondition: LootItemCondition.Builder,
-): AnyOfCondition.Builder = condition.and(modifiedCondition).or(
-        condition.invert().and(normalCondition)
-    )
+): AnyOfCondition.Builder = condition.and(modifiedCondition)
+    .or(condition.invert().and(normalCondition))

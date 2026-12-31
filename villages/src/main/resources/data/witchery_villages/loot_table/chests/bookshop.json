@@ -64,26 +64,6 @@
       ]
     },
     {
-      "name": "witchery:collecting_fumes_book",
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "item",
-          "name": "witchery:collecting_fumes_book"
-        }
-      ]
-    },
-    {
-      "name": "witchery:distilling_book",
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "item",
-          "name": "witchery:distilling_book"
-        }
-      ]
-    },
-    {
       "name": "witchery:circle_magic_book",
       "rolls": 1,
       "entries": [
@@ -94,22 +74,12 @@
       ]
     },
     {
-      "name": "witchery:brews_and_infusions_book",
+      "name": "witchery:kettle_brewing_book",
       "rolls": 1,
       "entries": [
         {
           "type": "item",
-          "name": "witchery:brews_and_infusions_book"
-        }
-      ]
-    },
-    {
-      "name": "witchery:herbology_book",
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "item",
-          "name": "witchery:herbology_book"
+          "name": "witchery:kettle_brewing_book"
         }
       ]
     },
@@ -134,22 +104,12 @@
       ]
     },
     {
-      "name": "witchery:conjuration_and_fetishes_book",
+      "name": "witchery:biomes_book",
       "rolls": 1,
       "entries": [
         {
           "type": "item",
-          "name": "witchery:conjuration_and_fetishes_book"
-        }
-      ]
-    },
-    {
-      "name": "witchery:extended_biomes_book",
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "item",
-          "name": "witchery:extended_biomes_book"
+          "name": "witchery:biomes_book"
         }
       ]
     },

@@ -27,17 +27,17 @@
               }
             }
           ],
-          "weight": 3
+          "weight": 1
         },
         {
           "type": "item",
           "name": "minecraft:bone",
-          "weight": 3
+          "weight": 1
         },
         {
           "type": "item",
           "name": "minecraft:leather",
-          "weight": 3
+          "weight": 1
         }
       ]
     }

@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "witchery:block/gas_brew"
+      "model": "witchery_brewing:block/gas_brew"
     }
   }
 }

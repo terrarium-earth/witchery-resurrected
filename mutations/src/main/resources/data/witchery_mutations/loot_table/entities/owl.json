@@ -33,26 +33,47 @@
       "name": "wings",
       "conditions": [
         {
-          "condition": [
+          "condition": "entity_properties",
+          "predicate": {
+            "nbt": "{Lifetime: -1}"
+          },
+          "entity": "this"
+        },
+        {
+          "condition": "any_of",
+          "terms": [
             {
-              "condition": "entity_properties",
-              "properties": {
-                "witchery:nbt": "{Lifetime: -1}"
-              },
-              "entity": "this"
+              "condition": "all_of",
+              "terms": [
+                {
+                    "condition": "match_tool",
+                    "predicate": {
+                      "item": "witchery:arthana"
+                    }
+                },
+                {
+                  "chance": 0.5,
+                  "condition": "minecraft:random_chance"
+                }
+              ]
             },
             {
-              "condition": "witchery:conditional_chance",
-              "term": {
-                "condition": {
-                  "condition": "match_tool",
-                  "predicate": {
-                    "item": "witchery:arthana"
+              "condition": "all_of",
+              "terms": [
+                {
+                  "condition": "inverted",
+                  "term": {
+                    "condition": "match_tool",
+                    "predicate": {
+                      "item": "witchery:arthana"
+                    }
                   }
+                },
+                {
+                  "chance": 0.33,
+                  "condition": "minecraft:random_chance"
                 }
-              },
-              "modified_chance": 0.5,
-              "normal_chance": 0.33
+              ]
             }
           ]
         }

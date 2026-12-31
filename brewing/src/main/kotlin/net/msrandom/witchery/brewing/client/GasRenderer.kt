@@ -31,7 +31,7 @@ object GasRenderer {
     private const val RESOLUTION_SCALE = 8
     private val LOGGER = LogManager.getLogger()
 
-    var densityTextureId: Int = 0
+    private var densityTextureId: Int = 0
     private var densityFramebufferId: Int = 0
 
     private val byteBuffer = ByteBufferBuilder(393216)
@@ -46,6 +46,9 @@ object GasRenderer {
     private val occupiedLayers = BitSet(DENSITY_TEXTURE_DEPTH)
 
     private var modelViewMat = Matrix4f()
+
+    val active: Boolean
+        get() = false// gasPostShader != null && densityShader != null
 
     fun loadShaders(client: Minecraft, event: RegisterShadersEvent) {
         event.registerShader(
@@ -75,11 +78,13 @@ object GasRenderer {
             gasPostShader = null
         }
 
-        reload(client.mainRenderTarget.width, client.mainRenderTarget.height)
+        if (gasPostShader != null) {
+            initializeDensityTexture(client.mainRenderTarget.width, client.mainRenderTarget.height)
+        }
     }
 
     fun reload(width: Int, height: Int) {
-        if (gasPostShader != null) {
+        if (active) {
             initializeDensityTexture(width, height)
             gasPostShader!!.resize(width, height)
         }
@@ -136,7 +141,7 @@ object GasRenderer {
                 GL12.GL_TEXTURE_3D,
                 densityTextureId,
                 0,
-                it
+                it,
             )
         }
 
@@ -171,8 +176,7 @@ object GasRenderer {
         if (vertexConsumer == null) {
             vertexConsumer = object : VertexConsumerWrapper(bufferBuilder!!) {
                 val nearPlane = 0.01f
-                val farPlane = Minecraft.getInstance().gameRenderer.depthFar
-                val depthScale = farPlane / nearPlane
+                val depthScale = 64f / nearPlane
 
                 override fun addVertex(x: Float, y: Float, z: Float): VertexConsumer {
                     val transformedPos = Vector4f(x, y, z, 1f).mul(RenderSystem.getModelViewMatrix())
@@ -194,7 +198,7 @@ object GasRenderer {
     }
 
     fun post(partialTick: Float) {
-        if (occupiedLayers.isEmpty || gasPostShader == null) {
+        if (!active || occupiedLayers.isEmpty) {
             return
         }
 
@@ -242,7 +246,11 @@ object GasRenderer {
     }
 
     fun drawVolumes() {
-        val densityShader = densityShader ?: return
+        if (!active) {
+            return
+        }
+
+        val densityShader = densityShader!!
 
         modelViewMat = RenderSystem.getModelViewMatrix()
 
@@ -269,17 +277,17 @@ object GasRenderer {
 
         densityShader.apply()
 
-/*        GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, densityFramebufferId)
+        GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, densityFramebufferId)
 
         RenderSystem.viewport(
             0,
             0,
             mainRenderTarget.viewWidth / RESOLUTION_SCALE,
             mainRenderTarget.viewHeight / RESOLUTION_SCALE,
-        )*/
+        )
 
         val nearPlane = 0.01f
-        val farPlane = Minecraft.getInstance().gameRenderer.depthFar
+        val farPlane = 64f
         val depthScale = farPlane / nearPlane
 
         repeat(DENSITY_TEXTURE_DEPTH) { z ->
@@ -292,7 +300,7 @@ object GasRenderer {
                 upload()
             }
 
-            //GL30.glFramebufferTextureLayer(GL30.GL_DRAW_FRAMEBUFFER, GL30.GL_COLOR_ATTACHMENT0, densityTextureId, 0, z)
+            GL30.glFramebufferTextureLayer(GL30.GL_DRAW_FRAMEBUFFER, GL30.GL_COLOR_ATTACHMENT0, densityTextureId, 0, z)
 
             vertexBuffer.draw()
         }
@@ -314,7 +322,7 @@ object GasRenderer {
     }
 
     fun buildVolumes() {
-        if (densityShader == null || gasPostShader == null) {
+        if (!active) {
             return
         }
 

@@ -4,16 +4,21 @@ import mezz.jei.api.IModPlugin
 import mezz.jei.api.JeiPlugin
 import mezz.jei.api.constants.RecipeTypes
 import mezz.jei.api.constants.VanillaTypes
+import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter
+import mezz.jei.api.ingredients.subtypes.UidContext
 import mezz.jei.api.registration.*
 import mezz.jei.library.plugins.jei.info.IngredientInfoRecipe
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.ResourceLocation
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity
 import net.msrandom.witchery.WitcheryResurrected
 import net.msrandom.witchery.block.entity.TileEntityWitchesOven
 import net.msrandom.witchery.client.gui.inventory.GuiDistillery
 import net.msrandom.witchery.client.gui.inventory.GuiWitchesOven
 import net.msrandom.witchery.init.WitcheryBlocks
+import net.msrandom.witchery.init.WitcheryComponents
+import net.msrandom.witchery.init.items.WitcheryGeneralItems
 import net.msrandom.witchery.menu.DistilleryMenu
 import net.msrandom.witchery.menu.WitcheryMenuTypes
 import net.msrandom.witchery.menu.WitchesOvenMenu
@@ -42,6 +47,24 @@ class JeiWitcheryPlugin : IModPlugin {
         }
 
         registration.addRecipes(RecipeTypes.INFORMATION, herbologyInfo)
+    }
+
+    override fun registerItemSubtypes(registration: ISubtypeRegistration) {
+        super.registerItemSubtypes(registration)
+
+        registration.registerSubtypeInterpreter(
+            WitcheryGeneralItems.CIRCLE_TALISMAN,
+            object : ISubtypeInterpreter<ItemStack> {
+                override fun getSubtypeData(
+                    ingredient: ItemStack,
+                    context: UidContext
+                ) = ingredient.get(WitcheryComponents.circles)
+
+                override fun getLegacyStringSubtypeInfo(
+                    ingredient: ItemStack,
+                    context: UidContext
+                ) = ""
+            })
     }
 
     override fun registerRecipeCatalysts(registration: IRecipeCatalystRegistration) {

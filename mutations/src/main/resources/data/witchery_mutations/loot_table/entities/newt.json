@@ -12,23 +12,44 @@
       ]
     },
     {
-      "name": "toe",
+      "name": "eye",
       "rolls": 1,
       "conditions": [
         {
-          "condition": [
+          "condition": "any_of",
+          "terms": [
             {
-              "condition": "witchery:conditional_chance",
-              "term": {
-                "condition": {
+              "condition": "all_of",
+              "terms": [
+                {
                   "condition": "match_tool",
                   "predicate": {
                     "item": "witchery:arthana"
                   }
+                },
+                {
+                  "chance": 0.5,
+                  "condition": "minecraft:random_chance"
                 }
-              },
-              "modified_chance": 0.5,
-              "normal_chance": 0.33
+              ]
+            },
+            {
+              "condition": "all_of",
+              "terms": [
+                {
+                  "condition": "inverted",
+                  "term": {
+                    "condition": "match_tool",
+                    "predicate": {
+                      "item": "witchery:arthana"
+                    }
+                  }
+                },
+                {
+                  "chance": 0.33,
+                  "condition": "minecraft:random_chance"
+                }
+              ]
             }
           ]
         }

@@ -7,18 +7,35 @@ import net.minecraft.util.RandomSource
 import net.minecraft.world.effect.MobEffectCategory
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.BaseEntityBlock
 import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.RenderShape
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.IntegerProperty
 import net.minecraft.world.level.material.FluidState
+import net.minecraft.world.phys.shapes.CollisionContext
+import net.minecraft.world.phys.shapes.Shapes
+import net.minecraft.world.phys.shapes.VoxelShape
 import net.msrandom.witchery.brewing.block.entity.BrewingTileEntities
 import net.msrandom.witchery.brewing.fluid.BrewingFluids
 import net.msrandom.witchery.brewing.potion.BrewingPotions
 
 class GasBrewBlock(properties: Properties) : BaseEntityBlock(properties) {
+    override fun getRenderShape(state: BlockState) = RenderShape.MODEL
+
+    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape =
+        Shapes.empty()
+
+    override fun getVisualShape(
+        state: BlockState,
+        level: BlockGetter,
+        pos: BlockPos,
+        context: CollisionContext
+    ): VoxelShape = Shapes.empty()
+
     override fun codec(): MapCodec<GasBrewBlock> = simpleCodec(::GasBrewBlock)
 
     override fun onPlace(state: BlockState, level: Level, pos: BlockPos, oldState: BlockState, movedByPiston: Boolean) {

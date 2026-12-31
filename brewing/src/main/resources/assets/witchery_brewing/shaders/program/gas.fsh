@@ -94,12 +94,19 @@ float logBase(float product, float base) {
 
 vec4 samplePointDensity(vec3 point, float lod) {
     float nearPlane = 0.01;
+    float farPlane = 64.0;
 
-    float depthScale = FarPlane / nearPlane;
-    vec4 viewSpacePos = WorldModelViewMat * vec4(point - CameraPosition, 1.0);
+    float depthScale = farPlane / nearPlane;
+    vec4 viewSpacePos = WorldModelViewMat * vec4(point, 1.0);
+    float viewZ = -viewSpacePos.z;
+
+    if (viewZ < nearPlane || viewZ > farPlane) {
+        return vec4(0.0);
+    }
+
     vec4 clipSpacePos = WorldProjMat * viewSpacePos;
     vec2 uv = (clipSpacePos.xy / clipSpacePos.w) * 0.5 + 0.5;
-    float uvz = logBase(-viewSpacePos.z / nearPlane, depthScale);
+    float uvz = logBase(viewZ / nearPlane, depthScale);
 
     return textureLod(DensityFieldSampler, vec3(uv, uvz), lod);
 }
@@ -108,14 +115,13 @@ vec4 castRay(vec3 stepDirection, float endDepth) {
     float highestDensity = 0.0;
     vec3 densityPoint = CameraPosition;
 
-    float stepDistance = 0.0;
-    float coarseStep = 3.0;
-    bool found = false;
+    float cameraDistance = 0.0;
 
     for (int i = 0; i < 20; ++i) {
-        vec3 point = CameraPosition + stepDirection * stepDistance;
+        vec3 pointOffset = stepDirection * cameraDistance;
+        vec3 point = CameraPosition + pointOffset;
 
-        float distanceFactor = samplePointDensity(point, 2.0).a;
+        float distanceFactor = samplePointDensity(pointOffset, 2.0).a;
         //float pointDensity = distanceFactor;
         float pointDensity = calculateDensity(point, distanceFactor);
         //float pointDensity = noiseDensity(point);
@@ -129,9 +135,9 @@ vec4 castRay(vec3 stepDirection, float endDepth) {
             break;
         }
 
-        stepDistance += 0.1;
+        cameraDistance += 0.1;
 
-        if (stepDistance > endDepth) {
+        if (cameraDistance > endDepth) {
             break;
         }
     }
@@ -153,7 +159,7 @@ void main() {
 
     vec3 stepDirection = normalize(worldRay.xyz);
 
-    float endDepth = linearlizeDepth(texture(DepthSampler, texCoord).r);
+    float endDepth = min(linearlizeDepth(texture(DepthSampler, texCoord).r), 64.0);
 
     vec4 color = vec4(vec3(0.0), 1.0);
 
