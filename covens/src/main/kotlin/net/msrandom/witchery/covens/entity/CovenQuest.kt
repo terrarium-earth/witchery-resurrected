@@ -60,6 +60,9 @@ abstract class CovenQuest(val options: CommonCovenQuestOptions) {
 
     abstract val type: CovenQuestSerializer<*>
 
+    open val chatArgs: Array<Any>
+        get() = emptyArray()
+
     open fun refresh(world: Level, witch: EntityCovenWitch, player: Player) {}
     open fun activate(world: Level, witch: EntityCovenWitch, player: Player) {}
     open fun tryCompleteQuest(player: Player, hand: InteractionHand, witch: EntityCovenWitch) = false
@@ -93,9 +96,13 @@ class FetchItemCovenQuest(
     override val type: CovenQuestSerializer<*>
         get() = Serializer
 
+    override val chatArgs: Array<Any> get() = arrayOf(count)
+
     override fun refresh(world: Level, witch: EntityCovenWitch, player: Player) {
+        val itemsAcquired = CovenDataExtensions.questItemsAcquired[player]
+
         val message = if (progressMessages.isEmpty()) {
-            ("entity.witchery_covens.coven_witch.quest.generic.progress." + (witch.random.nextInt(5) + 1)).asTranslated
+            translationComponent("entity.witchery_covens.coven_witch.quest.generic.progress." + (witch.random.nextInt(3) + 1), count - itemsAcquired)
         } else {
             progressMessages[witch.random.nextInt(progressMessages.size)]
         }

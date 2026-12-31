@@ -443,26 +443,39 @@ class EntityCovenWitch(type: EntityType<EntityCovenWitch>, world: Level) : Tamab
             questOfferedTo = null
             sayCovenFull(player)
         } else {
+            val quest = quest
+
+            if (quest == null) {
+                questOfferedTo = null
+                return InteractionResult.FAIL
+            }
+
+            val covenQuestLevel = CovenDataExtensions.covenWitches[player].size
+            if (quest.value().options.level != covenQuestLevel) {
+                questOfferedTo = null
+                isQuestAccepted = false
+
+                return mobInteract(player, hand)
+            }
+
             this.isQuestAccepted = true
 
-            quest?.let {
-                val id = it.key!!.location()
+            val id = quest.key!!.location()
 
-                it.value().activate(level(), this, player)
+            quest.value().activate(level(), this, player)
 
-                if (!it.value().options.repeat) {
-                    CovenDataExtensions.questGiver[player] = Optional.of(
-                        QuestCovenWitchData(
-                            CovenWitchData(customName ?: Component.empty(), variant, uuid),
-                            it
-                        )
+            if (!quest.value().options.repeat) {
+                CovenDataExtensions.questGiver[player] = Optional.of(
+                    QuestCovenWitchData(
+                        CovenWitchData(customName ?: Component.empty(), variant, uuid),
+                        quest
                     )
+                )
 
-                    poofAway()
-                }
-
-                talkQuest(id.namespace, "${id.path}.go", player)
+                poofAway()
             }
+
+            talkQuest(id.namespace, "${id.path}.go", player, *quest.value().chatArgs)
 
             playWitchTalk()
         }
@@ -473,8 +486,8 @@ class EntityCovenWitch(type: EntityType<EntityCovenWitch>, world: Level) : Tamab
     fun say(message: String, player: Player, vararg formatting: Any) =
         talk(getMessage(message), player, *formatting)
 
-    fun talkQuest(owner: String, message: String?, player: Player) =
-        talk("entity.$owner.coven_witch.quest.$message", player)
+    fun talkQuest(owner: String, message: String?, player: Player, vararg args: Any) =
+        talk("entity.$owner.coven_witch.quest.$message", player, args)
 
     private fun sayCovenFull(player: Player) {
         say("coven_full." + (random.nextInt(5) + 1), player)
