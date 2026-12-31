@@ -20,7 +20,11 @@ import net.msrandom.witchery.util.getValue
 object MutationBlocks : BlockContentRegistrar(WitcheryMutations.MOD_ID) {
     @JvmStatic
     val critterSnare by create<Block>("critter_snare", {
-        BlockCritterSnare(BlockBehaviour.Properties.of().sound(SoundType.GRASS).noCollission())
+        BlockCritterSnare(
+            BlockBehaviour.Properties.of()
+                .sound(SoundType.GRASS)
+                .noCollission()
+        )
     }, ::CritterSnareItem)
 
     // TODO Materials

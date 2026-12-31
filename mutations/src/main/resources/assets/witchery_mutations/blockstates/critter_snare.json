@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
-      "model": "witchery_mutations:block/empty_critter_snare"
+    "closed=false": {
+      "model": "witchery_mutations:block/critter_snare"
+    },
+    "closed=true": {
+      "model": "witchery_mutations:block/closed_critter_snare"
     }
   }
 }
