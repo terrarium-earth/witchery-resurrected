@@ -268,20 +268,18 @@ object WitcheryBrewingClient {
     fun addLayers(event: EntityRenderersEvent.AddLayers) {
         val entityRenderDispatcher = Minecraft.getInstance().entityRenderDispatcher
 
-        val vinesTexture = WitcheryBrewing.identifier("textures/entities/vine_overlay.png")
-        val thornsTexture = WitcheryBrewing.identifier("textures/entities/cactus_overlay.png")
-        val diseaseTexture = WitcheryBrewing.identifier("textures/entities/disease_overlay.png")
+        val vinesTexture = WitcheryBrewing.identifier("textures/entity/vine_overlay.png")
+        val thornsTexture = WitcheryBrewing.identifier("textures/entity/thorns_overlay.png")
+        val diseaseTexture = WitcheryBrewing.identifier("textures/entity/diseased_overlay.png")
 
         val renderers =
             (entityRenderDispatcher.renderers.values.asSequence() + entityRenderDispatcher.playerRenderers.values).filterIsInstance<LivingEntityRenderer<LivingEntity, EntityModel<LivingEntity>>>()
 
-        /*
         for (renderer in renderers) {
             renderer.addLayer(LayerPotionOverlay(renderer, BrewingPotions.vines, vinesTexture))
             renderer.addLayer(LayerPotionOverlay(renderer, BrewingPotions.thorns, thornsTexture))
             renderer.addLayer(LayerPotionOverlay(renderer, BrewingPotions.disease, diseaseTexture))
         }
-        */
     }
 
     @SubscribeEvent
