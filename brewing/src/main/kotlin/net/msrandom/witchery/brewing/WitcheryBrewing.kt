@@ -136,6 +136,10 @@ class WitcheryBrewing(bus: IEventBus) {
 
         bus.addListener(BuildCreativeModeTabContentsEvent::class.java) {
             if (it.tab == CREATIVE_MODE_TAB) {
+                for (item in BrewingItems.baseRegistrar.entries) {
+                    it.accept(item)
+                }
+
                 for (item in BrewingItems.entries) {
                     if (item is ItemBrew) {
                         continue
