@@ -129,5 +129,7 @@
   "item.witchery_vampires.dawn_hunter_leggings": "Witch Hunter Dawn Trousers",
   "item.witchery_vampires.dawn_hunter_leggings.tip": "§9Vampire protection.§0\n§9Werewolf protection.§0\n§9Set bonuses: Protection from curses.§0\n§9Enables draining bolts.§0\n§9Cannot use poppets.§0",
   "item.witchery_vampires.dawn_hunter_boots": "Witch Hunter Dawn Boots",
-  "item.witchery_vampires.dawn_hunter_boots.tip": "§9Vampire protection.§0\n§9Werewolf protection.§0\n§9Set bonuses: Protection from curses.§0\n§9Enables draining bolts.§0\n§9Cannot use poppets.§0"
+  "item.witchery_vampires.dawn_hunter_boots.tip": "§9Vampire protection.§0\n§9Werewolf protection.§0\n§9Set bonuses: Protection from curses.§0\n§9Enables draining bolts.§0\n§9Cannot use poppets.§0",
+  "entity.witchery_vampires.sun_grenade": "Sun Grenade",
+  "entity.witchery_vampires.attack_bat": "Bat"
 }

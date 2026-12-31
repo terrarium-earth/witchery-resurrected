@@ -177,6 +177,12 @@ fun LanguageProvider.addWitcheryTranslations(modContainer: ModContainer) {
     lang(WitcheryIngredientItems.ENT_TWIG)
 
     lang("item.witchery.brew_bag", "Brew Bag")
+    add(WitcheryEntities.illusionCreeper, "Creeper")
+    add(WitcheryEntities.illusionZombie, "Zombie")
+    add(WitcheryEntities.illusionSpider, "Spider")
+    lang(WitcheryEntities.kettleBrew)
+    add(WitcheryEntities.huntsmansSpear, "Spear of the Huntsman")
+    lang(WitcheryEntities.spectralFamiliar)
 
     lang(WitcheryBlocks.HEART_GLYPH)
     lang(WitcheryBlocks.GLYPH_RITUAL)
