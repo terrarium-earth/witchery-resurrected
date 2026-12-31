@@ -2,6 +2,7 @@ package net.msrandom.witchery.vampires.client.renderer.entity
 
 import net.msrandom.witchery.vampires.WitcheryVampires
 import net.minecraft.client.model.HumanoidModel
+import net.minecraft.client.model.PlayerModel
 import net.minecraft.client.model.geom.ModelLayerLocation
 import net.minecraft.client.model.geom.builders.CubeDeformation
 import net.minecraft.client.model.geom.builders.LayerDefinition
@@ -22,6 +23,6 @@ class RenderElle(context: EntityRendererProvider.Context) :
 
         @JvmStatic
         fun createLayer(): LayerDefinition =
-            LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0f), 64, 64)
+            LayerDefinition.create(PlayerModel.createMesh(CubeDeformation.NONE, true), 64, 64)
     }
 }
