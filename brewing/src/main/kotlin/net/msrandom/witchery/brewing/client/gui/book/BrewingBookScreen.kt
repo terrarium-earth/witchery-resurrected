@@ -115,6 +115,13 @@ class BrewingBookScreen(stack: ItemStack, private val hand: InteractionHand) : W
         addTopLevelChapter(CastingRituals())
     }
 
+    override fun init() {
+        super.init()
+        nextPageButton.visible = page < pages.size - 1
+        previousPageButton.visible = page > 0
+        firstPageButton.visible = previousPageButton.visible
+    }
+
     override fun render(guiGraphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
         val x = (width - bookWidth) / 2 + 35
         val y = 35
