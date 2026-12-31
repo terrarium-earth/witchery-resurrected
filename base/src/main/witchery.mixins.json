@@ -13,8 +13,6 @@
     "MoveToTargetSinkMixin",
     "VillagerMixin",
     "WalkNodeEvaluatorMixin",
-    "PersistentEntitySectionManagerMixin",
-    "PersistentEntitySectionManagerCallbackMixin",
     "PiglinZombificationImmunityMixin"
   ]
 }

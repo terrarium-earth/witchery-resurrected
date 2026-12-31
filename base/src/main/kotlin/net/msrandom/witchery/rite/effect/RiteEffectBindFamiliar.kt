@@ -21,7 +21,6 @@ import net.msrandom.witchery.entity.familiar.boundFamiliarEntity
 import net.msrandom.witchery.entity.familiar.familiarInfo
 import net.msrandom.witchery.entity.familiar.familiarOwner
 import net.msrandom.witchery.entity.familiar.saveFamiliarData
-import net.msrandom.witchery.entity.visibility.EntityAlwaysVisibleManager
 import net.msrandom.witchery.extensions.get
 import net.msrandom.witchery.extensions.set
 import net.msrandom.witchery.init.WitcheryDataExtensions
@@ -77,7 +76,6 @@ class RiteEffectBindFamiliar(private val radius: Int) : SimpleRiteEffect() {
                 val info = oldFamiliar.familiarInfo
 
                 WitcheryDataExtensions.IS_FAMILIAR[oldFamiliar] = false
-                EntityAlwaysVisibleManager.updateVisibility(oldFamiliar)
 
                 if (info != null) {
                     for (attribute in info.boundAttributeBuffs.keys) {
@@ -126,7 +124,6 @@ class RiteEffectBindFamiliar(private val radius: Int) : SimpleRiteEffect() {
             )
 
             WitcheryDataExtensions.IS_FAMILIAR[entity] = true
-            EntityAlwaysVisibleManager.updateVisibility(entity)
 
             for ((attribute, bonus) in familiarInfo.boundAttributeBuffs) {
                 entity.getAttribute(attribute)?.addOrReplacePermanentModifier(

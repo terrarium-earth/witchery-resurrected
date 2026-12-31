@@ -30,7 +30,6 @@ import net.msrandom.witchery.covens.entity.ai.CovenWitchAi
 import net.msrandom.witchery.covens.items.ItemSeerStone
 import net.msrandom.witchery.covens.rite.RiteEffectBeastialCall
 import net.msrandom.witchery.covens.rite.RiteEffectRainingFrogs
-import net.msrandom.witchery.entity.visibility.EntityAlwaysVisibleManager
 import net.msrandom.witchery.init.WitcheryEntities
 import net.msrandom.witchery.init.items.CREATIVE_MODE_TAB
 import net.msrandom.witchery.rite.RiteStep
@@ -38,7 +37,6 @@ import net.msrandom.witchery.rite.effect.RiteEffectType
 import net.msrandom.witchery.util.getValue
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.common.Mod
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent
@@ -101,15 +99,6 @@ class WitcheryCovens(bus: IEventBus) {
                 },
                 RegisterSpawnPlacementsEvent.Operation.REPLACE,
             )
-        }
-
-        bus.addListener(FMLCommonSetupEvent::class.java) {
-            it.enqueueWork {
-                EntityAlwaysVisibleManager.addPredicate {
-                    // A coven witch who is in a coven or who had their quest offer accepted by a player should always be tracked, since the player can summon them
-                    it is EntityCovenWitch && (it.isTame || it.isAssignedToPlayer)
-                }
-            }
         }
 
         NeoForge.EVENT_BUS.register(CommonEvents)

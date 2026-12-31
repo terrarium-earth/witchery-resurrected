@@ -143,15 +143,6 @@ class WitcheryDreams(bus: IEventBus) {
             }, RegisterSpawnPlacementsEvent.Operation.REPLACE)
         }
 
-        // TODO THIS IS VERY BROKEN
-//        bus.addListener(FMLCommonSetupEvent::class.java) {
-//            it.enqueueWork {
-//                EntityAlwaysVisibleManager.addPredicate {
-//                    it is EntitySleepingBody
-//                }
-//            }
-//        }
-
         bus.addListener(BuildCreativeModeTabContentsEvent::class.java) {
             if (it.tab == CREATIVE_MODE_TAB) {
                 for (item in DreamItems.entries) {

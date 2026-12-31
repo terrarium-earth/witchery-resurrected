@@ -52,11 +52,8 @@ import net.msrandom.witchery.entity.PoisonFrog
 import net.msrandom.witchery.entity.ai.HawthornDoorSuperstition
 import net.msrandom.witchery.entity.ai.LoveBrewVillagerHandler
 import net.msrandom.witchery.entity.familiar.FamiliarInfo
-import net.msrandom.witchery.entity.familiar.canBeFamiliar
-import net.msrandom.witchery.entity.familiar.isFamiliar
 import net.msrandom.witchery.entity.trade.TradeSet
 import net.msrandom.witchery.entity.trade.VillagerTrade
-import net.msrandom.witchery.entity.visibility.EntityAlwaysVisibleManager
 import net.msrandom.witchery.extensions.MobMerchant
 import net.msrandom.witchery.features.WitcheryFeatureFlags
 import net.msrandom.witchery.init.*
@@ -89,6 +86,7 @@ import net.msrandom.witchery.world.gen.structure.TemplatePoolModificationRule
 import net.msrandom.witchery.world.loot.NestedLootTablePool
 import net.msrandom.witchery.world.loot.conditions.HasLocationBindingCondition
 import net.msrandom.witchery.world.loot.functions.LevelledRandomEnchantment
+import net.msrandom.witchery.world.loot.functions.SetEntityBindingFunction
 import net.msrandom.witchery.world.loot.functions.SetItemGameProfile
 import net.msrandom.witchery.world.loot.functions.SetTradeCostFunction
 import net.msrandom.witchery.world.loot.functions.SpecificEnchantmentLevelProvider
@@ -125,6 +123,7 @@ class WitcheryResurrected(bus: IEventBus) {
             register("levelled_random_enchantment", LevelledRandomEnchantment::TYPE)
             register("set_profile", SetItemGameProfile::TYPE)
             register("set_trade_cost", SetTradeCostFunction::TYPE)
+            register("set_entity_binding", SetEntityBindingFunction::TYPE)
 
             initialize(bus)
         }
@@ -301,10 +300,6 @@ class WitcheryResurrected(bus: IEventBus) {
                 )
 
                 Villager.MEMORY_TYPES = ImmutableList.copyOf((Villager.MEMORY_TYPES.asSequence() + superstitionMemories).iterator())
-
-                EntityAlwaysVisibleManager.addPredicate {
-                    it.canBeFamiliar && it.isFamiliar
-                }
             }
         }
 
