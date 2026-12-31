@@ -135,7 +135,7 @@ class EntityCovenWitch(type: EntityType<EntityCovenWitch>, world: Level) : Tamab
 
     override fun addAdditionalSaveData(tag: CompoundTag) {
         super.addAdditionalSaveData(tag)
-        tag.putString("Variant", variant.key!!.location().toString())
+        tag.putString("variant", variant.key!!.location().toString())
         tag.putBoolean("QuestAccepted", isQuestAccepted)
         tag.putInt("Lifetime", lifetime)
         tag.putBoolean("PlottingRevenge", plottingRevenge)
@@ -151,7 +151,7 @@ class EntityCovenWitch(type: EntityType<EntityCovenWitch>, world: Level) : Tamab
         super.readAdditionalSaveData(tag)
 
         val loadedVariant = registryAccess().registry(CovenWitchVariant.REGISTRY).flatMap {
-            it.getHolder(ResourceLocation.parse(tag.getString("Variant")))
+            it.getHolder(ResourceLocation.parse(tag.getString("variant")))
                 .or { it.getHolder(CovenWitchVariant.DEFAULT) }
         }.getOrNull()
 
@@ -465,7 +465,7 @@ class EntityCovenWitch(type: EntityType<EntityCovenWitch>, world: Level) : Tamab
                     poofAway()
                 }
 
-                talkQuest(id.namespace, "go", player)
+                talkQuest(id.namespace, "${id.path}.go", player)
             }
 
             playWitchTalk()
