@@ -184,7 +184,7 @@ fun provideCovenQuests(context: BootstrapContext<CovenQuest>) {
         .add(HolderSet.direct(WitcheryCurses.holder(WitcheryCurses::overheating)), 1)
         .build()
 
-    register(
+/*    register(
         "bound_taglock_kit",
         FetchItemCovenQuest(
             Ingredient.of(WitcheryGeneralItems.BOUND_TAGLOCK_KIT),
@@ -204,7 +204,7 @@ fun provideCovenQuests(context: BootstrapContext<CovenQuest>) {
                 ),
             )
         )
-    )
+    )*/
 
     // imp contract, necromantic stone
 

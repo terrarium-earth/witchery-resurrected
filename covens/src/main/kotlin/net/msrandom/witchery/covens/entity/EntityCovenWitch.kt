@@ -267,7 +267,8 @@ class EntityCovenWitch(type: EntityType<EntityCovenWitch>, world: Level) : Tamab
             if (lifetime > 0) {
                 --lifetime
             }
-            if (target == null && lifetime == 0) {
+
+            if (targetFromBrain == null && lifetime == 0) {
                 poofAway()
             }
         }
@@ -411,7 +412,10 @@ class EntityCovenWitch(type: EntityType<EntityCovenWitch>, world: Level) : Tamab
 
                 else -> {
                     questValue.refresh(level(), this, player)
-                    poofAway()
+
+                    if (!questValue.options.repeat) {
+                        poofAway()
+                    }
                 }
             }
         } else if (player.uuid != id) {
@@ -487,7 +491,7 @@ class EntityCovenWitch(type: EntityType<EntityCovenWitch>, world: Level) : Tamab
         talk(getMessage(message), player, *formatting)
 
     fun talkQuest(owner: String, message: String?, player: Player, vararg args: Any) =
-        talk("entity.$owner.coven_witch.quest.$message", player, args)
+        talk("entity.$owner.coven_witch.quest.$message", player, *args)
 
     private fun sayCovenFull(player: Player) {
         say("coven_full." + (random.nextInt(5) + 1), player)
