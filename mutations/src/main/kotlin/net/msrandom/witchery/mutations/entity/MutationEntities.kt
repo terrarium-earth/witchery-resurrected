@@ -2,6 +2,7 @@ package net.msrandom.witchery.mutations.entity
 
 import net.msrandom.witchery.mutations.WitcheryMutations
 import net.minecraft.core.registries.Registries
+import net.minecraft.world.entity.AgeableMob
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.Mob
 import net.minecraft.world.entity.MobCategory
@@ -52,9 +53,11 @@ object MutationEntities : ContentRegistrar<EntityType<*>>(Registries.ENTITY_TYPE
         EntityType.Builder.of(::Newt, MobCategory.CREATURE).sized(0.8f, 0.8f),
         0x734227 to 0x5B7F00,
         {
-            Mob.createMobAttributes()
-                .add(Attributes.MOVEMENT_SPEED, 0.2)
+            AgeableMob.createMobAttributes()
+                .add(Attributes.MOVEMENT_SPEED, 0.5)
                 .add(Attributes.MAX_HEALTH, 10.0)
+                .add(Attributes.ATTACK_DAMAGE, 2.0)
+                .add(Attributes.STEP_HEIGHT, 1.0)
         }
     )
 
