@@ -23,10 +23,14 @@ import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import net.msrandom.witchery.WitcheryResurrected
 import net.msrandom.witchery.block.entity.ActiveRite
+import net.msrandom.witchery.rite.Rite
 import net.msrandom.witchery.rite.RiteAction
 import net.msrandom.witchery.rite.RitualCircle
 import net.msrandom.witchery.rite.effect.RiteEffect
 import net.msrandom.witchery.util.*
+import net.neoforged.bus.api.Event
+import net.neoforged.bus.api.ICancellableEvent
+import net.neoforged.neoforge.common.NeoForge
 import java.util.*
 import java.util.function.Function
 import kotlin.jvm.optionals.getOrNull
@@ -55,6 +59,14 @@ class ItemRiteSacrifice(private val requirements: List<ItemRequirement>) :
                 }
             }
 
+            if (!found) {
+                val event = RitualItemMatchEvent(world, pos, requirement, context.itemEntities, maxDistance) { _, _ ->}
+
+                NeoForge.EVENT_BUS.post(event)
+
+                found = event.isCanceled
+            }
+
             if (!found && !requirement.optional) {
                 return SacrificeMatchResult.Failure(null)
             }
@@ -78,7 +90,9 @@ class ItemRiteSacrifice(private val requirements: List<ItemRequirement>) :
         val stage = (ticks / 20)
         val requirement = requirements[stage]
 
-        for (entity in matchResult.entities(level as ServerLevel)) {
+        val entities = matchResult.entities(level as ServerLevel).asSequence().toList()
+
+        for (entity in entities) {
             if (entity == null || entity.isRemoved) {
                 continue
             }
@@ -96,7 +110,15 @@ class ItemRiteSacrifice(private val requirements: List<ItemRequirement>) :
             }
         }
 
-        if (requirement.optional) {
+        val sortedRites = Rite.sortedRites(level.registryAccess())
+
+        val event = RitualItemMatchEvent(level, pos, requirement, entities.filterNotNull(), sortedRites.maxDistance) { stack, position ->
+            handleItem(level, stack, requirement, position.x, position.y, position.z, ritual, processingContext)
+        }
+
+        NeoForge.EVENT_BUS.post(event)
+
+        if (event.isCanceled || requirement.optional) {
             if (stage == requirements.size - 1) {
                 return SacrificeConsumptionResult.Successful
             }
@@ -123,7 +145,7 @@ class ItemRiteSacrifice(private val requirements: List<ItemRequirement>) :
         val id = requirement.identifier.getOrNull() ?: ItemUnreferenceableIdentifier()
 
         context.sacrificedItems[id] = ProcessingContext.SacrificedItem(
-            stack.copy().apply { count = 1 },
+            stack.copyWithCount(1),
             requirement.replacement.map { it.handleItem(stack) }.orElse(ItemStack.EMPTY)!!,
             pos,
             requirement.identifier,
@@ -133,9 +155,8 @@ class ItemRiteSacrifice(private val requirements: List<ItemRequirement>) :
             world.playSound(null, x, y, z, SoundEvents.NOTE_BLOCK_PLING, SoundSource.PLAYERS, 0.5f, world.randomPitch)
             world.addNewParticles(ParticleTypes.SMOKE, x, y, z, xOffset = 0.5)
         } else {
-            stack.count = 1
+            stack.count = 0
 
-            stack.shrink(1)
             world.playSound(null, x, y, z, SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.5f, world.randomPitch)
             world.addNewParticles(ParticleTypes.POOF, x, y, z, xOffset = 0.5)
         }
@@ -346,5 +367,19 @@ data class ItemReferenceIdentifier(val name: String) : ItemIdentifier {
         @JvmField
         val STREAM_CODEC: StreamCodec<ByteBuf, ItemReferenceIdentifier> =
             ByteBufCodecs.STRING_UTF8.map(::ItemReferenceIdentifier, ItemReferenceIdentifier::name)
+    }
+}
+
+class RitualItemMatchEvent(
+    val level: Level,
+    val pos: BlockPos,
+    val requirement: ItemRiteSacrifice.ItemRequirement,
+    val itemEntities: List<ItemEntity>,
+    val maxDistance: Int,
+    private val callback: (stack: ItemStack, position: Vec3) -> Unit,
+) : Event(), ICancellableEvent {
+    fun match(stack: ItemStack, pos: Vec3) {
+        isCanceled = true
+        callback(stack, pos)
     }
 }

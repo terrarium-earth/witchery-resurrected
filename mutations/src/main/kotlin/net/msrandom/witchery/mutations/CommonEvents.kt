@@ -6,12 +6,17 @@ import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
+import net.msrandom.witchery.mutations.block.entity.MutationTileEntities
 import net.msrandom.witchery.mutations.item.LouseContents
 import net.msrandom.witchery.mutations.item.MutationComponents
 import net.msrandom.witchery.mutations.item.MutationComponents.louseContents
 import net.msrandom.witchery.mutations.item.MutationItems.concentratedBatBall
 import net.msrandom.witchery.mutations.item.MutationItems.parasyticLouse
 import net.msrandom.witchery.mutations.item.ParasyticLouseDamageEvent
+import net.msrandom.witchery.rite.sacrifice.RitualItemMatchEvent
+import net.msrandom.witchery.util.minus
+import net.msrandom.witchery.util.plus
+import net.msrandom.witchery.util.rangeTo
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.common.EventBusSubscriber
 import net.neoforged.neoforge.common.NeoForge
@@ -171,5 +176,21 @@ object CommonEvents {
                 louseUsed,
             )
         )
+    }
+
+    @SubscribeEvent
+    fun ritualItemMatch(event: RitualItemMatchEvent) {
+        for (pos in (event.pos - 5)..event.pos + 5) {
+            val stack = MutationTileEntities.grassper.getBlockEntity(event.level, pos)?.getItem(0) ?: ItemStack.EMPTY
+
+            if (stack.isEmpty) {
+                continue
+            }
+
+            if (event.requirement.ingredient.test(stack)) {
+                event.match()
+                return
+            }
+        }
     }
 }
