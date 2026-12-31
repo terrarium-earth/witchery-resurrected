@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer
 import net.minecraft.client.renderer.ItemBlockRenderTypes
 import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.RenderType
+import net.minecraft.client.renderer.Sheets
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers
@@ -152,6 +153,10 @@ object WitcheryResurrectedClient {
             registerItemOverrides()
 
             registerBlockRenderTypes(ItemBlockRenderTypes::setRenderLayer)
+
+            for (type in WitcheryWoodType.KEY_MAPPER.values) {
+                Sheets.addWoodType(type.type)
+            }
         }
     }
 
