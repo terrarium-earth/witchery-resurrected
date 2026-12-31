@@ -6,6 +6,7 @@ import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.phys.Vec3
 import net.msrandom.witchery.mutations.block.entity.MutationTileEntities
 import net.msrandom.witchery.mutations.item.LouseContents
 import net.msrandom.witchery.mutations.item.MutationComponents
@@ -188,7 +189,7 @@ object CommonEvents {
             }
 
             if (event.requirement.ingredient.test(stack)) {
-                event.match()
+                event.match(stack, Vec3(pos.x + 0.5, pos.y + 0.5, pos.z + 0.5))
                 return
             }
         }
