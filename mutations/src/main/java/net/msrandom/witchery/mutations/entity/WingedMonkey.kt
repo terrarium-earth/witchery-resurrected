@@ -5,6 +5,7 @@ import com.mojang.serialization.Codec
 import com.mojang.serialization.Dynamic
 import net.minecraft.core.Holder
 import net.minecraft.core.particles.ParticleTypes
+import net.minecraft.core.registries.Registries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
@@ -13,6 +14,7 @@ import net.minecraft.network.syncher.EntityDataAccessor
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.resources.RegistryFileCodec
 import net.minecraft.resources.ResourceKey
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundEvents
@@ -57,6 +59,7 @@ import net.msrandom.witchery.util.randomPitch
 import net.msrandom.witchery.util.setValue
 import net.msrandom.witchery.world.EntityChunkLoader
 import net.neoforged.neoforge.common.ItemAbilities
+import kotlin.jvm.optionals.getOrNull
 import kotlin.math.max
 
 class WingedMonkey(entityType: EntityType<WingedMonkey>, level: Level) : TameableFlyingMob(entityType, level), VariantHolder<Holder<Owl.Variant>> {
@@ -169,6 +172,10 @@ class WingedMonkey(entityType: EntityType<WingedMonkey>, level: Level) : Tameabl
 
         val vestColor = this.vestColor
         tag.putByte("VestColor", vestColor.id.toByte())
+
+        getVariant().unwrapKey().ifPresent { key ->
+            tag.putString("variant", key.location().toString())
+        }
     }
 
     override fun readAdditionalSaveData(tag: CompoundTag) {
@@ -177,6 +184,18 @@ class WingedMonkey(entityType: EntityType<WingedMonkey>, level: Level) : Tameabl
         if (tag.contains("VestColor")) {
             this.vestColor = DyeColor.byId(tag.getByte("VestColor").toInt())
         }
+
+        ResourceLocation.tryParse(tag.getString("variant"))
+            ?.let { ResourceKey.create(Variant.REGISTRY, it) }
+            ?.let {
+                registryAccess()
+                    .registryOrThrow(it.registryKey())
+                    .getHolder(it)
+                    .getOrNull()
+            }
+            ?.let {
+                variant = it
+            }
     }
 
     override fun defineSynchedData(builder: SynchedEntityData.Builder) {

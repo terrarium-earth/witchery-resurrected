@@ -9,9 +9,7 @@ import com.mojang.blaze3d.vertex.Tesselator
 import com.mojang.blaze3d.vertex.VertexFormat
 import com.mojang.blaze3d.vertex.VertexSorting
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphics
-import net.minecraft.client.resources.language.I18n
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
 import net.minecraft.world.InteractionHand
@@ -31,8 +29,10 @@ import net.msrandom.witchery.client.resources.WitcheryShaderReloader
 import net.msrandom.witchery.init.data.recipes.WitcheryCustomRecipeTypes
 import net.msrandom.witchery.recipe.CauldronRecipe
 import net.msrandom.witchery.util.asComponent
-import net.msrandom.witchery.util.asTranslated
+import net.neoforged.bus.api.Event
+import net.neoforged.bus.api.ICancellableEvent
 import net.neoforged.neoforge.client.ClientHooks
+import net.neoforged.neoforge.common.NeoForge
 import org.joml.Matrix4f
 
 class BrewingBookScreen(stack: ItemStack, private val hand: InteractionHand) : WitcheryGuiTextBook(stack, 0x2E2E2E) {
@@ -54,6 +54,14 @@ class BrewingBookScreen(stack: ItemStack, private val hand: InteractionHand) : W
         fun addTopLevelChapter(chapter: Chapter) {
             chapters.add(chapter)
             addChapter(chapter)
+        }
+
+        val event = LoadChaptersEvent(chapters) { addTopLevelChapter(it) }
+
+        NeoForge.EVENT_BUS.post(event)
+
+        if (event.isCanceled) {
+            return@buildList
         }
 
         val recipes = Minecraft.getInstance().level!!.recipeManager.getAllRecipesFor(WitcheryCustomRecipeTypes.cauldron)
@@ -215,5 +223,13 @@ class BrewingBookScreen(stack: ItemStack, private val hand: InteractionHand) : W
         bufferbuilder.addVertex(matrix4f, xStart + width, yStart + height, 0f).setUv(1f, 0f)
         bufferbuilder.addVertex(matrix4f, xStart + width, yStart.toFloat(), 0f).setUv(1f, 1f)
         BufferUploader.drawWithShader(bufferbuilder.buildOrThrow())
+    }
+
+    class LoadChaptersEvent(val chapters: List<Chapter>, private val callback: (Chapter) -> Unit): Event(), ICancellableEvent {
+        fun addChapter(chapter: Chapter) {
+            isCanceled = true
+
+            callback(chapter)
+        }
     }
 }

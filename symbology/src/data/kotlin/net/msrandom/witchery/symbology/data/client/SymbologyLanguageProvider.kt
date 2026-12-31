@@ -3,9 +3,11 @@ package net.msrandom.witchery.symbology.data.client
 import net.minecraft.ChatFormatting
 import net.msrandom.witchery.symbology.WitcherySymbology
 import net.minecraft.data.PackOutput
+import net.msrandom.witchery.data.client.capitalize
 import net.msrandom.witchery.data.client.lang
 import net.msrandom.witchery.init.WitcherySpellEffects
 import net.msrandom.witchery.symbology.item.SymbologyItems
+import net.msrandom.witchery.symbology.spell.MysticBranchDirection
 import net.msrandom.witchery.symbology.spell.SymbologySpellEffects
 import net.neoforged.neoforge.common.data.LanguageProvider
 import org.openjdk.nashorn.internal.ir.Symbol
@@ -23,6 +25,12 @@ class SymbologyLanguageProvider(output: PackOutput) : LanguageProvider(output, W
 
         add("item.witchery_symbology.mystic_branch.unknown_symbol", "Unknown Spell")
         add("witchery_symbology.knowledge.knowledge_granted", "Knowledge Granted")
+
+        add("${SymbologyItems.symbologyBook.descriptionId}.description", "Drawing symbols with a ${ChatFormatting.ITALIC}Mystic Branch${ChatFormatting.RESET}, allows a practitioner to sculpt natural energies.\nOnly ${ChatFormatting.ITALIC}Infused${ChatFormatting.RESET} practitioners can use this type of magic.\nForbidden curses require the ${ChatFormatting.ITALIC}Infernal Infusion${ChatFormatting.RESET}.")
+
+        for (direction in MysticBranchDirection.entries) {
+            add("spell_symbol.${WitcherySymbology.MOD_ID}.${direction.serializedName}", capitalize(direction.serializedName))
+        }
 
         for (effect in SymbologySpellEffects.entries) {
             lang(effect)

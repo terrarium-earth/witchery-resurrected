@@ -30,9 +30,8 @@ import org.apache.commons.lang3.StringUtils
 
 private val connectors = listOf("of", "the")
 
-fun capitalize(key: ResourceLocation): String =
+fun capitalize(key: String): String =
     key
-        .path
         .split('_')
         .joinToString(" ") {
             if (it in connectors) {
@@ -41,6 +40,9 @@ fun capitalize(key: ResourceLocation): String =
                 StringUtils.capitalize(it)
             }
         }
+
+fun capitalize(key: ResourceLocation): String =
+    capitalize(key.path)
 
 fun key(item: Item) = BuiltInRegistries.ITEM.getNonDefaultedKey(item)
 fun key(block: Block) = BuiltInRegistries.BLOCK.getNonDefaultedKey(block)

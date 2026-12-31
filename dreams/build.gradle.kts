@@ -59,6 +59,9 @@ cloche {
                 modCompileOnly(projects.infusions)
                 modCompileOnly(projects.mutations)
 
+                // TODO Remove this and move relevant code (book stuff) to base
+                modImplementation(projects.brewing)
+
                 modCompileOnly("top.theillusivec4.curios:curios-neoforge:$curiosVersion:api")
                 modRuntimeOnly("top.theillusivec4.curios:curios-neoforge:$curiosVersion")
 

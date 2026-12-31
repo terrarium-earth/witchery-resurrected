@@ -91,6 +91,10 @@ class Owl(entityType: EntityType<out Owl>, level: Level) : TameableFlyingMob(ent
         super.addAdditionalSaveData(tag)
         tag.putByte("EyeColor", eyeColor.id.toByte())
         tag.putInt("Lifetime", lifetime)
+
+        getVariant().unwrapKey().ifPresent { key ->
+            tag.putString("variant", key.location().toString())
+        }
     }
 
     override fun readAdditionalSaveData(tag: CompoundTag) {
@@ -103,6 +107,18 @@ class Owl(entityType: EntityType<out Owl>, level: Level) : TameableFlyingMob(ent
         } else {
             -1
         }
+
+        ResourceLocation.tryParse(tag.getString("variant"))
+            ?.let { ResourceKey.create(Variant.REGISTRY, it) }
+            ?.let {
+                registryAccess()
+                    .registryOrThrow(it.registryKey())
+                    .getHolder(it)
+                    .getOrNull()
+            }
+            ?.let {
+                variant = it
+            }
     }
 
     override fun removeWhenFarAway(distanceToClosestPlayer: Double) = false

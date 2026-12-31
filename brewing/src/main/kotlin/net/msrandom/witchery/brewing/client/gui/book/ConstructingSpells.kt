@@ -9,6 +9,30 @@ import net.msrandom.witchery.client.gui.book.WitcheryGuiTextBook.Companion.WORD_
 import net.msrandom.witchery.client.gui.book.WitcheryGuiTextBook.Companion.drawMultilineText
 import net.msrandom.witchery.util.asTranslated
 
+object ConstructingSpellsExtraPage : BrewingBookScreen.Page {
+    override fun render(
+        guiGraphics: GuiGraphics,
+        screen: BrewingBookScreen,
+        x: Int,
+        y: Int,
+        width: Int,
+        height: Int,
+        mouseX: Int,
+        mouseY: Int
+    ) {
+        val font = Minecraft.getInstance().font
+
+        guiGraphics.drawMultilineText(
+            font,
+            "${BrewingItems.witchesBrewsBook.descriptionId}.constructing_spells.2.description",
+            x,
+            y,
+            WORD_WRAP,
+            0,
+        )
+    }
+}
+
 class ConstructingSpells(
     capacityModifiers: List<Pair<Item, CapacityBrewAction>>,
     strengthModifiers: List<Pair<Item, UpgradeBrewAction>>,
@@ -21,6 +45,7 @@ class ConstructingSpells(
 ) : BrewingBookScreen.Chapter, BrewingBookScreen.Page {
     override val pages = listOf(
         this,
+        ConstructingSpellsExtraPage,
         CapacityPage(capacityModifiers),
         EffectsPage(strengthModifiers, durationModifiers),
         ModifiersPage(brewModifiers, quaffing),
@@ -45,7 +70,7 @@ class ConstructingSpells(
 
         guiGraphics.drawMultilineText(
             font,
-            "${BrewingItems.witchesBrewsBook.descriptionId}.constructing_spells.description",
+            "${BrewingItems.witchesBrewsBook.descriptionId}.constructing_spells.1.description",
             x,
             y,
             WORD_WRAP,

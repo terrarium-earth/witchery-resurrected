@@ -15,6 +15,7 @@ import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.component.DyedItemColor
 import net.minecraft.world.level.Level
+import net.msrandom.witchery.brewing.client.gui.book.BrewingBookScreen
 import net.msrandom.witchery.client.WitcheryResurrectedClient
 import net.msrandom.witchery.client.WitcheryResurrectedClient.bindItemRenderer
 import net.msrandom.witchery.client.setRenderer
@@ -269,5 +270,20 @@ object DreamsClient {
     @SubscribeEvent
     fun registerReloaders(event: RegisterClientReloadListenersEvent) {
         event.registerReloadListener(DreamFogColorMatrixReloader)
+    }
+
+    @SubscribeEvent
+    fun handleDreamwalkerGuide(event: BrewingBookScreen.LoadChaptersEvent) {
+        val player = Minecraft.getInstance().player!!
+
+        if (player.level().dimension() == WitcheryDreams.SPIRIT_WORLD) {
+/*            event.addChapter(IntroductionChapter())
+            event.addChapter(TableOfContentsChapter(event.chapters))
+            event.addChapter(StandardChapter("getting_started", 4))
+            event.addChapter(StandardChapter("brewing_spirit", 4))
+            event.addChapter(StandardChapter("astral_projection", 5))
+            event.addChapter(StandardChapter("avoiding_nightmares", 7))
+            event.addChapter(StandardChapter("misc_entries", 7))*/
+        }
     }
 }
