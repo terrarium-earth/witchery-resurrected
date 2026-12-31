@@ -41,6 +41,8 @@ import net.msrandom.witchery.brewing.potions.PotionResizing
 import net.msrandom.witchery.config.WitcheryConfigOptions
 import net.msrandom.witchery.extensions.get
 import net.msrandom.witchery.extensions.set
+import net.msrandom.witchery.infusions.entity.InfusionsDataExtensions
+import net.msrandom.witchery.infusions.infusion.Infusion
 import net.msrandom.witchery.init.WitcheryMobEffects
 import net.msrandom.witchery.init.WitcheryTileEntities
 import net.msrandom.witchery.potion.PotionEnslaved
@@ -48,6 +50,8 @@ import net.msrandom.witchery.potion.WitcheryPotion
 import net.msrandom.witchery.util.*
 import net.neoforged.bus.api.EventPriority
 import net.neoforged.bus.api.SubscribeEvent
+import net.neoforged.neoforge.common.Tags
+import net.neoforged.neoforge.common.damagesource.DamageContainer
 import net.neoforged.neoforge.common.util.TriState
 import net.neoforged.neoforge.event.VanillaGameEvent
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent
@@ -59,6 +63,7 @@ import net.neoforged.neoforge.event.entity.player.UseItemOnBlockEvent
 import net.neoforged.neoforge.event.level.BlockDropsEvent
 import net.neoforged.neoforge.event.tick.LevelTickEvent
 import net.neoforged.neoforge.event.tick.PlayerTickEvent
+import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min
@@ -216,6 +221,32 @@ object PotionEvents {
         }
     }
 
+    fun handleAbsorbMagic(entity: LivingEntity, event: LivingDamageEvent.Pre) {
+        if (!event.source.`is`(Tags.DamageTypes.IS_MAGIC)) {
+            return
+        }
+
+        val effect = entity.getEffect(BrewingPotions.absorbMagic) ?: return
+
+        val absorb = event.newDamage * 0.2f * (effect.amplifier + 1)
+
+        event.container.addModifier(DamageContainer.Reduction.MOB_EFFECTS) { _, reduction ->
+            reduction + absorb
+        }
+
+        if (entity is Player && absorb > 1) {
+            val currentCharges = InfusionsDataExtensions.INFUSION_CHARGES[entity]
+
+            val max = Infusion.MAX_CHARGES
+
+            if (currentCharges >= max) {
+                return
+            }
+
+            InfusionsDataExtensions.INFUSION_CHARGES[entity] = (currentCharges + Infusion.calculateIncrease(absorb.toInt())).coerceAtMost(max)
+        }
+    }
+
     @SubscribeEvent
     fun onLivingHurt(event: LivingDamageEvent.Pre) {
         val entity = event.entity
@@ -247,6 +278,7 @@ object PotionEvents {
         handleReflectDamage(entity, event)
         handleReflectAttackers(entity, event)
         handlePoisonWeapons(entity, event)
+        handleAbsorbMagic(entity, event)
     }
 
     @SubscribeEvent

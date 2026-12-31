@@ -103,7 +103,7 @@ object BrewingPotions : ContentRegistrar<MobEffect>(Registries.MOB_EFFECT, Witch
     val mortalCoil: Holder<MobEffect> = register("mortal_coil") { PotionMortalCoil() }
 
     @JvmStatic
-    val absorbMagic: Holder<MobEffect> = register("absorb_magic") { PotionAbsorbMagic(0xC0C4EB) }
+    val absorbMagic: Holder<MobEffect> = register("absorb_magic") { WitcheryPotion(MobEffectCategory.BENEFICIAL, 0xC0C4EB) }
 
     @JvmStatic
     val poisonWeapons: Holder<MobEffect> = register("poison_weapons") { WitcheryPotion(MobEffectCategory.BENEFICIAL, 0xCE235A) }
