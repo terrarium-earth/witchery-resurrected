@@ -12,6 +12,7 @@ import kotlin.math.sqrt
 
 class ClientPouchTooltip(component: ComponentPouchItem.PouchTooltipComponent) : ClientTooltipComponent {
     private val contents = component.container
+    private val selectedSlot = component.selectedSlot
 
     override fun getHeight(): Int {
         return this.backgroundHeight() + MARGIN_Y
@@ -45,14 +46,16 @@ class ClientPouchTooltip(component: ComponentPouchItem.PouchTooltipComponent) : 
     }
 
     private fun renderSlot(x: Int, y: Int, itemIndex: Int, guiGraphics: GuiGraphics, font: Font) {
-        if (itemIndex < this.contents.slots) {
-            val stack = this.contents.getStackInSlot(itemIndex)
-            guiGraphics.blitSprite(SLOT, x, y, 0, SLOT_SIZE_X, SLOT_SIZE_Y)
-            guiGraphics.renderItem(stack, x + 1, y + 1, itemIndex)
-            guiGraphics.renderItemDecorations(font, stack, x + 1, y + 1)
-            if (itemIndex == 0) {
-                AbstractContainerScreen.renderSlotHighlight(guiGraphics, x + 1, y + 1, 0)
-            }
+        if (itemIndex >= this.contents.slots) {
+            return
+        }
+
+        val stack = this.contents.getStackInSlot(itemIndex)
+        guiGraphics.blitSprite(SLOT, x, y, 0, SLOT_SIZE_X, SLOT_SIZE_Y)
+        guiGraphics.renderItem(stack, x + 1, y + 1, itemIndex)
+        guiGraphics.renderItemDecorations(font, stack, x + 1, y + 1)
+        if (itemIndex == selectedSlot) {
+            AbstractContainerScreen.renderSlotHighlight(guiGraphics, x + 1, y + 1, 0)
         }
     }
 

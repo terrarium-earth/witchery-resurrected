@@ -143,7 +143,9 @@ class ItemBrewBag(properties: Properties) : Item(properties) {
 
     override fun getTooltipImage(stack: ItemStack): Optional<TooltipComponent> {
         val container = stack[DataComponents.CONTAINER]?.takeIf { it.slots > 0 }
-        val component = container?.let(ComponentPouchItem::PouchTooltipComponent)
+        val component = container?.let {
+            ComponentPouchItem.PouchTooltipComponent(it, -1)
+        }
 
         return Optional.ofNullable(component)
     }

@@ -43,6 +43,11 @@ object BrewingComponents : ContentRegistrar<DataComponentType<*>>(Registries.DAT
         persistent(intClampingCodec(0, POUCH_COMPONENTS.size - 1))
     }
 
+    @JvmStatic
+    val activePouchSlot: DataComponentType<Int> by registering<Int> {
+        persistent(intClampingCodec(0, 255))
+    }
+
     @JvmField
     val POUCH_COMPONENTS = List(10) {
         register("pouch_contents_${it + 1}") {

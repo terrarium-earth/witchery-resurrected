@@ -3,7 +3,7 @@
   "overrides": [
     {
       "predicate": {
-        "witchery:open": 1
+        "witchery_brewing:open": 1
       },
       "model": "witchery:item/component_pouch_open"
     }

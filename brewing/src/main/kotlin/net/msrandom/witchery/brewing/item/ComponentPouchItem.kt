@@ -27,15 +27,62 @@ class ComponentPouchItem(properties: Properties) : Item(properties) {
 
         val container = stack.getOrDefault(component, ItemContainerContents.EMPTY)
 
-        player.drop(container.copyOne(), true)
-        stack[component] = ItemContainerContents.fromItems(container.nonEmptyStream().asSequence().drop(1).toList())
+        if (container.slots <= 0) {
+            return super.use(level, player, usedHand)
+        }
+
+        val targetIndex = stack.getOrDefault(BrewingComponents.activePouchSlot, 0)
+
+        val updatedItem = container.getStackInSlot(targetIndex)
+
+        player.drop(updatedItem.split(1), true)
+
+        if (!updatedItem.isEmpty) {
+            val items = container
+                .nonEmptyStream()
+                .asSequence()
+                .mapIndexed { index, stack ->
+                    if (index == targetIndex) {
+                        updatedItem
+                    } else {
+                        stack
+                    }
+                }
+                .toList()
+
+            val updatedContainer = ItemContainerContents.fromItems(items)
+
+            stack[component] = updatedContainer
+
+            if (targetIndex >= items.size - 1) {
+                stack[BrewingComponents.activePouchSlot] = 0
+            } else {
+                stack[BrewingComponents.activePouchSlot] = targetIndex + 1
+            }
+        } else {
+            val items = container
+                .nonEmptyStream()
+                .asSequence()
+                .filterIndexed { index, _ ->
+                    index != targetIndex
+                }
+                .toList()
+
+            val updatedContainer = ItemContainerContents.fromItems(items)
+
+            stack[component] = updatedContainer
+
+            if (targetIndex >= items.size - 1) {
+                stack[BrewingComponents.activePouchSlot] = 0
+            }
+        }
 
         player.playSound(SoundEvents.BUNDLE_REMOVE_ONE, 0.8f, player.level().getRandom().nextFloat() * 0.4f + 0.8f)
 
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide)
     }
 
-    private fun add(stack: ItemStack, other: ItemStack, entity: Entity): Boolean {
+    private fun add(stack: ItemStack, other: ItemStack, entity: Entity, action: ClickAction): Boolean {
         if (other.isEmpty) {
             return false
         }
@@ -43,7 +90,17 @@ class ComponentPouchItem(properties: Properties) : Item(properties) {
         val component = activeContainerComponent(stack)
         val container = stack.getOrDefault(component, ItemContainerContents.EMPTY)
 
-        stack[component] = ItemContainerContents.fromItems((container.stream().asSequence() + other.split(1)).toList())
+        if (container.slots >= 256) {
+            return false
+        }
+
+        val take = if (action == ClickAction.PRIMARY) {
+            8.coerceAtMost(other.count)
+        } else {
+            1
+        }
+
+        stack[component] = ItemContainerContents.fromItems((container.stream().asSequence() + other.split(take)).toList())
 
         entity.playSound(SoundEvents.BUNDLE_INSERT, 0.8f, entity.level().getRandom().nextFloat() * 0.4f + 0.8f)
 
@@ -51,7 +108,7 @@ class ComponentPouchItem(properties: Properties) : Item(properties) {
     }
 
     override fun overrideStackedOnOther(stack: ItemStack, slot: Slot, action: ClickAction, player: Player): Boolean {
-        return add(stack, slot.item, player)
+        return add(stack, slot.item, player, action)
     }
 
     override fun overrideOtherStackedOnMe(
@@ -62,7 +119,7 @@ class ComponentPouchItem(properties: Properties) : Item(properties) {
         player: Player,
         access: SlotAccess,
     ): Boolean {
-        return add(stack, other, player)
+        return add(stack, other, player, action)
     }
 
     override fun appendHoverText(
@@ -74,14 +131,17 @@ class ComponentPouchItem(properties: Properties) : Item(properties) {
         super.appendHoverText(stack, context, tooltipComponents, tooltipFlag)
         val index = stack.getOrDefault(BrewingComponents.activePouchBrew, 0)
 
-        tooltipComponents.add("Set ${index + 1}".asComponent)
+        // TODO allow multiple prepared brews
+        // tooltipComponents.add("Set ${index + 1}".asComponent)
     }
 
     override fun getTooltipImage(stack: ItemStack): Optional<TooltipComponent> {
         val container = activeContainer(stack)
 
         return if (container.slots > 0) {
-            Optional.of(PouchTooltipComponent(container))
+            val index = stack.getOrDefault(BrewingComponents.activePouchSlot, 0)
+
+            Optional.of(PouchTooltipComponent(container, index))
         } else {
             Optional.empty()
         }
@@ -100,5 +160,8 @@ class ComponentPouchItem(properties: Properties) : Item(properties) {
         }
     }
 
-    class PouchTooltipComponent(val container: ItemContainerContents) : TooltipComponent
+    class PouchTooltipComponent(
+        val container: ItemContainerContents,
+        val selectedSlot: Int,
+    ) : TooltipComponent
 }

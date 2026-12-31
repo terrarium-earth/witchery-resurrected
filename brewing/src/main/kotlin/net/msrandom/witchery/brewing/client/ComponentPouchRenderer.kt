@@ -26,7 +26,8 @@ class ComponentPouchRenderer private constructor(minecraft: Minecraft): BlockEnt
     ) {
         val model: BakedModel = currentModel
 
-        val isOpen = model.overrides.overrides.isEmpty()
+        // TODO Change when transforms are fixed
+        val isOpen = false // model.overrides.overrides.isEmpty()
 
         poseStack.pushPose()
         poseStack.translate(0.5, 0.5, 0.5)
