@@ -1,6 +1,5 @@
 {
   "type": "witchery:kettle",
-  "special": true,
   "hat_bonus": 1,
   "power_required": 2000,
   "ingredients": [
