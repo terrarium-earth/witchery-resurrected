@@ -6,6 +6,7 @@ import net.minecraft.data.PackOutput
 import net.msrandom.witchery.data.client.capitalize
 import net.msrandom.witchery.data.client.lang
 import net.msrandom.witchery.init.WitcherySpellEffects
+import net.msrandom.witchery.symbology.block.LightBlock
 import net.msrandom.witchery.symbology.item.SymbologyItems
 import net.msrandom.witchery.symbology.spell.MysticBranchDirection
 import net.msrandom.witchery.symbology.spell.SymbologySpellEffects
@@ -15,6 +16,7 @@ class SymbologyLanguageProvider(output: PackOutput) : LanguageProvider(output, W
     override fun addTranslations() {
         add("witchery_symbology.knowledge.no_spells", "No Mystic Branch knowledge.")
         add("witchery_symbology.knowledge.known_spells", "Knows: %s")
+        add("block.witchery_symbology.light", "Light Spell")
 
         lang(SymbologyItems.mysticBranch)
         add(SymbologyItems.symbologyBook, "${ChatFormatting.ITALIC}${ChatFormatting.BOLD}Witchcraft${ChatFormatting.RESET}${ChatFormatting.ITALIC}: Symbology")
