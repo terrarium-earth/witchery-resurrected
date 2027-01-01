@@ -18,9 +18,14 @@ import net.neoforged.bus.api.EventPriority
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.common.EventBusSubscriber
 import net.msrandom.witchery.WitcheryResurrected
+import net.msrandom.witchery.dreams.item.DreamItems
+import net.msrandom.witchery.init.WitcheryBlocks
 import net.msrandom.witchery.init.WitcherySounds
+import net.msrandom.witchery.init.items.WitcheryFumeItems
 import net.msrandom.witchery.init.items.WitcheryGeneralItems
 import net.msrandom.witchery.init.items.WitcheryIngredientItems
+import net.msrandom.witchery.init.items.WitcheryPoppetItems
+import net.msrandom.witchery.mutations.item.MutationItems
 import net.msrandom.witchery.util.asTranslated
 import net.msrandom.witchery.util.randomPitch
 import net.msrandom.witchery.util.sendChatMessage
@@ -195,13 +200,46 @@ object CommonEvents {
             VillagerTrades.ItemsForEmeralds(item, price, count, 10)
 
         event.trades[1] = listOf(
-            addTrade(WitcheryIngredientItems.DOG_TONGUE, 2, 2),
-            addTrade(WitcheryIngredientItems.BAT_WOOL, 2, 1),
-            addTrade(WitcheryGeneralItems.spectralDust, 2, 4),
+            addTrade(WitcheryIngredientItems.BELLADONNA, 2, 8),
+            addTrade(WitcheryIngredientItems.MANDRAKE_ROOT,2,9),
+            addTrade(WitcheryIngredientItems.icyNeedle,1,12),
             addTrade(WitcheryIngredientItems.ARTICHOKE, 2, 6),
-            addTrade(Items.POPPY, 2, 7),
-            addTrade(Items.SLIME_BALL, 2, 8),
-            addTrade(Items.CLAY_BALL, 2, 3),
+            addTrade(Items.POPPY, 2, 3),
+            addTrade(Items.SLIME_BALL, 2, 7),
+            addTrade(Items.CLAY_BALL, 8, 5),
+        )
+        event.trades[2] = listOf(
+            addTrade(WitcheryFumeItems.MAGIC_WHIFF, 2, 4),
+            addTrade(WitcheryFumeItems.ENDER_DEW, 4, 12),
+            addTrade(WitcheryFumeItems.HORNED_ONE_EXHALE, 3, 7),
+            addTrade(WitcheryFumeItems.GODDESS_BREATH, 5, 17),
+            addTrade(WitcheryGeneralItems.CLAY_JAR, 16, 12),
+            addTrade(WitcheryGeneralItems.TAGLOCK_KIT, 6, 4),
+            addTrade(Items.REDSTONE, 4, 9),
+            addTrade(Items.GLOWSTONE_DUST, 5, 8)
+        )
+        event.trades[3] = listOf(
+            addTrade(WitcheryPoppetItems.ARMOR_PROTECTION, 1, 6),
+            addTrade(WitcheryPoppetItems.EARTH_PROTECTION, 1, 8),
+            addTrade(WitcheryPoppetItems.FIRE_PROTECTION, 1, 7),
+            addTrade(WitcheryPoppetItems.STARVATION_PROTECTION, 1, 9),
+            addTrade(WitcheryPoppetItems.TOOL_PROTECTION, 1, 10),
+            addTrade(WitcheryPoppetItems.WATER_PROTECTION, 1, 6),
+        )
+        event.trades[4] = listOf(
+            addTrade(WitcheryIngredientItems.DOG_TONGUE, 2, 12),
+            addTrade(WitcheryIngredientItems.BAT_WOOL, 2, 14),
+            addTrade(WitcheryGeneralItems.spectralDust, 2, 4),
+            addTrade(WitcheryIngredientItems.ATTUNED_STONE, 2, 14),
+            addTrade(WitcheryGeneralItems.arthana, 1, 27),
+            addTrade(WitcheryGeneralItems.boline, 1, 18)
+        )
+        event.trades[5] = listOf(
+            addTrade(WitcheryIngredientItems.CREEPER_HEART,3,29),
+            addTrade(WitcheryPoppetItems.voodooProtection, 1, 8),
+            addTrade(WitcheryPoppetItems.poppetProtectionPoppet, 1, 5),
+            addTrade(WitcheryPoppetItems.VOODOO, 1, 11),
+            addTrade(WitcheryIngredientItems.CHARGED_ATTUNED_STONE,1, 37)
         )
     }
 }

@@ -4,6 +4,7 @@
   "required": true,
   "client": [
     "ClientLevelMixin",
-    "LivingEntityRendererMixin"
+    "LivingEntityRendererMixin",
+    "HumanoidArmorLayerMixin"
   ]
 }

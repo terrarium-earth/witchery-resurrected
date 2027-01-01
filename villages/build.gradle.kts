@@ -11,5 +11,11 @@ cloche {
         neoforge {
             mixins.from("src/main/witchery-villages.mixins.json")
         }
+        neoforge {
+            dependencies {
+                modLocalImplementation(projects.dreams)
+                modLocalImplementation(projects.mutations)
+            }
+        }
     }
 }
