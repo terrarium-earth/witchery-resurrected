@@ -4,6 +4,8 @@
   "rite.witchery_covens.beastial_call.info": "Summons animals from around the Rite. Requires at least 3 in Coven.",
   "rite.witchery_covens.icy_expansion": "Rite of Icy Expansion",
   "rite.witchery_covens.icy_expansion.info": "Creates a sphere of ice, filled with air. Requires at least 2 in Coven",
+  "rite.witchery_covens.raining_frogs_curse": "Curse of Raining Frogs",
+  "rite.witchery_covens.raining_frogs_curse": "Rains poisonous frogs. Requires at least 1 in Coven",
 
   "entity.witchery_covens.coven_witch.say.already_has_quest": "No, you're already helping another. Finish that, then we'll see.",
 

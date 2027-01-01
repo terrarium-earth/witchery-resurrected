@@ -18,6 +18,9 @@ class MutationsLanguageProvider(output: PackOutput) : LanguageProvider(output, W
         add("$parasyticLouse.before_damage", "Before Damage:")
         add("$parasyticLouse.after_damage", "After Damage:")
 
+        add("rite.witchery_mutations.shifting_seasons", "Rite of Shifting Seasons")
+        add("rite.witchery_mutations.shifting_seasons.info", "Pick a biome with biome foci and glowstone. Requires 4 in coven.")
+
         lang(MutationEntities.newt)
         lang(MutationEntities.owl)
         lang(MutationEntities.wingedMonkey)

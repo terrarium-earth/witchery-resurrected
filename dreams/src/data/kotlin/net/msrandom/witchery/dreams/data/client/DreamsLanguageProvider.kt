@@ -22,7 +22,7 @@ class DreamsLanguageProvider(output: PackOutput) : LanguageProvider(output, Witc
         add("rite.witchery_dreams.necromantic_stone_necromancy", "Rite of Necromancy")
         add("rite.witchery_dreams.necromantic_stone_necromancy.info", "Create a Necromantic Stone. Perform at Night.")
         add("rite.witchery_dreams.waking_nightmare_curse", "Curse of Waking Nightmare")
-        add("rite.witchery_dreams.waking_nightmare_curse.info", "Curse the victim to have their Nightmares assail them. Nightmares are weaker in the Overworld.")
+        add("rite.witchery_dreams.waking_nightmare_curse.info", "Perform in storm.")
         add("rite.witchery_dreams.waking_nightmare_curse_removal", "Rite of Remove Curse")
         add("rite.witchery_dreams.waking_nightmare_curse_removal.info", "Cleanse the taglocked being of Nightmares.")
 
