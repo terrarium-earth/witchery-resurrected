@@ -10,7 +10,6 @@ import net.msrandom.witchery.symbology.item.SymbologyItems
 import net.msrandom.witchery.symbology.spell.MysticBranchDirection
 import net.msrandom.witchery.symbology.spell.SymbologySpellEffects
 import net.neoforged.neoforge.common.data.LanguageProvider
-import org.openjdk.nashorn.internal.ir.Symbol
 
 class SymbologyLanguageProvider(output: PackOutput) : LanguageProvider(output, WitcherySymbology.MOD_ID, "en_us") {
     override fun addTranslations() {
@@ -36,7 +35,7 @@ class SymbologyLanguageProvider(output: PackOutput) : LanguageProvider(output, W
             lang(effect)
         }
 
-        add(SymbologySpellEffects.butcher.infoKey, "${ChatFormatting.DARK_RED}Infernal${ChatFormatting.RESET}: Death")
+        add(SymbologySpellEffects.death.infoKey, "${ChatFormatting.DARK_RED}Infernal${ChatFormatting.RESET}: Death")
         add(SymbologySpellEffects.combust.infoKey, "Start a fire")
         add(SymbologySpellEffects.daze.infoKey, "Stun the target")
         add(SymbologySpellEffects.dredge.infoKey, "Dig")
