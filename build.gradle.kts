@@ -109,6 +109,12 @@ subprojects {
         }
     }
 
+    tasks.named("runData") {
+        if (gradle.startParameter.taskNames.none { "runData" in it || "jar" in it.lowercase() }) {
+            enabled = false
+        }
+    }
+
     cloche.mappings {
         official()
         parchment("2024.11.17")
