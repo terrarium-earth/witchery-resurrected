@@ -177,7 +177,6 @@ class StructureTemplatePoolModifierProvider(
                     Pair.of(
                         StructurePoolElement.legacy(
                             WitcheryVillages.identifier("wall/desert/start").toString(),
-                            Holder.direct(StructureProcessorList(listOf(VillageBrandingProcessor(structures.getOrThrow(BuiltinStructures.VILLAGE_DESERT), 256)))),
                         )
                             .apply(StructureTemplatePool.Projection.RIGID),
                         1,
