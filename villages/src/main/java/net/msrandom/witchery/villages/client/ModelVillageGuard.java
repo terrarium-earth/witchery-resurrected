@@ -31,6 +31,7 @@ public class ModelVillageGuard extends HumanoidModel<EntityVillageGuard> {
 		head.addOrReplaceChild(
 			"nose",
 				CubeListBuilder.create()
+						.texOffs(24, 0)
 						.addBox(-1f, -1f, -6f, 2, 4, 2),
 				PartPose.offset(0f, -2f, 0f)
 		);
