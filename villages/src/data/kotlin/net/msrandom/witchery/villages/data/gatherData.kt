@@ -3,17 +3,21 @@
 package net.msrandom.witchery.villages.data
 
 import com.mojang.datafixers.util.Pair
+import net.minecraft.core.Holder
 import net.minecraft.core.RegistrySetBuilder
 import net.minecraft.core.registries.Registries
 import net.minecraft.data.loot.LootTableProvider
 import net.minecraft.data.worldgen.Pools
 import net.minecraft.resources.ResourceKey
+import net.minecraft.world.level.levelgen.structure.BuiltinStructures
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets
 import net.msrandom.witchery.villages.WitcheryVillages
 import net.msrandom.witchery.villages.data.client.VillagesLanguageProvider
 import net.msrandom.witchery.villages.data.client.VillagesModelProvider
+import net.msrandom.witchery.villages.world.VillageBrandingProcessor
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.common.EventBusSubscriber
 import net.neoforged.neoforge.data.event.GatherDataEvent
@@ -25,6 +29,7 @@ fun gatherData(event: GatherDataEvent) {
         RegistrySetBuilder()
             .add(Registries.TEMPLATE_POOL) {
                 val pools = it.lookup(Registries.TEMPLATE_POOL)
+                val structures = it.lookup(Registries.STRUCTURE)
                 val emptyPool = pools.getOrThrow(Pools.EMPTY)
 
                 fun wallPiece(name: String, weight: Int, projection: StructureTemplatePool.Projection = StructureTemplatePool.Projection.RIGID): Pair<StructurePoolElement, Int> = Pair.of(
@@ -32,11 +37,19 @@ fun gatherData(event: GatherDataEvent) {
                     weight,
                 )
 
+                val plainsGatehouse: Pair<StructurePoolElement, Int> = Pair.of(
+                    StructurePoolElement.legacy(
+                        WitcheryVillages.identifier("wall/plains/gatehouse").toString(),
+                        Holder.direct(StructureProcessorList(listOf(VillageBrandingProcessor(structures.getOrThrow(BuiltinStructures.VILLAGE_PLAINS), 256)))),
+                    ).apply(StructureTemplatePool.Projection.RIGID),
+                    1,
+                )
+
                 val plainsStraightWallPieces = listOf(
                     wallPiece("wall/plains/straight/normal", 20),
                     wallPiece("wall/plains/straight/barrel", 5),
                     wallPiece("wall/plains/straight/ladder", 5),
-                    wallPiece("wall/plains/gatehouse", 1),
+                    plainsGatehouse,
                 )
 
                 val desertStraightWallPieces = listOf(
