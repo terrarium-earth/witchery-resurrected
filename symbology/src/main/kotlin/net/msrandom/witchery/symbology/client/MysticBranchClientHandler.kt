@@ -53,7 +53,7 @@ object MysticBranchClientHandler : MysticBranchHandler {
     private var strokeChangeTime = 0L
 
     private var start: Point? = null
-    private var last: Point? = null
+    private var cursor: Point? = null
 
     private lateinit var grid: Array<Array<EnumSet<MysticBranchDirection>>>
 
@@ -75,16 +75,18 @@ object MysticBranchClientHandler : MysticBranchHandler {
     }
 
     private fun setup() {
-        start = Point(
-            null,
-            mutableListOf(),
-            0f,
-            0f,
-            0f,
-            0f,
-            0,
-            Point.Type.Initial,
-        )
+        if (start == null) {
+            start = Point(
+                null,
+                mutableListOf(),
+                0f,
+                0f,
+                0f,
+                0f,
+                0,
+                Point.Type.Initial,
+            )
+        }
     }
 
     private fun updateGrid(stroke: MysticBranchDirection, previous: Point) {
@@ -176,10 +178,27 @@ object MysticBranchClientHandler : MysticBranchHandler {
     }
 
     private fun finalizePoints(effect: SpellSymbol, previous: Point) {
-        if (effect.extraConnection.isPresent) {
-            val direction = effect.extraConnection.get()
+        if (!effect.extraConnection.isPresent) {
+            return
+        }
 
-            val next = Point(
+        val direction = effect.extraConnection.get()
+
+        val next = Point(
+            previous,
+            mutableListOf(),
+            direction.x.toFloat(),
+            direction.y.toFloat(),
+            0f,
+            0f,
+            Util.getMillis(),
+            Point.Type.Automatic,
+        )
+
+        previous.next.add(next)
+
+        next.next.add(
+            Point(
                 previous,
                 mutableListOf(),
                 direction.x.toFloat(),
@@ -189,22 +208,7 @@ object MysticBranchClientHandler : MysticBranchHandler {
                 Util.getMillis(),
                 Point.Type.Automatic,
             )
-
-            previous.next.add(next)
-
-            next.next.add(
-                Point(
-                    previous,
-                    mutableListOf(),
-                    direction.x.toFloat(),
-                    direction.y.toFloat(),
-                    0f,
-                    0f,
-                    Util.getMillis(),
-                    Point.Type.Automatic,
-                )
-            )
-        }
+        )
     }
 
     override fun draw() {
@@ -215,16 +219,14 @@ object MysticBranchClientHandler : MysticBranchHandler {
         val yawDiff = yaw - entity.yHeadRot
         val pitchDiff = pitch - entity.xRot
 
-
-
         if (currentEffect != null || currentStrokes.size > SymbologyConfig.maxBranchStrokes) {
             return
         }
 
         setup()
 
-        if (last == null) {
-            last = Point(
+        if (cursor == null) {
+            cursor = Point(
                 start!!,
                 mutableListOf(),
                 0f,
@@ -235,7 +237,7 @@ object MysticBranchClientHandler : MysticBranchHandler {
                 Point.Type.Drawing,
             )
 
-            start!!.next.add(last!!)
+            start!!.next.add(cursor!!)
         }
 
         val stroke = MysticBranchDirection.byAngle(pitchDiff, yawDiff) ?: return
@@ -252,7 +254,7 @@ object MysticBranchClientHandler : MysticBranchHandler {
 
         currentStrokes.add(stroke)
 
-        val previous = last!!
+        val previous = cursor!!
 
         updateGrid(stroke, previous)
 
@@ -265,7 +267,7 @@ object MysticBranchClientHandler : MysticBranchHandler {
         val effect = SpellSymbol.getEffect(registry, strokes)
 
         if (effect == null) {
-            last = Point(
+            cursor = Point(
                 previous,
                 mutableListOf(),
                 0f,
@@ -276,12 +278,12 @@ object MysticBranchClientHandler : MysticBranchHandler {
                 Point.Type.Drawing,
             )
 
-            previous.next.add(last!!)
+            previous.next.add(cursor!!)
 
             return
         }
 
-        last = null
+        cursor = null
 
         finalizePoints(effect, previous)
 
@@ -311,7 +313,7 @@ object MysticBranchClientHandler : MysticBranchHandler {
 
         gridPosX = -1
         gridPosY = -1
-        last = null
+        cursor = null
         start = null
         currentStrokes.clear()
         currentEffect = null
@@ -340,6 +342,10 @@ object MysticBranchClientHandler : MysticBranchHandler {
     }
 
     fun render(guiGraphics: GuiGraphics, deltaTracker: DeltaTracker) {
+        if (start == null) {
+            return
+        }
+
         val minecraft = Minecraft.getInstance()
         val player = minecraft.player
 
@@ -369,9 +375,9 @@ object MysticBranchClientHandler : MysticBranchHandler {
         val x = yawDiff.coerceAtMost(STROKE_THRESHOLD) / STROKE_THRESHOLD
         val y = pitchDiff.coerceAtMost(STROKE_THRESHOLD) / STROKE_THRESHOLD
 
-        if (last != null) {
-            last!!.x = x * 2
-            last!!.y = y * 2
+        if (cursor != null) {
+            cursor!!.x = x * 2
+            cursor!!.y = y * 2
         }
 
         var totalMovementX = 0f
