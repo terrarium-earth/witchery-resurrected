@@ -161,7 +161,7 @@ class StructureTemplatePoolModifierProvider(
                     Pair.of(
                         StructurePoolElement.legacy(
                             WitcheryVillages.identifier("wall/plains/start").toString(),
-                            Holder.direct(StructureProcessorList(listOf(VillageBrandingProcessor(structures.getOrThrow(BuiltinStructures.VILLAGE_PLAINS), 256)))),
+                            Holder.direct(StructureProcessorList(listOf(VillageBrandingProcessor(structures.getOrThrow(BuiltinStructures.VILLAGE_PLAINS))))),
                         )
                             .apply(StructureTemplatePool.Projection.RIGID),
                         1,
@@ -175,10 +175,7 @@ class StructureTemplatePoolModifierProvider(
                 emptyPool,
                 ImmutableList.of(
                     Pair.of(
-                        StructurePoolElement.legacy(
-                            WitcheryVillages.identifier("wall/desert/start").toString(),
-                            Holder.direct(StructureProcessorList(listOf(VillageBrandingProcessor(structures.getOrThrow(BuiltinStructures.VILLAGE_DESERT), 256)))),
-                        )
+                        StructurePoolElement.legacy(WitcheryVillages.identifier("wall/desert/start").toString())
                             .apply(StructureTemplatePool.Projection.RIGID),
                         1,
                     )

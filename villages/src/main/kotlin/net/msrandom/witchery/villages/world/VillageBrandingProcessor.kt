@@ -1,26 +1,17 @@
 package net.msrandom.witchery.villages.world
 
-import com.mojang.serialization.Codec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Holder
 import net.minecraft.core.HolderSet
-import net.minecraft.core.RegistryCodecs
-import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.Registries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.NbtOps
-import net.minecraft.nbt.Tag
 import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.util.RandomSource
 import net.minecraft.world.item.DyeColor
-import net.minecraft.world.item.ItemStack
-import net.minecraft.world.item.Items
-import net.minecraft.world.item.ShieldItem
-import net.minecraft.world.level.LevelReader
 import net.minecraft.world.level.ServerLevelAccessor
-import net.minecraft.world.level.block.AbstractBannerBlock
 import net.minecraft.world.level.block.BannerBlock
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.WallBannerBlock
@@ -32,12 +23,8 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate
-import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction.commonFields
 
-class VillageBrandingProcessor(
-    val structure: Holder<Structure>,
-    val startSearchDistance: Int,
-) : StructureProcessor() {
+class VillageBrandingProcessor(val structure: Holder<Structure>) : StructureProcessor() {
     companion object {
         private val LIGHT_COLORS = arrayOf(DyeColor.MAGENTA, DyeColor.YELLOW, DyeColor.LIME)
         private val DARK_COLORS = arrayOf(DyeColor.GRAY, DyeColor.LIGHT_GRAY, DyeColor.BLACK)
@@ -88,32 +75,43 @@ class VillageBrandingProcessor(
         private val CODEC = RecordCodecBuilder.mapCodec {
             it.group(
                 Structure.CODEC.fieldOf("structure").forGetter(VillageBrandingProcessor::structure),
-                Codec.intRange(0, 1024).optionalFieldOf("structure_search_distance", 256).forGetter(VillageBrandingProcessor::startSearchDistance),
             ).apply(it, ::VillageBrandingProcessor)
         }
 
         @JvmField
         val TYPE = StructureProcessorType(::CODEC)
 
-        private fun findStart(level: ServerLevel, pos: BlockPos, startSearchDistance: Int, structures: HolderSet<Structure>): BlockPos {
+        private fun findStart(level: ServerLevel, pos: BlockPos, structures: HolderSet<Structure>): BlockPos? {
             val start = level.chunkSource.generator
                 .findNearestMapStructure(
                     level,
                     structures,
                     pos,
-                    startSearchDistance,
+                    0,
                     false,
                 )?.first
 
-            return start ?: pos
+            return start
         }
 
-        private fun random(level: ServerLevel, pos: BlockPos, startSearchDistance: Int, structures: HolderSet<Structure>) =
-            RandomSource.create(findStart(level, pos, startSearchDistance, structures).asLong() xor level.seed)
+        private fun random(level: ServerLevel, pos: BlockPos, structures: HolderSet<Structure>) =
+            RandomSource.create((findStart(level, pos, structures) ?: pos).asLong() xor level.seed)
 
         @JvmStatic
-        fun patternLayers(access: ServerLevelAccessor, pos: BlockPos, startSearchDistance: Int, structures: HolderSet<Structure>): BannerPatternLayers {
-            val random = random(access.level, pos, startSearchDistance, structures)
+        fun optionalPatternLayers(level: ServerLevel, pos: BlockPos, structures: HolderSet<Structure>): BannerPatternLayers? {
+            val start = findStart(level, pos, structures) ?: return null
+            val random = RandomSource.create(start.asLong() xor level.seed)
+
+            return patternLayers(level, random)
+        }
+
+        @JvmStatic
+        fun patternLayers(access: ServerLevelAccessor, pos: BlockPos, structures: HolderSet<Structure>): BannerPatternLayers {
+            return patternLayers(access, random(access.level, pos, structures))
+        }
+
+        @JvmStatic
+        fun patternLayers(access: ServerLevelAccessor, random: RandomSource): BannerPatternLayers {
             val layers = mutableListOf<BannerPatternLayers.Layer>()
 
             fun append(pattern: ResourceKey<BannerPattern>, dark: Boolean = false) {
@@ -162,21 +160,27 @@ class VillageBrandingProcessor(
         processedBlockInfos: List<StructureTemplate.StructureBlockInfo>,
         settings: StructurePlaceSettings,
     ): List<StructureTemplate.StructureBlockInfo> {
-        val patterns = patternLayers(serverLevel, offset, startSearchDistance, HolderSet.direct(structure))
+        val random = random(serverLevel.level, pos, HolderSet.direct(structure))
+        val patterns = patternLayers(serverLevel, random)
+
         val ops = serverLevel.registryAccess().createSerializationContext(NbtOps.INSTANCE)
         val serializedPatterns = BannerPatternLayers.CODEC.encodeStart(ops, patterns).orThrow
 
         return processedBlockInfos.map {
-            val modifiedState = if (it.state.block in BANNER_BLOCKS) {
-                BANNER_BLOCKS[serverLevel.random.nextInt(BANNER_BLOCKS.size)]
-                    .defaultBlockState()
-                    .setValue(BannerBlock.ROTATION, it.state.getValue(BannerBlock.ROTATION))
-            } else if (it.state.block in WALL_BANNER_BLOCKS) {
-                WALL_BANNER_BLOCKS[serverLevel.random.nextInt(BANNER_BLOCKS.size)]
-                    .defaultBlockState()
-                    .setValue(WallBannerBlock.FACING, it.state.getValue(WallBannerBlock.FACING))
-            } else {
-                null
+            val modifiedState = when (it.state.block) {
+                in BANNER_BLOCKS -> {
+                    BANNER_BLOCKS[random.nextInt(BANNER_BLOCKS.size)]
+                        .defaultBlockState()
+                        .setValue(BannerBlock.ROTATION, it.state.getValue(BannerBlock.ROTATION))
+                }
+                in WALL_BANNER_BLOCKS -> {
+                    WALL_BANNER_BLOCKS[random.nextInt(BANNER_BLOCKS.size)]
+                        .defaultBlockState()
+                        .setValue(WallBannerBlock.FACING, it.state.getValue(WallBannerBlock.FACING))
+                }
+                else -> {
+                    null
+                }
             }
 
             if (modifiedState != null) {
@@ -191,53 +195,5 @@ class VillageBrandingProcessor(
                 it
             }
         }
-    }
-
-    override fun processEntity(
-        world: LevelReader,
-        seedPos: BlockPos,
-        rawEntityInfo: StructureTemplate.StructureEntityInfo,
-        entityInfo: StructureTemplate.StructureEntityInfo,
-        placementSettings: StructurePlaceSettings,
-        template: StructureTemplate
-    ): StructureTemplate.StructureEntityInfo {
-        val entityInfo = super.processEntity(world, seedPos, rawEntityInfo, entityInfo, placementSettings, template)
-
-        if (!entityInfo.nbt.contains("HandItems")) {
-            return entityInfo
-        }
-
-        val items = entityInfo.nbt.getList("HandItems", Tag.TAG_COMPOUND.toInt())
-
-        if (items.isEmpty()) {
-            return entityInfo
-        }
-
-        val patterns = patternLayers((world as ServerLevelAccessor), seedPos, startSearchDistance, HolderSet.direct(structure))
-        val shieldId = Items.SHIELD.builtInRegistryHolder().key().location().toString()
-
-        for ((index, item) in items.withIndex()) {
-            item as CompoundTag
-
-            if (item.isEmpty) {
-                continue
-            }
-
-            val itemId = item.getString("id")
-
-            if (itemId != shieldId) {
-                continue
-            }
-
-            val stack = ItemStack.parseOptional(world.registryAccess(), item)
-
-            if (!stack.isEmpty) {
-                stack.set(DataComponents.BANNER_PATTERNS, patterns)
-
-                items[index] = stack.save(world.registryAccess())
-            }
-        }
-
-        return entityInfo
     }
 }

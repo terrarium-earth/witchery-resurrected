@@ -64,14 +64,12 @@ private class RecipePage(val recipes: List<Pair<String, List<CauldronRecipe>>>) 
         mouseX: Int,
         mouseY: Int,
     ) {
-        val initialX = x
-        var x = x
         var y = y
         val minecraft = Minecraft.getInstance()
         val registries = minecraft.level!!.registryAccess()
 
         for ((group, groupedRecipes) in recipes) {
-            x = initialX
+            var x = x
 
             val groupTranslationKey = "brew_recipe_group.${WitcheryBrewing.MOD_ID}.${group}"
             guiGraphics.drawString(minecraft.font, groupTranslationKey.asTranslated.withStyle(ChatFormatting.BOLD), x, y, 0, false)
@@ -125,7 +123,7 @@ private class RecipePage(val recipes: List<Pair<String, List<CauldronRecipe>>>) 
 
                 if (y > 150 && items.size == 1) {
                     y = startY
-                    x += 22+25+12
+                    x += 58
                 }
             }
         }

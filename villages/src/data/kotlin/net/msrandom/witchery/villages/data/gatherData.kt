@@ -40,7 +40,7 @@ fun gatherData(event: GatherDataEvent) {
                 val plainsGatehouse: Pair<StructurePoolElement, Int> = Pair.of(
                     StructurePoolElement.legacy(
                         WitcheryVillages.identifier("wall/plains/gatehouse").toString(),
-                        Holder.direct(StructureProcessorList(listOf(VillageBrandingProcessor(structures.getOrThrow(BuiltinStructures.VILLAGE_PLAINS), 256)))),
+                        Holder.direct(StructureProcessorList(listOf(VillageBrandingProcessor(structures.getOrThrow(BuiltinStructures.VILLAGE_PLAINS))))),
                     ).apply(StructureTemplatePool.Projection.RIGID),
                     1,
                 )

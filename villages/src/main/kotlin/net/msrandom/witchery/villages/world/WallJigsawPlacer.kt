@@ -28,6 +28,8 @@ import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.shapes.BooleanOp
 import net.minecraft.world.phys.shapes.Shapes
 import net.minecraft.world.phys.shapes.VoxelShape
+import net.msrandom.witchery.util.minus
+import net.msrandom.witchery.util.times
 import net.neoforged.neoforge.common.util.TriState
 import org.slf4j.Logger
 import java.util.*
@@ -41,17 +43,19 @@ class WallJigsawPlacer private constructor(
     private val structureTemplateManager: StructureTemplateManager,
     private val pieces: MutableList<in PoolElementStructurePiece>,
     private val random: RandomSource,
+    private val startPos: BlockPos,
+    private var structureBounds: BoundingBox,
 ) {
     private val placing = SequencedPriorityIterator<PieceState>()
     private var usedSpace: VoxelShape = Shapes.empty()
     private var cornersTurned = 0
+    private var boundsComputed = false
 
     private fun tryPlacingChildren(
         startPiece: PoolElementStructurePiece,
         sourcePiece: PoolElementStructurePiece,
         targetDirection: Direction,
         nextTargetDirection: Direction,
-        structureBounds: BoundingBox,
         doExpansionHack: Boolean,
         heightAccessor: LevelHeightAccessor,
         randomState: RandomState,
@@ -93,7 +97,6 @@ class WallJigsawPlacer private constructor(
                 sourcePiece.groundLevelDelta,
                 sourcePiece.boundingBox,
                 nextTargetDirection,
-                structureBounds,
                 doExpansionHack,
                 sourceProjection,
                 heightAccessor,
@@ -102,6 +105,11 @@ class WallJigsawPlacer private constructor(
             )
 
             if (success == TriState.TRUE) {
+                if (!boundsComputed) {
+                    structureBounds.encapsulate(sourcePiece.boundingBox.inflatedBy(-6))
+                    boundsComputed = true
+                }
+
                 break
             }
 
@@ -132,7 +140,6 @@ class WallJigsawPlacer private constructor(
         sourceGroundLevelDelta: Int,
         sourceBB: BoundingBox,
         nextTargetDirection: Direction,
-        structureBounds: BoundingBox,
         doExpansionHack: Boolean,
         sourceProjection: StructureTemplatePool.Projection,
         heightAccessor: LevelHeightAccessor,
@@ -324,12 +331,6 @@ class WallJigsawPlacer private constructor(
                         val newSize = max(expandTo + 1, targetBB.maxY() - targetBB.minY())
                         targetBB.encapsulate(BlockPos(targetBB.minX(), targetBB.minY() + newSize, targetBB.minZ()))
                     }
-
-                    val collisionShape = Shapes.create(AABB.of(targetBB).deflate(0.25))
-
-/*                    if (Shapes.joinIsNotEmpty(usedSpace, collisionShape, BooleanOp.AND)) {
-                        continue
-                    }*/
 
                     usedSpace = Shapes.joinUnoptimized(
                         usedSpace,
@@ -534,9 +535,9 @@ class WallJigsawPlacer private constructor(
 
             val initialTargetDirection = Rotation.CLOCKWISE_90.rotate(direction)
 
-            val placer = WallJigsawPlacer(pools, chunkGenerator, structureTemplateManager, pieces, random)
-
             val structureBounds = BoundingBox(minX, 0, minZ, maxX, 0, maxZ)
+
+            val placer = WallJigsawPlacer(pools, chunkGenerator, structureTemplateManager, pieces, random, startPos, structureBounds)
 
             placer.tryPlaceFromSource(
                 sourceJigsawBlock,
@@ -547,7 +548,6 @@ class WallJigsawPlacer private constructor(
                 1,
                 BoundingBox(startPos.relative(direction.opposite)),
                 initialTargetDirection,
-                structureBounds,
                 doExpansionHack,
                 StructureTemplatePool.Projection.TERRAIN_MATCHING,
                 heightAccessor,
@@ -563,7 +563,6 @@ class WallJigsawPlacer private constructor(
                     state.targetPiece,
                     state.targetDirection,
                     state.nextTargetDirection,
-                    structureBounds,
                     doExpansionHack,
                     heightAccessor,
                     randomState,

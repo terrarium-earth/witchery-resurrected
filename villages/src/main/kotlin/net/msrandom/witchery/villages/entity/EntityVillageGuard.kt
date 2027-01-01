@@ -3,7 +3,9 @@ package net.msrandom.witchery.villages.entity
 import net.msrandom.witchery.villages.WitcheryVillages
 import net.minecraft.core.BlockPos
 import net.minecraft.core.SectionPos
+import net.minecraft.core.component.DataComponents
 import net.minecraft.core.particles.ParticleTypes
+import net.minecraft.core.registries.Registries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
@@ -11,6 +13,7 @@ import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.tags.DamageTypeTags
+import net.minecraft.tags.StructureTags
 import net.minecraft.world.DifficultyInstance
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.damagesource.DamageSource
@@ -34,7 +37,9 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.phys.Vec3
 import net.msrandom.witchery.util.getValue
+import net.msrandom.witchery.villages.world.VillageBrandingProcessor
 import net.neoforged.neoforge.common.CommonHooks
+import kotlin.jvm.optionals.getOrNull
 import kotlin.streams.asSequence
 
 // TODO (release) idk what the max possible reputation is
@@ -280,7 +285,18 @@ class EntityVillageGuard(type: EntityType<out EntityVillageGuard>, world: Level)
         }
 
         setItemInHand(InteractionHand.MAIN_HAND, ItemStack(Items.CROSSBOW))
-        setItemInHand(InteractionHand.OFF_HAND, ItemStack(Items.SHIELD))
+
+        setItemInHand(InteractionHand.OFF_HAND, ItemStack(Items.SHIELD).apply {
+            val structures = registryAccess().lookupOrThrow(Registries.STRUCTURE)[StructureTags.VILLAGE].getOrNull()
+
+            if (structures != null) {
+                val pattern = VillageBrandingProcessor.optionalPatternLayers(level() as ServerLevel, blockPosition(), structures)
+
+                if (pattern != null) {
+                    set(DataComponents.BANNER_PATTERNS, pattern)
+                }
+            }
+        })
 
         setItemSlot(EquipmentSlot.FEET, ItemStack(Items.LEATHER_BOOTS))
         setItemSlot(EquipmentSlot.LEGS, ItemStack(Items.LEATHER_LEGGINGS))

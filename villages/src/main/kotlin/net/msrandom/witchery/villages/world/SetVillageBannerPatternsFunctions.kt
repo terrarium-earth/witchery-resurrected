@@ -1,6 +1,5 @@
 package net.msrandom.witchery.villages.world
 
-import com.mojang.serialization.Codec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderSet
@@ -17,7 +16,6 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition
 
 class SetVillageBannerPatternsFunctions(
     predicates: MutableList<LootItemCondition>,
-    val structureSearchDistance: Int,
     val structures: HolderSet<Structure>,
 ) : LootItemConditionalFunction(predicates) {
     override fun getType() = TYPE
@@ -27,7 +25,7 @@ class SetVillageBannerPatternsFunctions(
         context: LootContext
     ): ItemStack {
         val pos = BlockPos.containing(context.getParam(LootContextParams.ORIGIN))
-        val patterns = VillageBrandingProcessor.patternLayers(context.level, pos, structureSearchDistance, structures)
+        val patterns = VillageBrandingProcessor.patternLayers(context.level, pos, structures)
 
         return stack.copy().apply {
             set(DataComponents.BANNER_PATTERNS, patterns)
@@ -36,10 +34,7 @@ class SetVillageBannerPatternsFunctions(
 
     companion object {
         private val CODEC = RecordCodecBuilder.mapCodec {
-            commonFields(it).and(it.group(
-                Codec.intRange(0, 1024).optionalFieldOf("structure_search_distance", 256).forGetter(SetVillageBannerPatternsFunctions::structureSearchDistance),
-                RegistryCodecs.homogeneousList(Registries.STRUCTURE).fieldOf("structure").forGetter(SetVillageBannerPatternsFunctions::structures)
-            )).apply(it, ::SetVillageBannerPatternsFunctions)
+            commonFields(it).and(RegistryCodecs.homogeneousList(Registries.STRUCTURE).fieldOf("structure").forGetter(SetVillageBannerPatternsFunctions::structures)).apply(it, ::SetVillageBannerPatternsFunctions)
         }
 
         @JvmField
