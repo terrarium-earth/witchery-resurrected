@@ -85,6 +85,9 @@ fun LanguageProvider.addWitcheryTranslations(modContainer: ModContainer) {
     lang(WitcheryBlocks.CANDELABRA_7, "Candelabra")
     lang(WitcheryBlocks.CANDELABRA_9, "Candelabra")
 
+    lang("rite.witchery.enchanted_golden_apple_infusion", "Rite of Infusion")
+    lang("rite.witchery.enchanted_golden_apple_infusion.info", "Infuse a golden apple with additional healing magic.")
+
     lang(WitcheryBlocks.CHALICE)
     lang(WitcheryBlocks.FULL_CHALICE)
     lang(WitcheryIngredientItems.BONE_NEEDLE)
