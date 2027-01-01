@@ -93,7 +93,7 @@ class WolfInventoryScreen(menu: WolfInventoryMenu, playerInventory: Inventory, t
         this.yMouse = mouseY.toFloat()
 
         repeat(4) {
-            guiGraphics.blitSprite(DISABLED_SLOT_LOCATION_SPRITE, 265, 141 + 18 * it, 18, 20)
+            guiGraphics.blitSprite(DISABLED_SLOT_LOCATION_SPRITE, leftPos + 7, topPos + 7 + 18 * it, 18, 20)
         }
     }
 
