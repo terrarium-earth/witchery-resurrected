@@ -1,6 +1,6 @@
 {
   "vertex": "minecraft:position_tex",
-  "fragment": "witchery:creature_sacrifice",
+  "fragment": "witchery_base:creature_sacrifice",
   "samplers": [
     {
       "name": "Sampler0"

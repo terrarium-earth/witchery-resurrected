@@ -1,6 +1,6 @@
 {
   "parent": "item/handheld",
   "textures": {
-    "layer0": "witchery:item/lava_diviner"
+    "layer0": "witchery_base:item/lava_diviner"
   }
 }

@@ -1,14 +1,14 @@
 {
   "requirements": [
     {
-      "type": "witchery:night"
+      "type": "witchery_base:night"
     }
   ],
   "sacrifices": {
     "items": [
       {
         "ingredient": {
-          "item": "witchery:attuned_stone"
+          "item": "witchery_base:attuned_stone"
         }
       },
       {
@@ -23,7 +23,7 @@
       },
       {
         "ingredient": {
-          "item": "witchery:wood_ash"
+          "item": "witchery_base:wood_ash"
         }
       },
       {
@@ -33,7 +33,7 @@
       },
       {
         "ingredient": {
-          "item": "witchery:spectral_dust"
+          "item": "witchery_base:spectral_dust"
         }
       }
     ],
@@ -41,19 +41,19 @@
   },
   "circles": [
     {
-      "glyph": "witchery:ritual_circle_glyph",
+      "glyph": "witchery_base:ritual_circle_glyph",
       "size": 1
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:sky_broom_infusion",
-    "next": "witchery:blight_curse"
+    "previous": "witchery_base:sky_broom_infusion",
+    "next": "witchery_base:blight_curse"
   },
   "result": {
-    "type": "witchery:item_summoning",
+    "type": "witchery_base:item_summoning",
     "stack": {
       "id": "witchery_dreams:necromantic_stone"
     }
   },
-  "group": "witchery:curse"
+  "group": "witchery_base:curse"
 }

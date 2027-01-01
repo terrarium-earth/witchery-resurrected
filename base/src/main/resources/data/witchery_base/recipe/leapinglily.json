@@ -14,7 +14,7 @@
       }
     },
     "b": {
-      "item": "witchery:breath_of_the_goddess"
+      "item": "witchery_base:breath_of_the_goddess"
     },
     "#": {
       "item": "lily_pad"
@@ -24,7 +24,7 @@
     }
   },
   "result": {
-    "id": "witchery:leaping_lily",
+    "id": "witchery_base:leaping_lily",
     "count": 5
   }
 }

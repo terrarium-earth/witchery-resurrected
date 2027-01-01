@@ -8,7 +8,7 @@
       },
       {
         "ingredient": {
-          "item": "witchery:wood_ash"
+          "item": "witchery_base:wood_ash"
         }
       },
       {
@@ -18,30 +18,30 @@
       },
       {
         "ingredient": {
-          "item": "witchery:charged_attuned_stone"
+          "item": "witchery_base:charged_attuned_stone"
         },
         "returns": {
-          "type": "witchery:copy_data",
-          "item": "witchery:attuned_stone"
+          "type": "witchery_base:copy_data",
+          "item": "witchery_base:attuned_stone"
         }
       }
     ]
   },
   "circles": [
     {
-      "glyph": "witchery:infernal_circle_glyph",
+      "glyph": "witchery_base:infernal_circle_glyph",
       "size": 1
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:broiling",
-    "next": "witchery:oak_forestation"
+    "previous": "witchery_base:broiling",
+    "next": "witchery_base:oak_forestation"
   },
   "name_type": "by_path",
   "name_path": "broiling",
   "result": {
-    "type": "witchery:broiling",
+    "type": "witchery_base:broiling",
     "burn_chance": 0.16
   },
-  "group": "witchery:nature"
+  "group": "witchery_base:nature"
 }

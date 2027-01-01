@@ -9,35 +9,35 @@
       },
       {
         "ingredient": {
-          "item": "witchery:frozen_heart"
+          "item": "witchery_base:frozen_heart"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:charged_attuned_stone"
+          "item": "witchery_base:charged_attuned_stone"
         },
         "returns": {
-          "type": "witchery:copy_data",
-          "item": "witchery:attuned_stone"
+          "type": "witchery_base:copy_data",
+          "item": "witchery_base:attuned_stone"
         }
       }
     ]
   },
   "circles": [
     {
-      "glyph": "witchery:ritual_circle_glyph",
+      "glyph": "witchery_base:ritual_circle_glyph",
       "size": 1
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:portable_protection",
-    "next": "witchery:earth_wrath"
+    "previous": "witchery_base:portable_protection",
+    "next": "witchery_base:earth_wrath"
   },
   "result": {
-    "type": "witchery:spherical_expansion",
+    "type": "witchery_base:spherical_expansion",
     "block": {
       "Name": "minecraft:packed_ice"
     }
   },
-  "group": "witchery:protection"
+  "group": "witchery_base:protection"
 }

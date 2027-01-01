@@ -1,7 +1,7 @@
 {
-  "type": "witchery:entity_type",
+  "type": "witchery_base:entity_type",
   "entity_type": "witchery_dreams:sleeping_body",
   "traits": [
-    "witchery:treefyd_ignore"
+    "witchery_base:treefyd_ignore"
   ]
 }

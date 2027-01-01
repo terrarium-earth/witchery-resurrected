@@ -7,13 +7,13 @@
   ],
   "key": {
     "p": {
-      "item": "witchery:odor_of_purity"
+      "item": "witchery_base:odor_of_purity"
     },
     "#": {
       "item": "minecraft:cod"
     },
     "w": {
-      "item": "witchery:whiff_of_magic"
+      "item": "witchery_base:whiff_of_magic"
     },
     "i": {
       "item": "minecraft:iron_ingot"
@@ -23,6 +23,6 @@
     }
   },
   "result": {
-    "id": "witchery:polynesia_charm"
+    "id": "witchery_base:polynesia_charm"
   }
 }

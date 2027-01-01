@@ -7,7 +7,7 @@
   ],
   "key": {
     "a": {
-      "item": "witchery:whiff_of_magic"
+      "item": "witchery_base:whiff_of_magic"
     },
     "b": {
       "item": "minecraft:diamond"
@@ -17,6 +17,6 @@
     }
   },
   "result": {
-    "id": "witchery:attuned_stone"
+    "id": "witchery_base:attuned_stone"
   }
 }

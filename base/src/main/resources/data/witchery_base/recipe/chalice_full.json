@@ -6,13 +6,13 @@
   ],
   "key": {
     "a": {
-      "item": "witchery:chalice"
+      "item": "witchery_base:chalice"
     },
     "b": {
-      "item": "witchery:redstone_soup"
+      "item": "witchery_base:redstone_soup"
     }
   },
   "result": {
-    "id": "witchery:full_chalice"
+    "id": "witchery_base:full_chalice"
   }
 }

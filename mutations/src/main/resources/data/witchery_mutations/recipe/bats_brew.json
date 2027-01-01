@@ -1,12 +1,12 @@
 {
-  "type": "witchery:kettle",
+  "type": "witchery_base:kettle",
   "hat_bonus": 1,
   "ingredients": [
     {
       "item": "witchery_mutations:concentrated_bat_ball"
     },
     {
-      "item": "witchery:wool_of_bat"
+      "item": "witchery_base:wool_of_bat"
     },
     {
       "item": "minecraft:apple"

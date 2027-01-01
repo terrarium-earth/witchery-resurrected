@@ -81,7 +81,7 @@
         {
           "type": "item",
           "entryName": "wool_of_bat",
-          "name": "witchery:wool_of_bat",
+          "name": "witchery_base:wool_of_bat",
           "functions": [
             {
               "function": "set_count",
@@ -95,7 +95,7 @@
         },
         {
           "type": "item",
-          "name": "witchery:tongue_of_dog",
+          "name": "witchery_base:tongue_of_dog",
           "functions": [
             {
               "function": "set_count",
@@ -110,7 +110,7 @@
         {
           "type": "item",
           "entryName": "rowan_berries",
-          "name": "witchery:rowan_berries",
+          "name": "witchery_base:rowan_berries",
           "functions": [
             {
               "function": "set_count",
@@ -125,13 +125,13 @@
         {
           "type": "item",
           "entryName": "spectral_dust",
-          "name": "witchery:spectral_dust",
+          "name": "witchery_base:spectral_dust",
           "weight": 3
         },
         {
           "type": "item",
           "entryName": "mutandis",
-          "name": "witchery:mutandis",
+          "name": "witchery_base:mutandis",
           "functions": [
             {
               "function": "set_count",
@@ -178,17 +178,17 @@
         },
         {
           "type": "item",
-          "name": "witchery:water_diviner"
+          "name": "witchery_base:water_diviner"
         },
         {
           "type": "item",
           "entryName": "voodoo",
-          "name": "witchery:voodoo_poppet"
+          "name": "witchery_base:voodoo_poppet"
         },
         {
           "type": "item",
           "entryName": "fire_protection",
-          "name": "witchery:fire_protection_poppet"
+          "name": "witchery_base:fire_protection_poppet"
         }
       ]
     }

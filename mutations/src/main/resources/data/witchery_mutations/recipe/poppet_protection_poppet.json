@@ -7,10 +7,10 @@
   ],
   "key": {
     "#": {
-      "item": "witchery:voodoo_protection_poppet"
+      "item": "witchery_base:voodoo_protection_poppet"
     },
     "e": {
-      "item": "witchery:ender_dew"
+      "item": "witchery_base:ender_dew"
     },
     "f": {
       "item": "witchery_mutations:eye_of_newt"
@@ -19,10 +19,10 @@
       "item": "minecraft:gold_nugget"
     },
     "l": {
-      "item": "witchery:drop_of_luck"
+      "item": "witchery_base:drop_of_luck"
     }
   },
   "result": {
-    "id": "witchery:poppet_protection_poppet"
+    "id": "witchery_base:poppet_protection_poppet"
   }
 }

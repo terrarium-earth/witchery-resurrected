@@ -46,13 +46,13 @@
   },
   "circles": [
     {
-      "glyph": "witchery:otherwhere_circle_glyph",
+      "glyph": "witchery_base:otherwhere_circle_glyph",
       "size": 3
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:ore_transposition",
-    "next": "witchery:sanctity"
+    "previous": "witchery_base:ore_transposition",
+    "next": "witchery_base:sanctity"
   },
   "result": {
     "type": "witchery_covens:beastial_call",
@@ -66,5 +66,5 @@
       "minecraft:ocelot"
     ]
   },
-  "group": "witchery:transposition"
+  "group": "witchery_base:transposition"
 }

@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "witchery:item/mutandis_extremis"
+    "layer0": "witchery_base:item/mutandis_extremis"
   }
 }

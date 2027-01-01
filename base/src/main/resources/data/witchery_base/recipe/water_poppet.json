@@ -7,16 +7,16 @@
   ],
   "key": {
     "a": {
-      "item": "witchery:water_artichoke_globe"
+      "item": "witchery_base:water_artichoke_globe"
     },
     "b": {
       "item": "minecraft:ink_sac"
     },
     "#": {
-      "item": "witchery:poppet"
+      "item": "witchery_base:poppet"
     }
   },
   "result": {
-    "id": "witchery:water_protection_poppet"
+    "id": "witchery_base:water_protection_poppet"
   }
 }

@@ -1,7 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "witchery:item/bucket_brew_overlay",
-    "layer1": "witchery:item/bucket_brew"
+    "layer0": "witchery_base:item/bucket_brew_overlay",
+    "layer1": "witchery_base:item/bucket_brew"
   }
 }

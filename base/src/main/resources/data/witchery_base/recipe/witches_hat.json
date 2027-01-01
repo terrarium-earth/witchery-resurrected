@@ -10,11 +10,11 @@
       "item": "minecraft:glowstone_dust"
     },
     "l": {
-      "item": "witchery:impregnated_leather"
+      "item": "witchery_base:impregnated_leather"
     }
   },
   "result": {
-    "id": "witchery:witches_hat"
+    "id": "witchery_base:witches_hat"
   },
   "neoforge:conditions": [
     {

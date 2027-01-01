@@ -7,16 +7,16 @@
   ],
   "key": {
     "a": {
-      "item": "witchery:ember_moss"
+      "item": "witchery_base:ember_moss"
     },
     "b": {
-      "item": "witchery:wool_of_bat"
+      "item": "witchery_base:wool_of_bat"
     },
     "#": {
-      "item": "witchery:poppet"
+      "item": "witchery_base:poppet"
     }
   },
   "result": {
-    "id": "witchery:fire_protection_poppet"
+    "id": "witchery_base:fire_protection_poppet"
   }
 }

@@ -1,6 +1,6 @@
 {
   "textures": {
-    "1": "witchery:item/deaths_hand"
+    "1": "witchery_base:item/deaths_hand"
   },
   "elements": [
     {

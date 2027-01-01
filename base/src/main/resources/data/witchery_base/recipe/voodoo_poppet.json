@@ -7,22 +7,22 @@
   ],
   "key": {
     "a": {
-      "item": "witchery:belladonna_flower"
+      "item": "witchery_base:belladonna_flower"
     },
     "b": {
-      "item": "witchery:mandrake_root"
+      "item": "witchery_base:mandrake_root"
     },
     "#": {
-      "item": "witchery:poppet"
+      "item": "witchery_base:poppet"
     },
     "c": {
-      "item": "witchery:exhale_of_the_horned_one"
+      "item": "witchery_base:exhale_of_the_horned_one"
     },
     "d": {
       "item": "minecraft:fermented_spider_eye"
     }
   },
   "result": {
-    "id": "witchery:voodoo_poppet"
+    "id": "witchery_base:voodoo_poppet"
   }
 }

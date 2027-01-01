@@ -1,8 +1,8 @@
 {
     "texture_size": [32, 32],
     "textures": {
-        "0": "witchery:block/hanging_kettle",
-        "particle": "witchery:block/hanging_kettle"
+        "0": "witchery_base:block/hanging_kettle",
+        "particle": "witchery_base:block/hanging_kettle"
     },
     "elements": [
         {

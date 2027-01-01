@@ -7,17 +7,17 @@
   ],
   "key": {
     "d": {
-      "item": "witchery:diamond_vapor"
+      "item": "witchery_base:diamond_vapor"
     },
     "l": {
       "item": "minecraft:leather"
     },
     "m": {
-      "item": "witchery:whiff_of_magic"
+      "item": "witchery_base:whiff_of_magic"
     }
   },
   "result": {
-    "id": "witchery:impregnated_leather",
+    "id": "witchery_base:impregnated_leather",
     "count": 4
   }
 }

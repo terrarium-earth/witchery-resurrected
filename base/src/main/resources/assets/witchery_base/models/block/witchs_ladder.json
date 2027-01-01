@@ -1,6 +1,6 @@
 {
   "parent": "block/cross",
   "textures": {
-    "cross": "witchery:block/witchs_ladder/witchs_ladder_hanging"
+    "cross": "witchery_base:block/witchs_ladder/witchs_ladder_hanging"
   }
 }

@@ -10,7 +10,7 @@ plugins {
 
 cloche {
     metadata {
-        modId = "witchery"
+        modId = "witchery_base"
         name = "Witchery: Resurrected"
 
         description = """
@@ -41,7 +41,6 @@ cloche {
                                     }
 
                                     element("enumExtensions", TomlLiteral("META-INF/enumextensions.json"))
-                                    element("featureFlags", TomlLiteral("META-INF/featureflags.json"))
                                 }
 
                                 element(key, TomlArray(modifiedMod))
@@ -52,8 +51,8 @@ cloche {
             }
 
             mixins.from("src/main/kotlinutils.mixins.json")
-            mixins.from("src/main/witchery.mixins.json")
-            mixins.from("src/main/witchery-client.mixins.json")
+            mixins.from("src/main/witchery-base.mixins.json")
+            mixins.from("src/main/witchery-base-client.mixins.json")
 
             data {
                 dependencies {

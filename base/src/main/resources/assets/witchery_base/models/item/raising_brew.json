@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "witchery:item/raising_brew"
+    "layer0": "witchery_base:item/raising_brew"
   }
 }

@@ -6,13 +6,13 @@
   ],
   "key": {
     "b": {
-      "item": "witchery:fume_funnel"
+      "item": "witchery_base:fume_funnel"
     },
     "f": {
-      "item": "witchery:fume_filter"
+      "item": "witchery_base:fume_filter"
     }
   },
   "result": {
-    "id": "witchery:filtered_fume_funnel"
+    "id": "witchery_base:filtered_fume_funnel"
   }
 }

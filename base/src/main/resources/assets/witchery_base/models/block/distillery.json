@@ -1,15 +1,15 @@
 {
 	"parent": "minecraft:block/block",
 	"textures": {
-		"front": "witchery:block/distillery_front",
-		"particle": "witchery:block/distillery_side",
-		"side": "witchery:block/distillery_side",
-		"top": "witchery:block/distillery_top",
-		"top_alt": "witchery:block/distillery_top_alt",
-		"bottom": "witchery:block/distillery_bottom",
+		"front": "witchery_base:block/distillery_front",
+		"particle": "witchery_base:block/distillery_side",
+		"side": "witchery_base:block/distillery_side",
+		"top": "witchery_base:block/distillery_top",
+		"top_alt": "witchery_base:block/distillery_top_alt",
+		"bottom": "witchery_base:block/distillery_bottom",
 		"log": "block/oak_log",
-		"middle_tube": "witchery:block/distillery_middle_tube_empty",
-		"side_tube": "witchery:block/distillery_side_tube_empty"
+		"middle_tube": "witchery_base:block/distillery_middle_tube_empty",
+		"side_tube": "witchery_base:block/distillery_side_tube_empty"
 	},
 	"elements": [
 		{

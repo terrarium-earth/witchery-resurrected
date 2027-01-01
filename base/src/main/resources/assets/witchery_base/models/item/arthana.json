@@ -1,6 +1,6 @@
 {
   "parent": "item/handheld",
   "textures": {
-    "layer0": "witchery:item/arthana"
+    "layer0": "witchery_base:item/arthana"
   }
 }

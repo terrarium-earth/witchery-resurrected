@@ -16,13 +16,13 @@
       "item": "minecraft:feather"
     },
     "c": {
-      "item": "witchery:belladonna_flower"
+      "item": "witchery_base:belladonna_flower"
     },
     "d": {
-      "item": "witchery:whiff_of_magic"
+      "item": "witchery_base:whiff_of_magic"
     }
   },
   "result": {
-    "id": "witchery:circle_magic_book"
+    "id": "witchery_base:circle_magic_book"
   }
 }

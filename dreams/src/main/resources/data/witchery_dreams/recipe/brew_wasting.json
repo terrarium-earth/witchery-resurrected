@@ -1,5 +1,5 @@
 {
-  "type": "witchery:kettle",
+  "type": "witchery_base:kettle",
   "hat_bonus": 1,
   "ingredients": [
     {
@@ -9,10 +9,10 @@
       "item": "minecraft:rotten_flesh"
     },
     {
-      "item": "witchery:belladonna_flower"
+      "item": "witchery_base:belladonna_flower"
     },
     {
-      "item": "witchery:ember_moss"
+      "item": "witchery_base:ember_moss"
     },
     {
       "item": "minecraft:poisonous_potato"

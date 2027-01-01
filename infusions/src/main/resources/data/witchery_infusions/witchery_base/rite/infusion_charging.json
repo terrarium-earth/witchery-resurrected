@@ -15,20 +15,20 @@
   },
   "circles": [
     {
-      "glyph": "witchery:ritual_circle_glyph",
+      "glyph": "witchery_base:ritual_circle_glyph",
       "size": 1
     },
     {
-      "glyph": "witchery:ritual_circle_glyph",
+      "glyph": "witchery_base:ritual_circle_glyph",
       "size": 2
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:attuned_stone_charging",
-    "next": "witchery:glyphic_transformation"
+    "previous": "witchery_base:attuned_stone_charging",
+    "next": "witchery_base:glyphic_transformation"
   },
   "result": {
     "type": "witchery_infusions:infusion_charging"
   },
-  "group": "witchery:setup"
+  "group": "witchery_base:setup"
 }

@@ -5,6 +5,6 @@
     "bottom": "block/dirt",
     "top": "block/grass_top",
     "side": "block/grass_side",
-    "overlay": "witchery:block/grass_side"
+    "overlay": "witchery_base:block/grass_side"
   }
 }

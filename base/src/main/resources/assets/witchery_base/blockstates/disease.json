@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "witchery:block/disease"
+      "model": "witchery_base:block/disease"
     }
   }
 }

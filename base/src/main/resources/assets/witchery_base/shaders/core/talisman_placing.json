@@ -1,6 +1,6 @@
 {
   "vertex": "rendertype_translucent",
-  "fragment": "witchery:talisman_placing",
+  "fragment": "witchery_base:talisman_placing",
   "samplers": [
     {
       "name": "Sampler0"

@@ -1,9 +1,9 @@
 {
-  "type": "witchery:kettle",
+  "type": "witchery_base:kettle",
   "power_required": 4000,
   "ingredients": [
     {
-      "item": "witchery:redstone_soup"
+      "item": "witchery_base:redstone_soup"
     },
     {
       "type": "neoforge:components",
@@ -19,13 +19,13 @@
       "item": "minecraft:ender_eye"
     },
     {
-      "item": "witchery:drop_of_luck"
+      "item": "witchery_base:drop_of_luck"
     },
     {
-      "item": "witchery:wool_of_bat"
+      "item": "witchery_base:wool_of_bat"
     }
   ],
-  "heat_sources": "#witchery:heat_sources/high",
+  "heat_sources": "#witchery_base:heat_sources/high",
   "result": {
     "id": "witchery_infusions:spirit_of_the_otherwhere",
     "count": 2

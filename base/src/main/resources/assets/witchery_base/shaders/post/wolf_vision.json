@@ -4,7 +4,7 @@
   ],
   "passes": [
     {
-      "name": "witchery:wolf_vision",
+      "name": "witchery_base:wolf_vision",
       "intarget": "minecraft:main",
       "outtarget": "main",
       "uniforms": [

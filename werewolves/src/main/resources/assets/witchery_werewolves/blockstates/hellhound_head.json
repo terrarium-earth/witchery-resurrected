@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "witchery:block/hellhound_head"
+      "model": "witchery_base:block/hellhound_head"
     }
   }
 }

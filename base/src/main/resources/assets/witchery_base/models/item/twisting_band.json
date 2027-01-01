@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "witchery:item/twisting_band"
+    "layer0": "witchery_base:item/twisting_band"
   }
 }

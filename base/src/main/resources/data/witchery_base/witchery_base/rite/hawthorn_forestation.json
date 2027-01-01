@@ -3,29 +3,29 @@
     "items": [
       {
         "ingredient": {
-          "item": "witchery:hawthorn_sapling"
+          "item": "witchery_base:hawthorn_sapling"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:wicker_bundle"
+          "item": "witchery_base:wicker_bundle"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:brew_of_sprouting"
+          "item": "witchery_base:brew_of_sprouting"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:ent_twig"
+          "item": "witchery_base:ent_twig"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:bound_waystone"
+          "item": "witchery_base:bound_waystone"
         },
-        "action": "witchery:set_location",
+        "action": "witchery_base:set_location",
         "optional": true
       }
     ],
@@ -33,22 +33,22 @@
   },
   "circles": [
     {
-      "glyph": "witchery:ritual_circle_glyph",
+      "glyph": "witchery_base:ritual_circle_glyph",
       "size": 2
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:rowan_forestation",
-    "next": "witchery:banishing"
+    "previous": "witchery_base:rowan_forestation",
+    "next": "witchery_base:banishing"
   },
   "hidden": true,
   "name_type": "by_path",
   "name_path": "forestation",
   "result": {
-    "type": "witchery:forestation",
+    "type": "witchery_base:forestation",
     "state": {
-    "Name": "witchery:hawthorn_sapling"
+    "Name": "witchery_base:hawthorn_sapling"
   }
   },
-  "group": "witchery:nature"
+  "group": "witchery_base:nature"
 }

@@ -1,7 +1,7 @@
 {
-  "type": "witchery:impregnated_leather_repair",
+  "type": "witchery_base:impregnated_leather_repair",
   "ingredient": {
-    "item": "witchery:icy_slippers"
+    "item": "witchery_base:icy_slippers"
   },
   "required": 3
 }

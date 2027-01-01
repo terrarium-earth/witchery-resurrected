@@ -7,20 +7,20 @@
   ],
   "key": {
     "#": {
-      "item": "witchery:frozen_heart"
+      "item": "witchery_base:frozen_heart"
     },
     "d": {
-      "item": "witchery:diamond_vapor"
+      "item": "witchery_base:diamond_vapor"
     },
     "l": {
-      "item": "witchery:impregnated_leather"
+      "item": "witchery_base:impregnated_leather"
     },
     "o": {
-      "item": "witchery:odor_of_purity"
+      "item": "witchery_base:odor_of_purity"
     }
   },
   "result": {
-    "id": "witchery:icy_slippers"
+    "id": "witchery_base:icy_slippers"
   },
   "neoforge:conditions": [
     {

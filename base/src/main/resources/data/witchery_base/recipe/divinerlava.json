@@ -10,10 +10,10 @@
       "item": "minecraft:blaze_rod"
     },
     "x": {
-      "item": "witchery:water_diviner"
+      "item": "witchery_base:water_diviner"
     }
   },
   "result": {
-    "id": "witchery:lava_diviner"
+    "id": "witchery_base:lava_diviner"
   }
 }

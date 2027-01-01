@@ -7,14 +7,14 @@
   ],
   "key": {
     "#": {
-      "item": "witchery:creeper_heart"
+      "item": "witchery_base:creeper_heart"
     },
     "l": {
-      "item": "witchery:impregnated_leather"
+      "item": "witchery_base:impregnated_leather"
     }
   },
   "result": {
-    "id": "witchery:witches_robes"
+    "id": "witchery_base:witches_robes"
   },
   "neoforge:conditions": [
     {

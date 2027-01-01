@@ -8,10 +8,10 @@
       "item": "minecraft:glass_bottle"
     },
     "b": {
-      "item": "witchery:bone_needle"
+      "item": "witchery_base:bone_needle"
     }
   },
   "result": {
-    "id": "witchery:taglock_kit"
+    "id": "witchery_base:taglock_kit"
   }
 }

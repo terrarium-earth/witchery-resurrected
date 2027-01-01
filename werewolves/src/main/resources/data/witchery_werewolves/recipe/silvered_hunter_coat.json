@@ -7,7 +7,7 @@
   ],
   "key": {
     "#": {
-      "item": "witchery:hunter_coat"
+      "item": "witchery_base:hunter_coat"
     },
     "s": {
       "item": "minecraft:string"
@@ -17,7 +17,7 @@
     },
     "d": [
       {
-        "tag": "witchery:silver_deposit"
+        "tag": "witchery_base:silver_deposit"
       },
       {
         "item": "witchery_werewolves:silver_deposits"

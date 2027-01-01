@@ -1,6 +1,6 @@
 {
   "vertex": "sobel",
-  "fragment": "witchery:wolf_vision",
+  "fragment": "witchery_base:wolf_vision",
   "samplers": [
     {
       "name": "DiffuseSampler"

@@ -8,55 +8,55 @@
       },
       {
         "ingredient": {
-          "item": "witchery:hint_of_rebirth"
+          "item": "witchery_base:hint_of_rebirth"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:diamond_vapor"
+          "item": "witchery_base:diamond_vapor"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:quicklime"
+          "item": "witchery_base:quicklime"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:gypsum"
+          "item": "witchery_base:gypsum"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:mutandis_extremis"
+          "item": "witchery_base:mutandis_extremis"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:charged_attuned_stone"
+          "item": "witchery_base:charged_attuned_stone"
         },
         "returns": {
-          "type": "witchery:copy_data",
-          "item": "witchery:attuned_stone"
+          "type": "witchery_base:copy_data",
+          "item": "witchery_base:attuned_stone"
         }
       }
     ]
   },
   "circles": [
     {
-      "glyph": "witchery:ritual_circle_glyph",
+      "glyph": "witchery_base:ritual_circle_glyph",
       "size": 1
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:fertility",
-    "next": "witchery:natures_power"
+    "previous": "witchery_base:fertility",
+    "next": "witchery_base:natures_power"
   },
   "name_type": "by_path",
   "name_path": "fertility",
   "result": {
-    "type": "witchery:fertility",
+    "type": "witchery_base:fertility",
     "radius": 50
   },
-  "group": "witchery:nature"
+  "group": "witchery_base:nature"
 }

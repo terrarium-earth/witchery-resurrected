@@ -13,10 +13,10 @@
       "item": "minecraft:glistering_melon_slice"
     },
     "#": {
-      "item": "witchery:poppet"
+      "item": "witchery_base:poppet"
     }
   },
   "result": {
-    "id": "witchery:hunger_protection_poppet"
+    "id": "witchery_base:hunger_protection_poppet"
   }
 }

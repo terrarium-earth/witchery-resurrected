@@ -1,7 +1,7 @@
 {
-  "type": "witchery:witch_cauldron",
+  "type": "witchery_base:witch_cauldron",
   "group": "rotten_flesh",
-  "cauldron_block": "witchery:witch_cauldron",
+  "cauldron_block": "witchery_base:witch_cauldron",
   "trigger_ingredient": {
     "item": "witchery_infusions:witches_hand"
   },

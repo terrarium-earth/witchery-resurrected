@@ -3,7 +3,7 @@
     "items": [
       {
         "ingredient": {
-          "item": "witchery:spectral_dust"
+          "item": "witchery_base:spectral_dust"
         }
       },
       {
@@ -16,7 +16,7 @@
           "item": "witchery_dreams:necromantic_stone"
         },
         "returns": {
-          "type": "witchery:self"
+          "type": "witchery_base:self"
         }
       },
       {
@@ -26,10 +26,10 @@
       },
       {
         "ingredient": {
-          "item": "witchery:arthana"
+          "item": "witchery_base:arthana"
         },
         "returns": {
-          "type": "witchery:self"
+          "type": "witchery_base:self"
         }
       },
       {
@@ -42,16 +42,16 @@
   },
   "circles": [
     {
-      "glyph": "witchery:otherwhere_circle_glyph",
+      "glyph": "witchery_base:otherwhere_circle_glyph",
       "size": 1
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:ore_transposition",
-    "next": "witchery:sanctity"
+    "previous": "witchery_base:ore_transposition",
+    "next": "witchery_base:sanctity"
   },
   "result": {
     "type": "witchery_dreams:manifestation"
   },
-  "group": "witchery:transposition"
+  "group": "witchery_base:transposition"
 }

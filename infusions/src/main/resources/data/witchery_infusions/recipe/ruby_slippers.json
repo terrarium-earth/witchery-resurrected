@@ -7,10 +7,10 @@
   ],
   "key": {
     "a": {
-      "item": "witchery:attuned_stone"
+      "item": "witchery_base:attuned_stone"
     },
     "b": {
-      "item": "witchery:demonic_blood"
+      "item": "witchery_base:demonic_blood"
     },
     "s": {
       "item": "witchery_infusions:seeping_shoes"

@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "witchery:item/extended_biomes_book"
+    "layer0": "witchery_base:item/extended_biomes_book"
   }
 }

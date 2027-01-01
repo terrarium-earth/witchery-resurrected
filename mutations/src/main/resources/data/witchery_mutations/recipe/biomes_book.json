@@ -22,7 +22,7 @@
       "item": "minecraft:obsidian"
     },
     "n": {
-      "item": "witchery:icy_needle"
+      "item": "witchery_base:icy_needle"
     },
     "m": {
       "item": "minecraft:red_mushroom"
@@ -31,10 +31,10 @@
       "item": "minecraft:slime_ball"
     },
     "a": {
-      "item": "witchery:water_artichoke_globe"
+      "item": "witchery_base:water_artichoke_globe"
     }
   },
   "result": {
-    "id": "witchery:biomes_book"
+    "id": "witchery_base:biomes_book"
   }
 }

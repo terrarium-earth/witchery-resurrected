@@ -18,39 +18,39 @@
       },
       {
         "ingredient": {
-          "item": "witchery:attuned_stone"
+          "item": "witchery_base:attuned_stone"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:charged_attuned_stone"
+          "item": "witchery_base:charged_attuned_stone"
         },
         "returns": {
-          "type": "witchery:copy_data",
-          "item": "witchery:attuned_stone"
+          "type": "witchery_base:copy_data",
+          "item": "witchery_base:attuned_stone"
         }
       }
     ]
   },
   "circles": [
     {
-      "glyph": "witchery:infernal_circle_glyph",
+      "glyph": "witchery_base:infernal_circle_glyph",
       "size": 2
     },
     {
-      "glyph": "witchery:infernal_circle_glyph",
+      "glyph": "witchery_base:infernal_circle_glyph",
       "size": 3
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:wither_summoning",
-    "next": "witchery:witch_summoning"
+    "previous": "witchery_base:wither_summoning",
+    "next": "witchery_base:witch_summoning"
   },
   "name_type": "by_path",
   "name_path": "wither_summoning",
   "result": {
-    "type": "witchery:entity_summoning",
+    "type": "witchery_base:entity_summoning",
     "entity": "minecraft:wither"
   },
-  "group": "witchery:summons"
+  "group": "witchery_base:summons"
 }

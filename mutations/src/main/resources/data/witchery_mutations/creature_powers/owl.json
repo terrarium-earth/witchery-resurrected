@@ -1,7 +1,7 @@
 {
   "abilities": [
     {
-      "type": "witchery:potion",
+      "type": "witchery_base:potion",
       "potion": "minecraft:night_vision",
       "duration": 400
     },

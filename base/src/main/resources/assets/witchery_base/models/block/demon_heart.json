@@ -1,5 +1,5 @@
 {
   "textures": {
-    "particle": "witchery:item/demon_heart"
+    "particle": "witchery_base:item/demon_heart"
   }
 }

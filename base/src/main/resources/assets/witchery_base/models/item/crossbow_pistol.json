@@ -1,7 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "witchery:item/crossbow/crossbow_standby"
+    "layer0": "witchery_base:item/crossbow/crossbow_standby"
   },
   "display": {
     "thirdperson_righthand": {
@@ -28,29 +28,29 @@
   "overrides": [
     {
       "predicate": {
-        "witchery:pulling": 1
+        "witchery_base:pulling": 1
       },
-      "model": "witchery:item/crossbow/crossbow_pulling_0"
+      "model": "witchery_base:item/crossbow/crossbow_pulling_0"
     },
     {
       "predicate": {
-        "witchery:pulling": 1,
-        "witchery:pull": 0.5
+        "witchery_base:pulling": 1,
+        "witchery_base:pull": 0.5
       },
-      "model": "witchery:item/crossbow/crossbow_pulling_1"
+      "model": "witchery_base:item/crossbow/crossbow_pulling_1"
     },
     {
       "predicate": {
-        "witchery:pulling": 1,
-        "witchery:pull": 0.75
+        "witchery_base:pulling": 1,
+        "witchery_base:pull": 0.75
       },
-      "model": "witchery:item/crossbow/crossbow_pulling_2"
+      "model": "witchery_base:item/crossbow/crossbow_pulling_2"
     },
     {
       "predicate": {
-        "witchery:charged": 1
+        "witchery_base:charged": 1
       },
-      "model": "witchery:item/crossbow/charged_crossbow"
+      "model": "witchery_base:item/crossbow/charged_crossbow"
     }
   ]
 }

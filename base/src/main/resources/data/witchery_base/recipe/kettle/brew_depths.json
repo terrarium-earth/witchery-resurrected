@@ -1,18 +1,18 @@
 {
-  "type": "witchery:kettle",
+  "type": "witchery_base:kettle",
   "hat_bonus": 1,
   "ingredients": [
     {
-      "item": "witchery:mandrake_root"
+      "item": "witchery_base:mandrake_root"
     },
     {
-      "item": "witchery:water_artichoke_globe"
+      "item": "witchery_base:water_artichoke_globe"
     },
     {
-      "item": "witchery:odor_of_purity"
+      "item": "witchery_base:odor_of_purity"
     },
     {
-      "item": "witchery:tear_of_the_goddess"
+      "item": "witchery_base:tear_of_the_goddess"
     },
     {
       "item": "lily_pad"
@@ -22,7 +22,7 @@
     }
   ],
   "result": {
-    "id": "witchery:brew_of_the_depths",
+    "id": "witchery_base:brew_of_the_depths",
     "count": 3
   }
 }

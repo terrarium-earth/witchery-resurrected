@@ -7,10 +7,10 @@
   ],
   "key": {
     "a": {
-      "item": "witchery:attuned_stone"
+      "item": "witchery_base:attuned_stone"
     },
     "b": {
-      "item": "witchery:clay_jar"
+      "item": "witchery_base:clay_jar"
     },
     "x": {
       "item": "minecraft:iron_ingot"
@@ -20,6 +20,6 @@
     }
   },
   "result": {
-    "id": "witchery:distillery"
+    "id": "witchery_base:distillery"
   }
 }

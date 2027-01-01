@@ -1,18 +1,18 @@
 {
-  "type": "witchery:kettle",
+  "type": "witchery_base:kettle",
   "hat_bonus": 1,
   "ingredients": [
     {
-      "item": "witchery:oil_of_vitriol"
+      "item": "witchery_base:oil_of_vitriol"
     },
     {
-      "item": "witchery:oil_of_vitriol"
+      "item": "witchery_base:oil_of_vitriol"
     },
     {
-      "item": "witchery:quicklime"
+      "item": "witchery_base:quicklime"
     },
     {
-      "item": "witchery:belladonna_flower"
+      "item": "witchery_base:belladonna_flower"
     },
     {
       "item": "minecraft:dandelion"
@@ -21,9 +21,9 @@
       "item": "minecraft:magma_cream"
     }
   ],
-  "heat_sources": "#witchery:heat_sources/normal_or_better",
+  "heat_sources": "#witchery_base:heat_sources/normal_or_better",
   "result": {
-    "id": "witchery:brew_of_erosion",
+    "id": "witchery_base:brew_of_erosion",
     "count": 3
   }
 }

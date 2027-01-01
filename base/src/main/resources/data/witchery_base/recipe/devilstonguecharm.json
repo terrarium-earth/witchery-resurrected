@@ -10,22 +10,22 @@
       "item": "minecraft:blaze_powder"
     },
     "#": {
-      "item": "witchery:polynesia_charm"
+      "item": "witchery_base:polynesia_charm"
     },
     "s": {
       "item": "minecraft:skeleton_skull"
     },
     "d": {
-      "item": "witchery:demon_heart"
+      "item": "witchery_base:demon_heart"
     },
     "t": {
-      "item": "witchery:tongue_of_dog"
+      "item": "witchery_base:tongue_of_dog"
     },
     "e": {
-      "item": "witchery:refined_evil"
+      "item": "witchery_base:refined_evil"
     }
   },
   "result": {
-    "id": "witchery:devils_tongue_charm"
+    "id": "witchery_base:devils_tongue_charm"
   }
 }

@@ -5,7 +5,7 @@
       "predicate": {
         "witchery_brewing:open": 1
       },
-      "model": "witchery:item/component_pouch_open"
+      "model": "witchery_base:item/component_pouch_open"
     }
   ]
 }

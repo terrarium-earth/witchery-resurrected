@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "witchery:item/nullifying_bolt"
+    "layer0": "witchery_base:item/nullifying_bolt"
   }
 }

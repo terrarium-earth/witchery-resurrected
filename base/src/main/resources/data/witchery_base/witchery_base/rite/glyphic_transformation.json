@@ -3,26 +3,26 @@
     "items": [
       {
         "ingredient": {
-          "item": "witchery:gypsum"
+          "item": "witchery_base:gypsum"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:arthana"
+          "item": "witchery_base:arthana"
         },
         "returns": {
-          "type": "witchery:self"
+          "type": "witchery_base:self"
         }
       }
     ],
     "power": 1000
   },
   "sorting_hints": {
-    "previous": "witchery:attuned_stone_charging",
-    "next": "witchery:position_waystone_transposition"
+    "previous": "witchery_base:attuned_stone_charging",
+    "next": "witchery_base:position_waystone_transposition"
   },
   "result": {
-    "type": "witchery:glyphic_transformation"
+    "type": "witchery_base:glyphic_transformation"
   },
-  "group": "witchery:setup"
+  "group": "witchery_base:setup"
 }

@@ -1,6 +1,6 @@
 {
   "parent": "block/crop",
   "textures": {
-    "crop": "witchery:block/mandrake_stage0"
+    "crop": "witchery_base:block/mandrake_stage0"
   }
 }

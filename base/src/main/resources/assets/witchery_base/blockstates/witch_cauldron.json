@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "witchery:block/witch_cauldron"
+      "model": "witchery_base:block/witch_cauldron"
     }
   }
 }

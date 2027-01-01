@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     {
-      "item": "witchery:null_catalyst"
+      "item": "witchery_base:null_catalyst"
     },
     {
       "item": "minecraft:magma_cream"
@@ -12,7 +12,7 @@
     }
   ],
   "result": {
-    "id": "witchery:null_catalyst",
+    "id": "witchery_base:null_catalyst",
     "count": 2
   }
 }

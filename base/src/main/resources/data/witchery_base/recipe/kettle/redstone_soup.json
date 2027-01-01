@@ -1,28 +1,28 @@
 {
-  "type": "witchery:kettle",
+  "type": "witchery_base:kettle",
   "power_required": 1000,
   "ingredients": [
     {
       "item": "minecraft:redstone"
     },
     {
-      "item": "witchery:drop_of_luck"
+      "item": "witchery_base:drop_of_luck"
     },
     {
-      "item": "witchery:wool_of_bat"
+      "item": "witchery_base:wool_of_bat"
     },
     {
-      "item": "witchery:tongue_of_dog"
+      "item": "witchery_base:tongue_of_dog"
     },
     {
-      "item": "witchery:belladonna_flower"
+      "item": "witchery_base:belladonna_flower"
     },
     {
-      "item": "witchery:mandrake_root"
+      "item": "witchery_base:mandrake_root"
     }
   ],
-  "heat_sources": "#witchery:heat_sources/high",
+  "heat_sources": "#witchery_base:heat_sources/high",
   "result": {
-    "id": "witchery:redstone_soup"
+    "id": "witchery_base:redstone_soup"
   }
 }

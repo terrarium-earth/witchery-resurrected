@@ -1,6 +1,6 @@
 {
   "parent": "block/crop",
   "textures": {
-    "crop": "witchery:block/void_bramble"
+    "crop": "witchery_base:block/void_bramble"
   }
 }

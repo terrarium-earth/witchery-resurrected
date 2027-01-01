@@ -1,14 +1,14 @@
 {
   "requirements": [
     {
-      "type": "witchery:night"
+      "type": "witchery_base:night"
     }
   ],
   "sacrifices": {
     "items": [
       {
         "ingredient": {
-          "item": "witchery:quartz_sphere"
+          "item": "witchery_base:quartz_sphere"
         }
       },
       {
@@ -18,7 +18,7 @@
       },
       {
         "ingredient": {
-          "item": "witchery:happenstance_oil"
+          "item": "witchery_base:happenstance_oil"
         }
       }
     ],
@@ -26,19 +26,19 @@
   },
   "circles": [
     {
-      "glyph": "witchery:ritual_circle_glyph",
+      "glyph": "witchery_base:ritual_circle_glyph",
       "size": 1
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:sky_broom_infusion",
-    "next": "witchery:blight_curse"
+    "previous": "witchery_base:sky_broom_infusion",
+    "next": "witchery_base:blight_curse"
   },
   "result": {
-    "type": "witchery:item_summoning",
+    "type": "witchery_base:item_summoning",
     "stack": {
-      "id": "witchery:seer_stone"
+      "id": "witchery_base:seer_stone"
     }
   },
-  "group": "witchery:infusion"
+  "group": "witchery_base:infusion"
 }

@@ -4,7 +4,7 @@
   ],
   "passes": [
     {
-      "name": "witchery:mirror_vision",
+      "name": "witchery_base:mirror_vision",
       "intarget": "minecraft:main",
       "outtarget": "main"
     },

@@ -11,11 +11,11 @@
   },
   "circles": [
     {
-      "glyph": "witchery:ritual_circle_glyph",
+      "glyph": "witchery_base:ritual_circle_glyph",
       "size": 1
     },
     {
-      "glyph": "witchery:ritual_circle_glyph",
+      "glyph": "witchery_base:ritual_circle_glyph",
       "size": 2
     }
   ],
@@ -27,5 +27,5 @@
     "type": "witchery_infusions:infuse_player",
     "infusion": "witchery_infusions:overworld"
   },
-  "group": "witchery:infusion"
+  "group": "witchery_base:infusion"
 }

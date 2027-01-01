@@ -8,7 +8,7 @@
   },
   "modifiers": [
     {
-      "item": "witchery:whiff_of_magic"
+      "item": "witchery_base:whiff_of_magic"
     }
   ],
   "result": {

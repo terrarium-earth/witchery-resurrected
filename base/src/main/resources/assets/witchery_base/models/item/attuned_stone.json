@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "witchery:item/attuned_stone"
+    "layer0": "witchery_base:item/attuned_stone"
   }
 }

@@ -1,6 +1,6 @@
 {
   "vertex": "sobel",
-  "fragment": "witchery:mirror_vision",
+  "fragment": "witchery_base:mirror_vision",
   "samplers": [
     {
       "name": "DiffuseSampler"

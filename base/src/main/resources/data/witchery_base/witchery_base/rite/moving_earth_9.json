@@ -3,7 +3,7 @@
     "items": [
       {
         "ingredient": {
-          "item": "witchery:brew_of_sprouting"
+          "item": "witchery_base:brew_of_sprouting"
         }
       },
       {
@@ -20,19 +20,19 @@
   },
   "circles": [
     {
-      "glyph": "witchery:ritual_circle_glyph",
+      "glyph": "witchery_base:ritual_circle_glyph",
       "size": 3
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:moving_earth_6",
-    "next": "witchery:fertility"
+    "previous": "witchery_base:moving_earth_6",
+    "next": "witchery_base:fertility"
   },
   "name_type": "by_path",
   "name_path": "moving_earth",
   "result": {
-    "type": "witchery:moving_earth",
+    "type": "witchery_base:moving_earth",
     "radius": 9
   },
-  "group": "witchery:nature"
+  "group": "witchery_base:nature"
 }

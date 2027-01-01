@@ -1,7 +1,7 @@
 {
   "textures": {
-    "0": "witchery:item/spear_of_the_huntsman",
-    "particle": "witchery:item/spear_of_the_huntsman"
+    "0": "witchery_base:item/spear_of_the_huntsman",
+    "particle": "witchery_base:item/spear_of_the_huntsman"
   },
   "elements": [
     {
@@ -91,9 +91,9 @@
   "overrides": [
     {
       "predicate": {
-        "witchery:blocking": 1
+        "witchery_base:blocking": 1
       },
-      "model": "witchery:item/spear_of_the_huntsman_blocking"
+      "model": "witchery_base:item/spear_of_the_huntsman_blocking"
     }
   ]
 }

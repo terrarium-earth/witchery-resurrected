@@ -1,6 +1,6 @@
 {
   "vertex": "rendertype_translucent",
-  "fragment": "witchery:barrier",
+  "fragment": "witchery_base:barrier",
   "samplers": [
     { "name": "Sampler0" },
     { "name": "Sampler2" }

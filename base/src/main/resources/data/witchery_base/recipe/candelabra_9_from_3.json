@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     {
-      "item": "witchery:candelabra_3"
+      "item": "witchery_base:candelabra_3"
     },
     {
       "item": "minecraft:iron_nugget"
@@ -24,6 +24,6 @@
     }
   ],
   "result": {
-    "id": "witchery:candelabra_9"
+    "id": "witchery_base:candelabra_9"
   }
 }

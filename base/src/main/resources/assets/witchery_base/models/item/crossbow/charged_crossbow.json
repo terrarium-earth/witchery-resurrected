@@ -1,7 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "witchery:item/crossbow/charged_crossbow"
+    "layer0": "witchery_base:item/crossbow/charged_crossbow"
   },
   "display": {
     "thirdperson_righthand": {

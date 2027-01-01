@@ -3,60 +3,60 @@
     "items": [
       {
         "ingredient": {
-          "item": "witchery:bound_waystone"
+          "item": "witchery_base:bound_waystone"
         },
-        "action": "witchery:keep",
+        "action": "witchery_base:keep",
         "identifier": "old_waystone"
       },
       {
         "ingredient": {
-          "item": "witchery:waystone"
+          "item": "witchery_base:waystone"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:ender_dew"
+          "item": "witchery_base:ender_dew"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:quicklime"
+          "item": "witchery_base:quicklime"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:charged_attuned_stone"
+          "item": "witchery_base:charged_attuned_stone"
         },
         "returns": {
-          "type": "witchery:copy_data",
-          "item": "witchery:attuned_stone"
+          "type": "witchery_base:copy_data",
+          "item": "witchery_base:attuned_stone"
         }
       }
     ]
   },
   "circles": [
     {
-      "glyph": "witchery:ritual_circle_glyph",
+      "glyph": "witchery_base:ritual_circle_glyph",
       "size": 1
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:waystone_copy_binding",
-    "next": "witchery:player_waystone_binding"
+    "previous": "witchery_base:waystone_copy_binding",
+    "next": "witchery_base:player_waystone_binding"
   },
   "name_type": "by_path",
   "name_path": "waystone_copy_binding",
   "result": {
-    "type": "witchery:item_summoning",
+    "type": "witchery_base:item_summoning",
     "stack": {
-      "id": "witchery:bound_waystone"
+      "id": "witchery_base:bound_waystone"
     },
     "actions": [
       {
-        "type": "witchery:copy_binding",
+        "type": "witchery_base:copy_binding",
         "target": "old_waystone"
       }
     ]
   },
-  "group": "witchery:setup"
+  "group": "witchery_base:setup"
 }

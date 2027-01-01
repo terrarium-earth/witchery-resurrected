@@ -1,6 +1,6 @@
 {
-  "type": "witchery:witch_cauldron",
-  "cauldron_block": "witchery:witch_cauldron",
+  "type": "witchery_base:witch_cauldron",
+  "cauldron_block": "witchery_base:witch_cauldron",
   "group": "boiled_meat",
   "trigger_ingredient": {
     "item": "minecraft:chicken"

@@ -1,5 +1,5 @@
 {
-  "type": "witchery:impregnated_leather_repair",
+  "type": "witchery_base:impregnated_leather_repair",
   "ingredient": {
     "item": "witchery_infusions:ruby_slippers"
   },

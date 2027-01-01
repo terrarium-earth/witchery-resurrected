@@ -9,7 +9,7 @@
       },
       {
         "ingredient": {
-          "item": "witchery:broom"
+          "item": "witchery_base:broom"
         }
       },
       {
@@ -19,10 +19,10 @@
       },
       {
         "ingredient": {
-          "item": "witchery:arthana"
+          "item": "witchery_base:arthana"
         },
         "returns": {
-          "type": "witchery:self"
+          "type": "witchery_base:self"
         }
       }
     ],
@@ -33,23 +33,23 @@
   },
   "circles": [
     {
-      "glyph": "witchery:ritual_circle_glyph",
+      "glyph": "witchery_base:ritual_circle_glyph",
       "size": 1
     },
     {
-      "glyph": "witchery:ritual_circle_glyph",
+      "glyph": "witchery_base:ritual_circle_glyph",
       "size": 2
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:sky_broom_infusion",
-    "next": "witchery:blight_curse"
+    "previous": "witchery_base:sky_broom_infusion",
+    "next": "witchery_base:blight_curse"
   },
   "result": {
-    "type": "witchery:item_summoning",
+    "type": "witchery_base:item_summoning",
     "stack": {
       "id": "witchery_mutations:infused_brew_of_soaring"
     }
   },
-  "group": "witchery:infusion"
+  "group": "witchery_base:infusion"
 }

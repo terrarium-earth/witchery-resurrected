@@ -1,5 +1,5 @@
 {
-  "type": "witchery:kettle",
+  "type": "witchery_base:kettle",
   "hat_bonus": 1,
   "ingredients": [
     {
@@ -12,17 +12,17 @@
       "item": "minecraft:brown_mushroom"
     },
     {
-      "item": "witchery:tongue_of_dog"
+      "item": "witchery_base:tongue_of_dog"
     },
     {
       "item": "minecraft:wheat"
     },
     {
-      "item": "witchery:reek_of_misfortune"
+      "item": "witchery_base:reek_of_misfortune"
     }
   ],
   "result": {
-    "id": "witchery:brew_of_vines",
+    "id": "witchery_base:brew_of_vines",
     "count": 3
   }
 }

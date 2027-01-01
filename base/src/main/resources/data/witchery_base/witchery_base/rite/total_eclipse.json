@@ -1,7 +1,7 @@
 {
   "requirements": [
     {
-      "type": "witchery:night",
+      "type": "witchery_base:night",
       "negate": true
     }
   ],
@@ -14,7 +14,7 @@
       },
       {
         "ingredient": {
-          "item": "witchery:quicklime"
+          "item": "witchery_base:quicklime"
         }
       }
     ],
@@ -22,16 +22,16 @@
   },
   "circles": [
     {
-      "glyph": "witchery:ritual_circle_glyph",
+      "glyph": "witchery_base:ritual_circle_glyph",
       "size": 1
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:portable_sky_wrath",
-    "next": "witchery:portable_total_eclipse"
+    "previous": "witchery_base:portable_sky_wrath",
+    "next": "witchery_base:portable_total_eclipse"
   },
   "result": {
-    "type": "witchery:total_eclipse"
+    "type": "witchery_base:total_eclipse"
   },
-  "group": "witchery:nature"
+  "group": "witchery_base:nature"
 }

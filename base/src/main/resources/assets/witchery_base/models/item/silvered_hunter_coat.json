@@ -1,7 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "witchery:item/huntercoat",
-    "layer1": "witchery:item/huntercoat_silvered"
+    "layer0": "witchery_base:item/huntercoat",
+    "layer1": "witchery_base:item/huntercoat_silvered"
   }
 }

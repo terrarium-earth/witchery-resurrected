@@ -1,8 +1,8 @@
 {
   "textures": {
-    "1": "witchery:item/deaths_hand_scythe",
-    "2": "witchery:item/deaths_holding_hand",
-    "particle": "witchery:item/deaths_holding_hand"
+    "1": "witchery_base:item/deaths_hand_scythe",
+    "2": "witchery_base:item/deaths_holding_hand",
+    "particle": "witchery_base:item/deaths_holding_hand"
   },
   "elements": [
     {

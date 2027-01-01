@@ -1,5 +1,5 @@
 {
-  "parent": "witchery:item/spear_of_the_huntsman",
+  "parent": "witchery_base:item/spear_of_the_huntsman",
   "display": {
     "firstperson_righthand": {
       "rotation": [-33.75, -112.5, -35],

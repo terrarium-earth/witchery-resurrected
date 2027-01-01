@@ -2,8 +2,8 @@
     "parent": "block/block",
     "texture_size": [32, 32],
     "textures": {
-        "0": "witchery:block/kettle",
-        "particle": "witchery:block/kettle"
+        "0": "witchery_base:block/kettle",
+        "particle": "witchery_base:block/kettle"
     },
     "elements": [
         {

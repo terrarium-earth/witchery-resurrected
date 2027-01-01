@@ -1,5 +1,6 @@
 package net.msrandom.witchery.util.enums
 
+import net.msrandom.witchery.WitcheryResurrected
 import net.neoforged.fml.common.asm.enumextension.EnumProxy
 import net.neoforged.fml.common.asm.enumextension.IExtensibleEnum
 import kotlin.reflect.KClass
@@ -9,7 +10,7 @@ import kotlin.reflect.KProperty
 @Retention(AnnotationRetention.SOURCE)
 annotation class EnumExtension(
     val constructorArguments: Array<KClass<*>>,
-    val modId: String = "witchery",
+    val modId: String = WitcheryResurrected.MOD_ID,
     val name: String = "",
 )
 

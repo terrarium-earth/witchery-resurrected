@@ -13,13 +13,13 @@
       "item": "minecraft:feather"
     },
     "#": {
-      "item": "witchery:poppet"
+      "item": "witchery_base:poppet"
     },
     "c": {
       "item": "minecraft:dirt"
     }
   },
   "result": {
-    "id": "witchery:earth_protection_poppet"
+    "id": "witchery_base:earth_protection_poppet"
   }
 }

@@ -107,7 +107,7 @@ class WitcheryCovens(bus: IEventBus) {
 
     companion object {
         const val MODULE_ID = "covens"
-        const val MOD_ID = WitcheryResurrected.MOD_ID + "_" + MODULE_ID
+        const val MOD_ID = "witchery_" + MODULE_ID
 
         private val riteEffectDeserializerRegistrar = ContentRegistrar(RiteEffectType.REGISTRY, MOD_ID)
         private val itemRegistrar = ItemContentRegistrar(WitcheryResurrected.MOD_ID)

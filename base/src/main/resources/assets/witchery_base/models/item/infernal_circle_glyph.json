@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "witchery:item/infernal_chalk"
+    "layer0": "witchery_base:item/infernal_chalk"
   }
 }

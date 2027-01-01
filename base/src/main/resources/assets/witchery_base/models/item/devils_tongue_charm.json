@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "witchery:item/devils_tongue_charm"
+    "layer0": "witchery_base:item/devils_tongue_charm"
   }
 }

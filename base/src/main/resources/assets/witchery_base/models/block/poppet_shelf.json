@@ -2,9 +2,9 @@
 	"parent": "minecraft:block/block",
 	"textures": {
 		"bricks": "minecraft:block/nether_bricks",
-		"overlay_top": "witchery:block/poppet_shelf_top",
-		"overlay_side": "witchery:block/poppet_shelf_side",
-		"particle": "witchery:block/poppet_shelf_top"
+		"overlay_top": "witchery_base:block/poppet_shelf_top",
+		"overlay_side": "witchery_base:block/poppet_shelf_side",
+		"particle": "witchery_base:block/poppet_shelf_top"
 	},
 	"elements": [
 		{

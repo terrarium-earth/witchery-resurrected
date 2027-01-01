@@ -10,10 +10,10 @@
       "item": "minecraft:stick"
     },
     "y": {
-      "item": "witchery:hawthorn_sapling"
+      "item": "witchery_base:hawthorn_sapling"
     }
   },
   "result": {
-    "id": "witchery:broom"
+    "id": "witchery_base:broom"
   }
 }

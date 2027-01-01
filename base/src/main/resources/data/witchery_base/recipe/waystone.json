@@ -8,10 +8,10 @@
       "item": "minecraft:flint"
     },
     "b": {
-      "item": "witchery:bone_needle"
+      "item": "witchery_base:bone_needle"
     }
   },
   "result": {
-    "id": "witchery:waystone"
+    "id": "witchery_base:waystone"
   }
 }

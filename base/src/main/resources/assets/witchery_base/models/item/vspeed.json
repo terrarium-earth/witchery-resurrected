@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "witchery:item/vspeed"
+    "layer0": "witchery_base:item/vspeed"
   }
 }

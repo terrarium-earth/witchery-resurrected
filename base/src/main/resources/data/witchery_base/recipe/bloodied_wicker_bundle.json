@@ -6,14 +6,14 @@
   ],
   "key": {
     "b": {
-      "item": "witchery:demonic_blood"
+      "item": "witchery_base:demonic_blood"
     },
     "#": {
-      "item": "witchery:wicker_bundle"
+      "item": "witchery_base:wicker_bundle"
     }
   },
   "result": {
-    "id": "witchery:bloodied_wicker_bundle",
+    "id": "witchery_base:bloodied_wicker_bundle",
     "count": 5
   }
 }

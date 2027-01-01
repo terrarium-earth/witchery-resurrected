@@ -7,19 +7,19 @@
   ],
   "key": {
     "a": {
-      "item": "witchery:exhale_of_the_horned_one"
+      "item": "witchery_base:exhale_of_the_horned_one"
     },
     "b": {
-      "item": "witchery:diamond_vapor"
+      "item": "witchery_base:diamond_vapor"
     },
     "#": {
-      "item": "witchery:poppet"
+      "item": "witchery_base:poppet"
     },
     "c": {
-      "item": "witchery:wool_of_bat"
+      "item": "witchery_base:wool_of_bat"
     }
   },
   "result": {
-    "id": "witchery:vampiric_poppet"
+    "id": "witchery_base:vampiric_poppet"
   }
 }

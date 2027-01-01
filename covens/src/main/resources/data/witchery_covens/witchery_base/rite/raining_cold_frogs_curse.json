@@ -4,21 +4,21 @@
     "items": [
       {
         "ingredient": {
-          "item": "witchery:charged_attuned_stone"
+          "item": "witchery_base:charged_attuned_stone"
         },
         "returns": {
-          "type": "witchery:copy_data",
-          "item": "witchery:attuned_stone"
+          "type": "witchery_base:copy_data",
+          "item": "witchery_base:attuned_stone"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:redstone_soup"
+          "item": "witchery_base:redstone_soup"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:reek_of_misfortune"
+          "item": "witchery_base:reek_of_misfortune"
         }
       },
       {
@@ -33,24 +33,24 @@
       },
       {
         "ingredient": {
-          "item": "witchery:belladonna_flower"
+          "item": "witchery_base:belladonna_flower"
         }
       }
     ]
   },
   "circles": [
     {
-      "glyph": "witchery:infernal_circle_glyph",
+      "glyph": "witchery_base:infernal_circle_glyph",
       "size": 2
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:earth_hell_curse",
-    "next": "witchery:misfortune_curse"
+    "previous": "witchery_base:earth_hell_curse",
+    "next": "witchery_base:misfortune_curse"
   },
   "result": {
     "type": "witchery_covens:raining_frogs",
     "variant": "cold"
   },
-  "group": "witchery:curse"
+  "group": "witchery_base:curse"
 }

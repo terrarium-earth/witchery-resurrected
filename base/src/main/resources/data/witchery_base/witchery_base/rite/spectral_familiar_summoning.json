@@ -3,7 +3,7 @@
     "items": [
       {
         "ingredient": {
-          "item": "witchery:drop_of_luck"
+          "item": "witchery_base:drop_of_luck"
         }
       },
       {
@@ -18,10 +18,10 @@
       },
       {
         "ingredient": {
-          "item": "witchery:arthana"
+          "item": "witchery_base:arthana"
         },
         "returns": {
-          "type": "witchery:self"
+          "type": "witchery_base:self"
         }
       }
     ],
@@ -29,18 +29,18 @@
   },
   "circles": [
     {
-      "glyph": "witchery:ritual_circle_glyph",
+      "glyph": "witchery_base:ritual_circle_glyph",
       "size": 1
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:witch_summoning",
-    "next": "witchery:sky_broom_infusion"
+    "previous": "witchery_base:witch_summoning",
+    "next": "witchery_base:sky_broom_infusion"
   },
   "result": {
-    "type": "witchery:entity_summoning",
-    "entity": "witchery:spectral_familiar",
+    "type": "witchery_base:entity_summoning",
+    "entity": "witchery_base:spectral_familiar",
     "tame": true
   },
-  "group": "witchery:summons"
+  "group": "witchery_base:summons"
 }

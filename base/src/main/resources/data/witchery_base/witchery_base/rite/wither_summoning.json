@@ -8,7 +8,7 @@
       },
       {
         "ingredient": {
-          "item": "witchery:diamond_vapor"
+          "item": "witchery_base:diamond_vapor"
         }
       },
       {
@@ -24,21 +24,21 @@
   },
   "circles": [
     {
-      "glyph": "witchery:infernal_circle_glyph",
+      "glyph": "witchery_base:infernal_circle_glyph",
       "size": 2
     },
     {
-      "glyph": "witchery:infernal_circle_glyph",
+      "glyph": "witchery_base:infernal_circle_glyph",
       "size": 3
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:expensive_demon_summoning",
-    "next": "witchery:expensive_wither_summoning"
+    "previous": "witchery_base:expensive_demon_summoning",
+    "next": "witchery_base:expensive_wither_summoning"
   },
   "result": {
-    "type": "witchery:entity_summoning",
+    "type": "witchery_base:entity_summoning",
     "entity": "minecraft:wither"
   },
-  "group": "witchery:summons"
+  "group": "witchery_base:summons"
 }

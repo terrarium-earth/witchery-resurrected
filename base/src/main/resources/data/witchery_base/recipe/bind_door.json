@@ -1,8 +1,8 @@
 {
-  "type": "witchery:bind_door",
+  "type": "witchery_base:bind_door",
   "door": [
     {
-      "item": "witchery:alder_door"
+      "item": "witchery_base:alder_door"
     }
   ],
   "disguise": {

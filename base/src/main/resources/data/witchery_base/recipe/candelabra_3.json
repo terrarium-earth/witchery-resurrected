@@ -6,7 +6,7 @@
   ],
   "key": {
     "a": {
-      "item": "witchery:attuned_stone"
+      "item": "witchery_base:attuned_stone"
     },
     "i": {
       "item": "minecraft:iron_ingot"
@@ -16,6 +16,6 @@
     }
   },
   "result": {
-    "id": "witchery:candelabra_3"
+    "id": "witchery_base:candelabra_3"
   }
 }

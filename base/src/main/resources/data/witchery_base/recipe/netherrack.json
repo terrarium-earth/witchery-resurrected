@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     {
-      "item": "witchery:demonic_blood"
+      "item": "witchery_base:demonic_blood"
     },
     {
       "item": "minecraft:gravel"

@@ -153,7 +153,7 @@ class WitcheryVampires(bus: IEventBus) {
 
     companion object {
         const val MODULE_ID = "vampires"
-        const val MOD_ID = WitcheryResurrected.MOD_ID + "_" + MODULE_ID
+        const val MOD_ID = "witchery_" + MODULE_ID
 
         private val activityRegistrar = ContentRegistrar(Registries.ACTIVITY, MOD_ID)
         private val memoryModuleTypeRegistrar = ContentRegistrar(Registries.MEMORY_MODULE_TYPE, MOD_ID)

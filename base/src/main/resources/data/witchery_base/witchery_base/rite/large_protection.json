@@ -13,9 +13,9 @@
       },
       {
         "ingredient": {
-          "item": "witchery:bound_waystone"
+          "item": "witchery_base:bound_waystone"
         },
-        "action": "witchery:set_location",
+        "action": "witchery_base:set_location",
         "optional": true
       }
     ],
@@ -23,21 +23,21 @@
   },
   "circles": [
     {
-      "glyph": "witchery:ritual_circle_glyph",
+      "glyph": "witchery_base:ritual_circle_glyph",
       "size": 2
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:protection",
-    "next": "witchery:portable_protection"
+    "previous": "witchery_base:protection",
+    "next": "witchery_base:portable_protection"
   },
   "result": {
-    "type": "witchery:protection",
+    "type": "witchery_base:protection",
     "radius": 6,
     "height": 6,
     "power": 7,
     "power_draw_interval": 5,
     "block_players": true
   },
-  "group": "witchery:protection"
+  "group": "witchery_base:protection"
 }

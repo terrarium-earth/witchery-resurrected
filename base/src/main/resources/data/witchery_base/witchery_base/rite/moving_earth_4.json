@@ -3,7 +3,7 @@
     "items": [
       {
         "ingredient": {
-          "item": "witchery:brew_of_sprouting"
+          "item": "witchery_base:brew_of_sprouting"
         }
       },
       {
@@ -18,28 +18,28 @@
       },
       {
         "ingredient": {
-          "item": "witchery:bound_waystone"
+          "item": "witchery_base:bound_waystone"
         },
-        "action": "witchery:set_location",
+        "action": "witchery_base:set_location",
         "optional": true
       }
     ]
   },
   "circles": [
     {
-      "glyph": "witchery:ritual_circle_glyph",
+      "glyph": "witchery_base:ritual_circle_glyph",
       "size": 1
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:broken_earth",
-    "next": "witchery:moving_earth_6"
+    "previous": "witchery_base:broken_earth",
+    "next": "witchery_base:moving_earth_6"
   },
   "name_type": "by_path",
   "name_path": "moving_earth",
   "result": {
-    "type": "witchery:moving_earth",
+    "type": "witchery_base:moving_earth",
     "radius": 4
   },
-  "group": "witchery:nature"
+  "group": "witchery_base:nature"
 }

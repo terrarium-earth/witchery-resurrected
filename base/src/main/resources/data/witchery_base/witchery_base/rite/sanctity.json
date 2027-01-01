@@ -16,16 +16,16 @@
   },
   "circles": [
     {
-      "glyph": "witchery:ritual_circle_glyph",
+      "glyph": "witchery_base:ritual_circle_glyph",
       "size": 1
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:ore_transposition",
-    "next": "witchery:imprisonment"
+    "previous": "witchery_base:ore_transposition",
+    "next": "witchery_base:imprisonment"
   },
   "result": {
-    "type": "witchery:sanctity"
+    "type": "witchery_base:sanctity"
   },
-  "group": "witchery:protection"
+  "group": "witchery_base:protection"
 }

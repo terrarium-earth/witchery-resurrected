@@ -1,6 +1,6 @@
 {
-  "vertex": "witchery:hand_drawn_book",
-  "fragment": "witchery:hand_drawn_book",
+  "vertex": "witchery_base:hand_drawn_book",
+  "fragment": "witchery_base:hand_drawn_book",
   "samplers": [
     {
       "name": "Sampler0"

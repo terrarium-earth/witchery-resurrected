@@ -1,27 +1,27 @@
 {
   "requirements": [
     {
-      "type": "witchery:overworld"
+      "type": "witchery_base:overworld"
     },
     {
-      "type": "witchery:night"
+      "type": "witchery_base:night"
     }
   ],
   "sacrifices": {
     "items": [
       {
         "ingredient": {
-          "item": "witchery:redstone_soup"
+          "item": "witchery_base:redstone_soup"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:demon_heart"
+          "item": "witchery_base:demon_heart"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:waystone"
+          "item": "witchery_base:waystone"
         }
       },
       {
@@ -31,9 +31,9 @@
       },
       {
         "ingredient": {
-          "item": "witchery:bound_waystone"
+          "item": "witchery_base:bound_waystone"
         },
-        "action": "witchery:set_location",
+        "action": "witchery_base:set_location",
         "optional": true
       }
     ],
@@ -44,24 +44,24 @@
   },
   "circles": [
     {
-      "glyph": "witchery:infernal_circle_glyph",
+      "glyph": "witchery_base:infernal_circle_glyph",
       "size": 1
     },
     {
-      "glyph": "witchery:otherwhere_circle_glyph",
+      "glyph": "witchery_base:otherwhere_circle_glyph",
       "size": 2
     },
     {
-      "glyph": "witchery:infernal_circle_glyph",
+      "glyph": "witchery_base:infernal_circle_glyph",
       "size": 3
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:blindness_curse",
-    "next": "witchery:corrupt_poppet_curse"
+    "previous": "witchery_base:blindness_curse",
+    "next": "witchery_base:corrupt_poppet_curse"
   },
   "result": {
-    "type": "witchery:earth_hell_curse",
+    "type": "witchery_base:earth_hell_curse",
     "radius": 20,
     "replacements": [
       {
@@ -123,7 +123,7 @@
     ],
     "entities": [
       {
-        "data": "witchery:demon",
+        "data": "witchery_base:demon",
         "weight": 1
       },
       {
@@ -144,5 +144,5 @@
       }
     ]
   },
-  "group": "witchery:curse"
+  "group": "witchery_base:curse"
 }

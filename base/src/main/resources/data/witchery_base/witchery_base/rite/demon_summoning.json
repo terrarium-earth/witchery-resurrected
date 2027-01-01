@@ -3,7 +3,7 @@
     "items": [
       {
         "ingredient": {
-          "item": "witchery:refined_evil"
+          "item": "witchery_base:refined_evil"
         }
       },
       {
@@ -24,18 +24,18 @@
   },
   "circles": [
     {
-      "glyph": "witchery:infernal_circle_glyph",
+      "glyph": "witchery_base:infernal_circle_glyph",
       "size": 3
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:banishing",
-    "next": "witchery:expensive_demon_summoning"
+    "previous": "witchery_base:banishing",
+    "next": "witchery_base:expensive_demon_summoning"
   },
   "result": {
-    "type": "witchery:entity_summoning",
-    "entity": "witchery:demon",
+    "type": "witchery_base:entity_summoning",
+    "entity": "witchery_base:demon",
     "persistent": true
   },
-  "group": "witchery:summons"
+  "group": "witchery_base:summons"
 }

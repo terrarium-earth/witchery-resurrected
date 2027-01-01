@@ -1,6 +1,6 @@
 {
   "vertex": "sobel",
-  "fragment": "witchery:crystal_ball_blur",
+  "fragment": "witchery_base:crystal_ball_blur",
   "samplers": [
     {
       "name": "DiffuseSampler"

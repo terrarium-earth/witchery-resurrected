@@ -11,7 +11,7 @@
       "item": "minecraft:string"
     },
     {
-      "item": "witchery:odor_of_purity"
+      "item": "witchery_base:odor_of_purity"
     }
   ],
   "result": {

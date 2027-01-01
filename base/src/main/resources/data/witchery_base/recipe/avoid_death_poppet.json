@@ -7,19 +7,19 @@
   ],
   "key": {
     "a": {
-      "item": "witchery:drop_of_luck"
+      "item": "witchery_base:drop_of_luck"
     },
     "b": {
-      "item": "witchery:diamond_vapor"
+      "item": "witchery_base:diamond_vapor"
     },
     "#": {
-      "item": "witchery:poppet"
+      "item": "witchery_base:poppet"
     },
     "x": {
       "item": "minecraft:gold_nugget"
     }
   },
   "result": {
-    "id": "witchery:death_protection_poppet"
+    "id": "witchery_base:death_protection_poppet"
   }
 }

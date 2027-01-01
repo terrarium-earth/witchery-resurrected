@@ -13,13 +13,13 @@
       "item": "witchery_dreams:brew_of_flowing_spirit"
     },
     "l": {
-      "item": "witchery:rowan_log"
+      "item": "witchery_base:rowan_log"
     },
     "g": {
-      "item": "witchery:ent_twig"
+      "item": "witchery_base:ent_twig"
     },
     "h": {
-      "item": "witchery:creeper_heart"
+      "item": "witchery_base:creeper_heart"
     }
   },
   "result": {

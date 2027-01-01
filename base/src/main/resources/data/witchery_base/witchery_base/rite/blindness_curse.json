@@ -3,22 +3,22 @@
     "items": [
       {
         "ingredient": {
-          "item": "witchery:redstone_soup"
+          "item": "witchery_base:redstone_soup"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:reek_of_misfortune"
+          "item": "witchery_base:reek_of_misfortune"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:exhale_of_the_horned_one"
+          "item": "witchery_base:exhale_of_the_horned_one"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:brew_of_ink"
+          "item": "witchery_base:brew_of_ink"
         }
       },
       {
@@ -38,28 +38,28 @@
       },
       {
         "ingredient": {
-          "item": "witchery:charged_attuned_stone"
+          "item": "witchery_base:charged_attuned_stone"
         },
         "returns": {
-          "type": "witchery:copy_data",
-          "item": "witchery:attuned_stone"
+          "type": "witchery_base:copy_data",
+          "item": "witchery_base:attuned_stone"
         }
       }
     ]
   },
   "circles": [
     {
-      "glyph": "witchery:infernal_circle_glyph",
+      "glyph": "witchery_base:infernal_circle_glyph",
       "size": 1
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:blight_curse",
-    "next": "witchery:earth_hell_curse"
+    "previous": "witchery_base:blight_curse",
+    "next": "witchery_base:earth_hell_curse"
   },
   "result": {
-    "type": "witchery:blindness_curse",
+    "type": "witchery_base:blindness_curse",
     "radius": 80
   },
-  "group": "witchery:curse"
+  "group": "witchery_base:curse"
 }

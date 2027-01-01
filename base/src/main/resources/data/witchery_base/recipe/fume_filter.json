@@ -7,7 +7,7 @@
   ],
   "key": {
     "a": {
-      "item": "witchery:charged_attuned_stone"
+      "item": "witchery_base:charged_attuned_stone"
     },
     "s": {
       "item": "minecraft:iron_ingot"
@@ -17,6 +17,6 @@
     }
   },
   "result": {
-    "id": "witchery:fume_filter"
+    "id": "witchery_base:fume_filter"
   }
 }

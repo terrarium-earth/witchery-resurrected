@@ -5,20 +5,20 @@
       "item": "minecraft:milk_bucket"
     },
     {
-      "item": "witchery:odor_of_purity"
+      "item": "witchery_base:odor_of_purity"
     },
     {
-      "item": "witchery:clay_jar"
+      "item": "witchery_base:clay_jar"
     },
     {
-      "item": "witchery:clay_jar"
+      "item": "witchery_base:clay_jar"
     },
     {
-      "item": "witchery:clay_jar"
+      "item": "witchery_base:clay_jar"
     }
   ],
   "result": {
-    "id": "witchery:purified_milk",
+    "id": "witchery_base:purified_milk",
     "count": 3
   }
 }

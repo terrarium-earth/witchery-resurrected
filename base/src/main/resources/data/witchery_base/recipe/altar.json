@@ -7,7 +7,7 @@
   ],
   "key": {
     "a": {
-      "item": "witchery:breath_of_the_goddess"
+      "item": "witchery_base:breath_of_the_goddess"
     },
     "b": [
       {
@@ -22,17 +22,17 @@
       }
     ],
     "c": {
-      "item": "witchery:exhale_of_the_horned_one"
+      "item": "witchery_base:exhale_of_the_horned_one"
     },
     "x": {
       "item": "minecraft:stone_bricks"
     },
     "y": {
-      "item": "witchery:rowan_log"
+      "item": "witchery_base:rowan_log"
     }
   },
   "result": {
-    "id": "witchery:altar",
+    "id": "witchery_base:altar",
     "count": 3
   }
 }

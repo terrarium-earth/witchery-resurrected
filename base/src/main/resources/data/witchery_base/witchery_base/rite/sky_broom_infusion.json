@@ -1,19 +1,19 @@
 {
   "requirements": [
     {
-      "type": "witchery:night"
+      "type": "witchery_base:night"
     }
   ],
   "sacrifices": {
     "items": [
       {
         "ingredient": {
-          "item": "witchery:broom"
+          "item": "witchery_base:broom"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:flying_ointment"
+          "item": "witchery_base:flying_ointment"
         }
       }
     ],
@@ -21,23 +21,23 @@
   },
   "circles": [
     {
-      "glyph": "witchery:ritual_circle_glyph",
+      "glyph": "witchery_base:ritual_circle_glyph",
       "size": 1
     },
     {
-      "glyph": "witchery:ritual_circle_glyph",
+      "glyph": "witchery_base:ritual_circle_glyph",
       "size": 2
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:spectral_familiar_summoning",
-    "next": "witchery:blight_curse"
+    "previous": "witchery_base:spectral_familiar_summoning",
+    "next": "witchery_base:blight_curse"
   },
   "result": {
-    "type": "witchery:item_summoning",
+    "type": "witchery_base:item_summoning",
     "stack": {
-      "id": "witchery:enchanted_broom"
+      "id": "witchery_base:enchanted_broom"
     }
   },
-  "group": "witchery:infusion"
+  "group": "witchery_base:infusion"
 }

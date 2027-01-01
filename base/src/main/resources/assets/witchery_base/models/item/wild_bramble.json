@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "witchery:block/wild_bramble"
+    "layer0": "witchery_base:block/wild_bramble"
   }
 }

@@ -362,7 +362,7 @@ class WitcheryResurrected(bus: IEventBus) {
     }
 
     companion object {
-        const val MOD_ID = "witchery"
+        const val MOD_ID = "witchery_base"
 
         @JvmField
         val ROOT_CONFIG_MODULE = ConfigManager[MOD_ID]

@@ -1,20 +1,20 @@
 {
   "requirements": [
     {
-      "type": "witchery:thunder"
+      "type": "witchery_base:thunder"
     }
   ],
   "sacrifices": {
     "items": [
       {
         "ingredient": {
-          "item": "witchery:bound_taglock_kit"
+          "item": "witchery_base:bound_taglock_kit"
         },
         "identifier": "taglock"
       },
       {
         "ingredient": {
-          "item": "witchery:exhale_of_the_horned_one"
+          "item": "witchery_base:exhale_of_the_horned_one"
         }
       },
       {
@@ -29,7 +29,7 @@
       },
       {
         "ingredient": {
-          "item": "witchery:brew_of_the_grotesque"
+          "item": "witchery_base:brew_of_the_grotesque"
         }
       }
     ],
@@ -37,25 +37,25 @@
   },
   "circles": [
     {
-      "glyph": "witchery:infernal_circle_glyph",
+      "glyph": "witchery_base:infernal_circle_glyph",
       "size": 2
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:misfortune_curse",
-    "next": "witchery:sinking_curse"
+    "previous": "witchery_base:misfortune_curse",
+    "next": "witchery_base:sinking_curse"
   },
   "result": {
-    "type": "witchery:curse",
-    "curse": "witchery:insanity",
+    "type": "witchery_base:curse",
+    "curse": "witchery_base:insanity",
     "target": "taglock",
     "caster_buffs": [
       {
         "buff": 1,
         "predicate": {
           "type_specific": {
-            "type": "witchery:familiar_present",
-            "powers": "#witchery:familiar_power/curse_mastery"
+            "type": "witchery_base:familiar_present",
+            "powers": "#witchery_base:familiar_power/curse_mastery"
           }
         }
       }
@@ -65,5 +65,5 @@
       "6": 2
     }
   },
-  "group": "witchery:curse"
+  "group": "witchery_base:curse"
 }

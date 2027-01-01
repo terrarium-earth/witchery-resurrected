@@ -1,9 +1,9 @@
 {
-  "type": "witchery:kettle",
+  "type": "witchery_base:kettle",
   "power_required": 3000,
   "ingredients": [
     {
-      "item": "witchery:redstone_soup"
+      "item": "witchery_base:redstone_soup"
     },
     {
       "type": "neoforge:components",
@@ -16,17 +16,17 @@
       "item": "minecraft:diamond"
     },
     {
-      "item": "witchery:rowan_sapling"
+      "item": "witchery_base:rowan_sapling"
     },
     {
-      "item": "witchery:creeper_heart"
+      "item": "witchery_base:creeper_heart"
     },
     {
-      "item": "witchery:demonic_blood"
+      "item": "witchery_base:demonic_blood"
     }
   ],
-  "heat_sources": "#witchery:heat_sources/high",
+  "heat_sources": "#witchery_base:heat_sources/high",
   "result": {
-    "id": "witchery:mystic_unguent"
+    "id": "witchery_base:mystic_unguent"
   }
 }

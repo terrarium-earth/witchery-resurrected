@@ -16,13 +16,13 @@
       "item": "minecraft:feather"
     },
     "c": {
-      "item": "witchery:belladonna_flower"
+      "item": "witchery_base:belladonna_flower"
     },
     "d": {
-      "item": "witchery:odor_of_purity"
+      "item": "witchery_base:odor_of_purity"
     }
   },
   "result": {
-    "id": "witchery:kettle_brewing_book"
+    "id": "witchery_base:kettle_brewing_book"
   }
 }

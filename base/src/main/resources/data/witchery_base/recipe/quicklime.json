@@ -5,10 +5,10 @@
   ],
   "key": {
     "#": {
-      "item": "witchery:wood_ash"
+      "item": "witchery_base:wood_ash"
     }
   },
   "result": {
-    "id": "witchery:quicklime"
+    "id": "witchery_base:quicklime"
   }
 }

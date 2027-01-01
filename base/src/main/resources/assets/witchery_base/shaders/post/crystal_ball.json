@@ -6,12 +6,12 @@
   ],
   "passes": [
     {
-      "name": "witchery:crystal_ball_blur",
+      "name": "witchery_base:crystal_ball_blur",
       "intarget": "minecraft:main",
       "outtarget": "temp"
     },
     {
-      "name": "witchery:crystal_ball_blur",
+      "name": "witchery_base:crystal_ball_blur",
       "intarget": "temp",
       "outtarget": "blur"
     },

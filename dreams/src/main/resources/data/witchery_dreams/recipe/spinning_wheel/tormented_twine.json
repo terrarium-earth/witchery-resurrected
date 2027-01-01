@@ -11,7 +11,7 @@
       "item": "minecraft:string"
     },
     {
-      "item": "witchery:reek_of_misfortune"
+      "item": "witchery_base:reek_of_misfortune"
     }
   ],
   "result": {

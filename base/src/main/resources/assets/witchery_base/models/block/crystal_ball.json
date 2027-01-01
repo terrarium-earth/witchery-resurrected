@@ -1,8 +1,8 @@
 {
   "parent": "block/block",
   "textures": {
-    "4": "witchery:block/crystal_ball",
-    "particle": "witchery:block/crystal_ball"
+    "4": "witchery_base:block/crystal_ball",
+    "particle": "witchery_base:block/crystal_ball"
   },
   "elements": [
     {

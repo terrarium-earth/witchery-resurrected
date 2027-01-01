@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "witchery:item/earmuffs/gray_earmuffs"
+    "layer0": "witchery_base:item/earmuffs/gray_earmuffs"
   }
 }

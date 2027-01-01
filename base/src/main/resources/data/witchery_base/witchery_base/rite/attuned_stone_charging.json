@@ -3,7 +3,7 @@
     "items": [
       {
         "ingredient": {
-          "item": "witchery:attuned_stone"
+          "item": "witchery_base:attuned_stone"
         }
       },
       {
@@ -18,12 +18,12 @@
       },
       {
         "ingredient": {
-          "item": "witchery:wood_ash"
+          "item": "witchery_base:wood_ash"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:quicklime"
+          "item": "witchery_base:quicklime"
         }
       }
     ],
@@ -31,23 +31,23 @@
   },
   "circles": [
     {
-      "glyph": "witchery:ritual_circle_glyph",
+      "glyph": "witchery_base:ritual_circle_glyph",
       "size": 1
     },
     {
-      "glyph": "witchery:ritual_circle_glyph",
+      "glyph": "witchery_base:ritual_circle_glyph",
       "size": 2
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:portable_player_waystone_binding",
-    "next": "witchery:glyphic_transformation"
+    "previous": "witchery_base:portable_player_waystone_binding",
+    "next": "witchery_base:glyphic_transformation"
   },
   "result": {
-    "type": "witchery:item_summoning",
+    "type": "witchery_base:item_summoning",
     "stack": {
-      "id": "witchery:charged_attuned_stone"
+      "id": "witchery_base:charged_attuned_stone"
     }
   },
-  "group": "witchery:setup"
+  "group": "witchery_base:setup"
 }

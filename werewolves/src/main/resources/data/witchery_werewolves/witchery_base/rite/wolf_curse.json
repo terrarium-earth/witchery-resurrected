@@ -1,20 +1,20 @@
 {
   "requirements": [
     {
-      "type": "witchery:night"
+      "type": "witchery_base:night"
     }
   ],
   "sacrifices": {
     "items": [
       {
         "ingredient": {
-          "item": "witchery:bound_taglock_kit"
+          "item": "witchery_base:bound_taglock_kit"
         },
         "identifier": "target"
       },
       {
         "ingredient": {
-          "item": "witchery:exhale_of_the_horned_one"
+          "item": "witchery_base:exhale_of_the_horned_one"
         }
       },
       {
@@ -34,7 +34,7 @@
       },
       {
         "ingredient": {
-          "item": "witchery:brew_of_the_grotesque"
+          "item": "witchery_base:brew_of_the_grotesque"
         }
       }
     ],
@@ -42,18 +42,18 @@
   },
   "circles": [
     {
-      "glyph": "witchery:infernal_circle_glyph",
+      "glyph": "witchery_base:infernal_circle_glyph",
       "size": 2
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:overheating_curse",
-    "next": "witchery:misfortune_curse_removal"
+    "previous": "witchery_base:overheating_curse",
+    "next": "witchery_base:misfortune_curse_removal"
   },
   "result": {
     "type": "witchery_werewolves:wolf_curse",
     "target": "target",
     "remove": false
   },
-  "group": "witchery:curse"
+  "group": "witchery_base:curse"
 }

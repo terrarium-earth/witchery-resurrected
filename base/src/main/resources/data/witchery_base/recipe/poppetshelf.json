@@ -10,13 +10,13 @@
       "item": "minecraft:green_wool"
     },
     "y": {
-      "item": "witchery:attuned_stone"
+      "item": "witchery_base:attuned_stone"
     },
     "z": {
       "item": "minecraft:nether_brick"
     }
   },
   "result": {
-    "id": "witchery:poppet_shelf"
+    "id": "witchery_base:poppet_shelf"
   }
 }

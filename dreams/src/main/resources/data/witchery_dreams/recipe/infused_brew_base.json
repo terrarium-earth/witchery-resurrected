@@ -1,27 +1,27 @@
 {
-  "type": "witchery:kettle",
+  "type": "witchery_base:kettle",
   "power_required": 3000,
   "ingredients": [
     {
-      "item": "witchery:redstone_soup"
+      "item": "witchery_base:redstone_soup"
     },
     {
       "item": "witchery_dreams:brew_of_flowing_spirit"
     },
     {
-      "item": "witchery:hint_of_rebirth"
+      "item": "witchery_base:hint_of_rebirth"
     },
     {
-      "item": "witchery:mandrake_root"
+      "item": "witchery_base:mandrake_root"
     },
     {
-      "item": "witchery:wool_of_bat"
+      "item": "witchery_base:wool_of_bat"
     },
     {
-      "item": "witchery:wild_bramble"
+      "item": "witchery_base:wild_bramble"
     }
   ],
-  "heat_sources": "#witchery:heat_sources/high",
+  "heat_sources": "#witchery_base:heat_sources/high",
   "result": {
     "id": "witchery_mutations:infused_brew_base",
     "count": 2

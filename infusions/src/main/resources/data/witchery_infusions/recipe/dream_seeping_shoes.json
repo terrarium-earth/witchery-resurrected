@@ -7,7 +7,7 @@
   ],
   "key": {
     "r": {
-      "item": "witchery:redstone_soup"
+      "item": "witchery_base:redstone_soup"
     },
     "s": {
       "item": "witchery_dreams:golden_thread"
@@ -16,7 +16,7 @@
       "item": "witchery_infusions:witches_hand"
     },
     "l": {
-      "item": "witchery:impregnated_leather"
+      "item": "witchery_base:impregnated_leather"
     },
     "m": {
       "item": "minecraft:milk_bucket"

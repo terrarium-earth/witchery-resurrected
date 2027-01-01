@@ -3,19 +3,19 @@
     "items": [
       {
         "ingredient": {
-          "item": "witchery:bound_waystone"
+          "item": "witchery_base:bound_waystone"
         },
-        "action": "witchery:keep",
+        "action": "witchery_base:keep",
         "identifier": "old_waystone"
       },
       {
         "ingredient": {
-          "item": "witchery:waystone"
+          "item": "witchery_base:waystone"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:ender_dew"
+          "item": "witchery_base:ender_dew"
         }
       },
       {
@@ -28,25 +28,25 @@
   },
   "circles": [
     {
-      "glyph": "witchery:ritual_circle_glyph",
+      "glyph": "witchery_base:ritual_circle_glyph",
       "size": 1
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:portable_waystone_binding",
-    "next": "witchery:portable_waystone_copy_binding"
+    "previous": "witchery_base:portable_waystone_binding",
+    "next": "witchery_base:portable_waystone_copy_binding"
   },
   "result": {
-    "type": "witchery:item_summoning",
+    "type": "witchery_base:item_summoning",
     "stack": {
-      "id": "witchery:bound_waystone"
+      "id": "witchery_base:bound_waystone"
     },
     "actions": [
       {
-        "type": "witchery:copy_binding",
+        "type": "witchery_base:copy_binding",
         "target": "old_waystone"
       }
     ]
   },
-  "group": "witchery:setup"
+  "group": "witchery_base:setup"
 }

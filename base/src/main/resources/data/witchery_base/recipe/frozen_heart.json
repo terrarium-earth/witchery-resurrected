@@ -10,13 +10,13 @@
       "item": "minecraft:ghast_tear"
     },
     "h": {
-      "item": "witchery:creeper_heart"
+      "item": "witchery_base:creeper_heart"
     },
     "n": {
-      "item": "witchery:icy_needle"
+      "item": "witchery_base:icy_needle"
     }
   },
   "result": {
-    "id": "witchery:frozen_heart"
+    "id": "witchery_base:frozen_heart"
   }
 }

@@ -9,7 +9,7 @@
   ],
   "passes": [
     {
-      "name": "witchery:bloom",
+      "name": "witchery_base:bloom",
       "intarget": "minecraft:main",
       "outtarget": "main",
       "auxtargets": [

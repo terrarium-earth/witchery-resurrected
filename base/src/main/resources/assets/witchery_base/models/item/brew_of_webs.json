@@ -2,6 +2,6 @@
   "parent": "item/generated",
   "textures": {
     "layer0": "item/splash_potion",
-    "layer1": "witchery:item/brew_of_webs"
+    "layer1": "witchery_base:item/brew_of_webs"
   }
 }

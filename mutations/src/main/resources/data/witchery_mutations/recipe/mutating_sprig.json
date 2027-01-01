@@ -1,17 +1,17 @@
 {
-  "type": "witchery:witch_cauldron",
+  "type": "witchery_base:witch_cauldron",
   "group": "mutating_sprig",
-  "cauldron_block": "witchery:witch_cauldron",
+  "cauldron_block": "witchery_base:witch_cauldron",
   "ingredients": [
     {
       "item": "minecraft:nether_wart"
     },
     {
-      "item": "witchery:ent_twig"
+      "item": "witchery_base:ent_twig"
     }
   ],
   "trigger_ingredient": {
-    "item": "witchery:mutandis_extremis"
+    "item": "witchery_base:mutandis_extremis"
   },
   "result": {
     "id": "witchery_mutations:mutating_sprig"

@@ -18,9 +18,9 @@
       },
       {
         "ingredient": {
-          "item": "witchery:bound_waystone"
+          "item": "witchery_base:bound_waystone"
         },
-        "action": "witchery:set_location",
+        "action": "witchery_base:set_location",
         "optional": true
       }
     ],
@@ -28,16 +28,16 @@
   },
   "circles": [
     {
-      "glyph": "witchery:infernal_circle_glyph",
+      "glyph": "witchery_base:infernal_circle_glyph",
       "size": 1
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:portable_protection",
-    "next": "witchery:portable_earth_wrath"
+    "previous": "witchery_base:portable_protection",
+    "next": "witchery_base:portable_earth_wrath"
   },
   "result": {
-    "type": "witchery:earth_wrath"
+    "type": "witchery_base:earth_wrath"
   },
-  "group": "witchery:nature"
+  "group": "witchery_base:nature"
 }

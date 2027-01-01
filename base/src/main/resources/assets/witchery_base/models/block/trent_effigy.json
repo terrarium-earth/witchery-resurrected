@@ -2,8 +2,8 @@
     "parent": "block/block",
     "texture_size": [32, 32],
     "textures": {
-        "particle": "witchery:block/trent_effigy",
-        "all": "witchery:block/trent_effigy"
+        "particle": "witchery_base:block/trent_effigy",
+        "all": "witchery_base:block/trent_effigy"
     },
     "elements": [
         {

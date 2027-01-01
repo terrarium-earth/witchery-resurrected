@@ -1,19 +1,19 @@
 {
-  "type": "witchery:kettle",
+  "type": "witchery_base:kettle",
   "hat_bonus": 1,
   "power_required": 500,
   "ingredients": [
     {
-      "item": "witchery:mutandis_extremis"
+      "item": "witchery_base:mutandis_extremis"
     },
     {
-      "item": "witchery:mandrake_root"
+      "item": "witchery_base:mandrake_root"
     },
     {
-      "item": "witchery:water_artichoke_globe"
+      "item": "witchery_base:water_artichoke_globe"
     },
     {
-      "item": "witchery:tongue_of_dog"
+      "item": "witchery_base:tongue_of_dog"
     },
     {
       "item": "minecraft:golden_apple"
@@ -22,9 +22,9 @@
       "item": "minecraft:poisonous_potato"
     }
   ],
-  "heat_sources": "#witchery:heat_sources/high",
+  "heat_sources": "#witchery_base:heat_sources/high",
   "result": {
-    "id": "witchery:brew_of_the_grotesque",
+    "id": "witchery_base:brew_of_the_grotesque",
     "count": 3
   }
 }

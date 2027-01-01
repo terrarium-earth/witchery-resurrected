@@ -1,6 +1,6 @@
 {
   "parent": "block/cross",
   "textures": {
-    "cross": "witchery:block/daylightcollector2"
+    "cross": "witchery_base:block/daylightcollector2"
   }
 }

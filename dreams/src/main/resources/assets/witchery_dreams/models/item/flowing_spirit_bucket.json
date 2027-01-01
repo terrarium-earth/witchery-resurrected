@@ -1,5 +1,5 @@
 {
   "loader": "neoforge:fluid_container",
   "parent": "neoforge:item/bucket",
-  "fluid": "witchery:spirit"
+  "fluid": "witchery_base:spirit"
 }

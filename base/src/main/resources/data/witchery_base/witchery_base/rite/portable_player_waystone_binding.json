@@ -3,12 +3,12 @@
     "items": [
       {
         "ingredient": {
-          "item": "witchery:waystone"
+          "item": "witchery_base:waystone"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:ender_dew"
+          "item": "witchery_base:ender_dew"
         }
       },
       {
@@ -18,42 +18,42 @@
       },
       {
         "ingredient": {
-          "item": "witchery:icy_needle"
+          "item": "witchery_base:icy_needle"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:charged_attuned_stone"
+          "item": "witchery_base:charged_attuned_stone"
         },
         "returns": {
-          "type": "witchery:copy_data",
-          "item": "witchery:attuned_stone"
+          "type": "witchery_base:copy_data",
+          "item": "witchery_base:attuned_stone"
         }
       }
     ]
   },
   "circles": [
     {
-      "glyph": "witchery:ritual_circle_glyph",
+      "glyph": "witchery_base:ritual_circle_glyph",
       "size": 1
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:player_waystone_binding",
-    "next": "witchery:attuned_stone_charging"
+    "previous": "witchery_base:player_waystone_binding",
+    "next": "witchery_base:attuned_stone_charging"
   },
   "name_type": "by_path",
   "name_path": "player_waystone_binding",
   "result": {
-    "type": "witchery:item_summoning",
+    "type": "witchery_base:item_summoning",
     "stack": {
-      "id": "witchery:blooded_waystone"
+      "id": "witchery_base:blooded_waystone"
     },
     "actions": [
       {
-        "type": "witchery:entity_binding"
+        "type": "witchery_base:entity_binding"
       }
     ]
   },
-  "group": "witchery:setup"
+  "group": "witchery_base:setup"
 }

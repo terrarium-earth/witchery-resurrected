@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "witchery:block/hanging_signs/rowan"
+      "model": "witchery_base:block/hanging_signs/rowan"
     }
   }
 }

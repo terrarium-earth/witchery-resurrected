@@ -1,8 +1,8 @@
 {
     "ambientocclusion": false,
     "textures": {
-        "particle": "witchery:block/spanish_moss",
-        "vine": "witchery:block/spanish_moss"
+        "particle": "witchery_base:block/spanish_moss",
+        "vine": "witchery_base:block/spanish_moss"
     },
     "elements": [
         {   "from": [ 0, 0, 0.8 ],

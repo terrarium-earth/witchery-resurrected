@@ -3,12 +3,12 @@
     "items": [
       {
         "ingredient": {
-          "item": "witchery:diamond_vapor"
+          "item": "witchery_base:diamond_vapor"
         }
       },
       {
         "ingredient": {
-          "item": "witchery:exhale_of_the_horned_one"
+          "item": "witchery_base:exhale_of_the_horned_one"
         }
       },
       {
@@ -18,10 +18,10 @@
       },
       {
         "ingredient": {
-          "item": "witchery:arthana"
+          "item": "witchery_base:arthana"
         },
         "returns": {
-          "type": "witchery:self"
+          "type": "witchery_base:self"
         }
       },
       {
@@ -34,17 +34,17 @@
   },
   "circles": [
     {
-      "glyph": "witchery:infernal_circle_glyph",
+      "glyph": "witchery_base:infernal_circle_glyph",
       "size": 1
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:expensive_wither_summoning",
-    "next": "witchery:spectral_familiar_summoning"
+    "previous": "witchery_base:expensive_wither_summoning",
+    "next": "witchery_base:spectral_familiar_summoning"
   },
   "result": {
-    "type": "witchery:entity_summoning",
+    "type": "witchery_base:entity_summoning",
     "entity": "minecraft:witch"
   },
-  "group": "witchery:summons"
+  "group": "witchery_base:summons"
 }

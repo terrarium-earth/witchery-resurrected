@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "witchery:block/light"
+      "model": "witchery_base:block/light"
     }
   }
 }

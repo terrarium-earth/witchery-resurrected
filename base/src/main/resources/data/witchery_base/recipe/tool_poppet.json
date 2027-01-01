@@ -7,16 +7,16 @@
   ],
   "key": {
     "a": {
-      "item": "witchery:reek_of_misfortune"
+      "item": "witchery_base:reek_of_misfortune"
     },
     "b": {
-      "item": "witchery:drop_of_luck"
+      "item": "witchery_base:drop_of_luck"
     },
     "#": {
-      "item": "witchery:poppet"
+      "item": "witchery_base:poppet"
     }
   },
   "result": {
-    "id": "witchery:tool_protection_poppet"
+    "id": "witchery_base:tool_protection_poppet"
   }
 }

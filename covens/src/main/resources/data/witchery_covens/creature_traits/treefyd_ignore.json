@@ -1,7 +1,7 @@
 {
-  "type": "witchery:entity_type",
-  "entity_type": "witchery:coven_witch",
+  "type": "witchery_base:entity_type",
+  "entity_type": "witchery_base:coven_witch",
   "traits": [
-    "witchery:treefyd_ignore"
+    "witchery_base:treefyd_ignore"
   ]
 }

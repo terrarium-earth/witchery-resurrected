@@ -3,7 +3,7 @@
     "items": [
       {
         "ingredient": {
-          "item": "witchery:bound_waystone"
+          "item": "witchery_base:bound_waystone"
         },
         "identifier": "location_waystone"
       }
@@ -11,19 +11,19 @@
   },
   "circles": [
     {
-      "glyph": "witchery:otherwhere_circle_glyph",
+      "glyph": "witchery_base:otherwhere_circle_glyph",
       "size": 1
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:glyphic_transformation",
-    "next": "witchery:creature_waystone_transposition"
+    "previous": "witchery_base:glyphic_transformation",
+    "next": "witchery_base:creature_waystone_transposition"
   },
   "name_type": "by_path",
   "name_path": "waystone_transposition",
   "result": {
-    "type": "witchery:waystone_transposition",
+    "type": "witchery_base:waystone_transposition",
     "target": "location_waystone"
   },
-  "group": "witchery:transposition"
+  "group": "witchery_base:transposition"
 }

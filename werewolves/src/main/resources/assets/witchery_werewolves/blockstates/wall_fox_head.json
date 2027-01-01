@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "witchery:block/wall_fox_head"
+      "model": "witchery_base:block/wall_fox_head"
     }
   }
 }

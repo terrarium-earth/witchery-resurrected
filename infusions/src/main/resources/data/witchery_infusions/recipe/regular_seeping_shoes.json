@@ -7,16 +7,16 @@
   ],
   "key": {
     "r": {
-      "item": "witchery:redstone_soup"
+      "item": "witchery_base:redstone_soup"
     },
     "s": {
-      "item": "witchery:whiff_of_magic"
+      "item": "witchery_base:whiff_of_magic"
     },
     "h": {
       "item": "witchery_infusions:witches_hand"
     },
     "l": {
-      "item": "witchery:impregnated_leather"
+      "item": "witchery_base:impregnated_leather"
     },
     "m": {
       "item": "minecraft:milk_bucket"

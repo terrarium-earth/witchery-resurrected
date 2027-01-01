@@ -2,8 +2,8 @@
     "texture_size": [96, 96],
     "textures": {
         "1": "minecraft:block/red_wool",
-        "3": "witchery:block/altar",
-        "particle": "witchery:block/altar"
+        "3": "witchery_base:block/altar",
+        "particle": "witchery_base:block/altar"
     },
     "elements": [
         {

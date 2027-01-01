@@ -2,8 +2,8 @@
     "parent": "block/block",
     "texture_size": [32, 32],
     "textures": {
-        "0": "witchery:block/brazier",
-        "particle": "witchery:block/brazier"
+        "0": "witchery_base:block/brazier",
+        "particle": "witchery_base:block/brazier"
     },
     "elements": [
         {

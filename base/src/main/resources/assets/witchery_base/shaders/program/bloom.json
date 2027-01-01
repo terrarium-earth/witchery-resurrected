@@ -5,7 +5,7 @@
     "dstrgb": "1"
   },
   "vertex": "sobel",
-  "fragment": "witchery:bloom",
+  "fragment": "witchery_base:bloom",
   "attributes": [
     "Position"
   ],

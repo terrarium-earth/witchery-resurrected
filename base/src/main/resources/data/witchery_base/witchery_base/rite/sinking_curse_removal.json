@@ -3,13 +3,13 @@
     "items": [
       {
         "ingredient": {
-          "item": "witchery:bound_taglock_kit"
+          "item": "witchery_base:bound_taglock_kit"
         },
         "identifier": "target"
       },
       {
         "ingredient": {
-          "item": "witchery:breath_of_the_goddess"
+          "item": "witchery_base:breath_of_the_goddess"
         }
       },
       {
@@ -24,7 +24,7 @@
       },
       {
         "ingredient": {
-          "item": "witchery:brew_of_the_depths"
+          "item": "witchery_base:brew_of_the_depths"
         }
       }
     ],
@@ -32,25 +32,25 @@
   },
   "circles": [
     {
-      "glyph": "witchery:ritual_circle_glyph",
+      "glyph": "witchery_base:ritual_circle_glyph",
       "size": 1
     }
   ],
   "sorting_hints": {
-    "previous": "witchery:insanity_curse_removal",
-    "next": "witchery:overheating_curse_removal"
+    "previous": "witchery_base:insanity_curse_removal",
+    "next": "witchery_base:overheating_curse_removal"
   },
   "result": {
-    "type": "witchery:curse_removal",
+    "type": "witchery_base:curse_removal",
     "target": "target",
-    "curse": "witchery:sinking",
+    "curse": "witchery_base:sinking",
     "caster_buffs": [
       {
         "buff": 1,
         "predicate": {
           "type_specific": {
-            "type": "witchery:familiar_present",
-            "powers": "#witchery:familiar_power/curse_mastery"
+            "type": "witchery_base:familiar_present",
+            "powers": "#witchery_base:familiar_power/curse_mastery"
           }
         }
       }
@@ -60,5 +60,5 @@
       "6": 2
     }
   },
-  "group": "witchery:curse"
+  "group": "witchery_base:curse"
 }

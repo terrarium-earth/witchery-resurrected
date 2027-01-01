@@ -2,8 +2,8 @@
 	"format_version": "1.9.0",
 	"credit": "~Esét Kalenko",
 	"textures": {
-		"0": "witchery:block/candelabra",
-		"particle": "witchery:block/candelabra"
+		"0": "witchery_base:block/candelabra",
+		"particle": "witchery_base:block/candelabra"
 	},
 	"elements": [
 		{

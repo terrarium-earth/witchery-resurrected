@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "witchery:item/bound_taglock_kit"
+    "layer0": "witchery_base:item/bound_taglock_kit"
   }
 }

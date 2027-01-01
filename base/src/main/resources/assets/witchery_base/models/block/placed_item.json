@@ -1,5 +1,5 @@
 {
   "textures": {
-    "particle": "witchery:block/altar"
+    "particle": "witchery_base:block/altar"
   }
 }

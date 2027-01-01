@@ -1,6 +1,6 @@
 {
-  "parent": "witchery:block/glyph/base",
+  "parent": "witchery_base:block/glyph/base",
   "textures": {
-    "symbol": "witchery:block/glyph/ni"
+    "symbol": "witchery_base:block/glyph/ni"
   }
 }

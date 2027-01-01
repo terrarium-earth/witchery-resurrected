@@ -1,28 +1,28 @@
 {
-  "type": "witchery:kettle",
+  "type": "witchery_base:kettle",
   "hat_bonus": 1,
   "ingredients": [
     {
-      "item": "witchery:rowan_sapling"
+      "item": "witchery_base:rowan_sapling"
     },
     {
-      "item": "witchery:alder_sapling"
+      "item": "witchery_base:alder_sapling"
     },
     {
-      "item": "witchery:hawthorn_sapling"
+      "item": "witchery_base:hawthorn_sapling"
     },
     {
-      "item": "witchery:tongue_of_dog"
+      "item": "witchery_base:tongue_of_dog"
     },
     {
-      "item": "witchery:mandrake_root"
+      "item": "witchery_base:mandrake_root"
     },
     {
       "item": "minecraft:poppy"
     }
   ],
   "result": {
-    "id": "witchery:brew_of_sprouting",
+    "id": "witchery_base:brew_of_sprouting",
     "count": 3
   }
 }

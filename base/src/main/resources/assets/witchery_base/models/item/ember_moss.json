@@ -1,7 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "witchery:block/ember_moss"
+    "layer0": "witchery_base:block/ember_moss"
   }
 }
 

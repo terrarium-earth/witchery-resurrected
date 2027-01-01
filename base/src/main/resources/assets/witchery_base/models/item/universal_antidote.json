@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "witchery:item/universal_antidote"
+    "layer0": "witchery_base:item/universal_antidote"
   }
 }
