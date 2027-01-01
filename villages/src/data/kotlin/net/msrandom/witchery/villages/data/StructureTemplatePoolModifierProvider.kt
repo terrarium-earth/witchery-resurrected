@@ -288,7 +288,7 @@ class StructureTemplatePoolModifierProvider(
                 ),
                 false,
             )
-            .add(
+            /*.add(
                 PlainVillagePools.START,
                 listOf(
                     AddNewStructureTemplates(
@@ -315,7 +315,7 @@ class StructureTemplatePoolModifierProvider(
                 ),
                 false,
             )
-/*            .add(
+            .add(
                 TaigaVillagePools.START,
                 listOf(
                     AddNewStructureTemplates(
