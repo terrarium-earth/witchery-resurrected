@@ -18,6 +18,7 @@ import net.neoforged.neoforge.registries.datamaps.DataMapType
 interface EffectBrewAction {
     val capacityRequired: Int
     val name: Component
+    val description: Component
 }
 
 abstract class BrewAction protected constructor(

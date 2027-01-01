@@ -144,7 +144,7 @@ abstract class AbstractTileEntityWitchCauldron(
             0
         }
 
-        var powerScale = 1.4f
+        var powerScale = RITUAL_POWER_COST_FACTOR
 
         if (smallSafe) {
             powerScale -= 0.2f
@@ -621,6 +621,8 @@ abstract class AbstractTileEntityWitchCauldron(
     companion object {
         const val CAPACITY_PER_BUCKET = 3
         const val INITIAL_RITUAL_STAGES = 20
+
+        const val RITUAL_POWER_COST_FACTOR = 1.4f
     }
 
     private data class PowerRequirements(val value: Int, val powered: Boolean, val risk: Int)

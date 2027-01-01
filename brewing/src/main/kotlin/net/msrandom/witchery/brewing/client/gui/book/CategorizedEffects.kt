@@ -94,10 +94,6 @@ private class CapacityChapterPage(val effects: List<Pair<Item, EffectBrewAction>
         for ((item, effect) in effects) {
             screen.renderItem(guiGraphics, item.defaultInstance, x, y, mouseX, mouseY)
 
-            val height = font.wordWrapHeight(effect.name, 93)
-
-            y + 3
-
             guiGraphics.drawWordWrap(font, effect.name, x + 20, y + 3, 93, 0)
 
             y += 20

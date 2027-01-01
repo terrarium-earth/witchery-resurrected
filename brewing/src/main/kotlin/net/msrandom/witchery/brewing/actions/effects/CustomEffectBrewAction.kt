@@ -38,6 +38,9 @@ class CustomEffectBrewAction(
     override val name: Component
         get() = brewEffect.name
 
+    override val description: Component
+        get() = brewEffect.description
+
     override val effectFactory: BrewBuilder.(stack: ItemStack) -> BlockItemBrewEffectInstance? = effect@{
         if (
             brewEffect.type != BrewEffect.BrewEffectType.EXCLUSIVE_EFFECT &&
