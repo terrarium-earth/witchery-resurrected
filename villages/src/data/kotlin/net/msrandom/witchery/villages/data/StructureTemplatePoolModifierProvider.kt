@@ -245,7 +245,8 @@ class StructureTemplatePoolModifierProvider(
                     AddNewStructureTemplates(
                         listOf(
                             piece("apothecary/desert"),
-                            bookshop("desert", 1),
+                            piece("apothecary/desert_runes"),
+                            bookshop("desert", 2),
                         )
                     )
                 ),
@@ -257,6 +258,7 @@ class StructureTemplatePoolModifierProvider(
                     AddNewStructureTemplates(
                         listOf(
                             piece("apothecary/snowy"),
+                            piece("apothecary/snowy_runes"),
                             bookshop("snowy", 1),
                         )
                     )
@@ -269,6 +271,7 @@ class StructureTemplatePoolModifierProvider(
                     AddNewStructureTemplates(
                         listOf(
                             piece("apothecary/taiga"),
+                            piece("apothecary/taiga_runes"),
                             bookshop("taiga", 1),
                         )
                     )
@@ -281,6 +284,7 @@ class StructureTemplatePoolModifierProvider(
                     AddNewStructureTemplates(
                         listOf(
                             piece("apothecary/savanna"),
+                            piece("apothecary/savanna_runes"),
                             bookshop("savanna", 1),
                         )
                     )
