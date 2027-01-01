@@ -68,7 +68,9 @@ object SpiritWorldDataHandler {
 
         run {
             // Clear neoforge data since neo doesn't override it if loading data without them
-            persistentData.allKeys.forEach(persistentData::remove)
+            for (key in persistentData.allKeys.toList()) {
+                persistentData.remove(key)
+            }
 
             for (attachment in NeoForgeRegistries.ATTACHMENT_TYPES) {
                 removeData(attachment)
