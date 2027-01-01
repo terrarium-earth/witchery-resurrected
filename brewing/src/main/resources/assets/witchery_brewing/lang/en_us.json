@@ -234,6 +234,9 @@
 
   "item.witchery_brewing.witches_brews_book.bottling": "Once one is satisfied with their concoction, glass bottles are used to contain it for later use. Inexperienced witches will waste most of the brew, but practice improves this, and certain brews may greatly aid after even minimal experience with bottling.",
 
+  "item.witchery_brewing.witches_brews_book.tooltip.power": "Power: %s (%s for rituals and recipes)",
+  "item.witchery_brewing.witches_brews_book.tooltip.heat_source": "Heat Source: %s",
+
   "item.witchery_brewing.witches_brews_book.section.power": "Power",
   "item.witchery_brewing.witches_brews_book.section.duration": "Duration",
   "item.witchery_brewing.witches_brews_book.section.modifiers": "Modifiers",
@@ -370,7 +373,7 @@
   "effect.witchery_brewing.absorb_magic.description": "Convert magical damage into infusion power.",
   "effect.witchery_brewing.reincarnate.description": "When the creature dies, they will be reincarnated as another creature, the power of which is determined by the potion power.",
   "effect.witchery_brewing.moonshine.description": "Alcohol makes you feel less pain, but get hungry instead, and occasionally dizzy.",
-  "effect.witchery_brewing.stout_belly.description": "Removes the dizzy effects of [Moonshine].",
+  "effect.witchery_brewing.stout_belly.description": "Removes the dizzy effects of Moonshine.",
   "effect.witchery_brewing.gas_mask.description": "Makes you immune to negative effects from brew-based gas clouds",
   "effect.witchery_brewing.drain_magic.description": "Drains the magical power from the victim.",
   "effect.witchery_brewing.sticky_items.description": "Keep your inventory items when you die.",

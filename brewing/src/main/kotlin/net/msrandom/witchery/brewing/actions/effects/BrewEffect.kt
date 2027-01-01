@@ -24,8 +24,14 @@ abstract class BrewEffect(val color: Int) {
     open val type
         get() = BrewEffectType.BREW_EFFECT
 
-    open val name: Component
-        get() = makeDescriptionId("brew", REGISTRY.getKey(this)).asTranslated
+    val name: Component
+        get() = descriptionId.asTranslated
+
+    val description: Component
+        get() = "$descriptionId.description".asTranslated
+
+    val descriptionId: String
+        get() = makeDescriptionId("brew", REGISTRY.getKey(this))
 
     open val isInstant
         get() = true

@@ -6,14 +6,17 @@ import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.Holder
 import net.minecraft.core.HolderSet
+import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.chat.Component
 import net.minecraft.network.codec.StreamCodec
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.ExtraCodecs
 import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
+import net.msrandom.witchery.brewing.WitcheryBrewing
 import net.msrandom.witchery.brewing.actions.BrewBuilder
 import net.msrandom.witchery.brewing.actions.BrewAction
 import net.msrandom.witchery.brewing.actions.BrewActionType
@@ -71,6 +74,20 @@ class MobEffectBrewAction(
 
     override val name: Component
         get() = normalPotion.value().descriptionId.asTranslated
+
+    override val description: Component
+        get() {
+            val effect = normalPotion.value()
+
+            val id = BuiltInRegistries.MOB_EFFECT.getKey(effect)
+                ?: return "${effect.descriptionId}.description".asTranslated
+
+            return if (id.namespace == ResourceLocation.DEFAULT_NAMESPACE) {
+                "effect.${WitcheryBrewing.MOD_ID}.${id.path}.description".asTranslated
+            } else {
+                "${effect.descriptionId}.description".asTranslated
+            }
+        }
 
     override val effectFactory: BrewBuilder.(ItemStack) -> PotionItemBrewEffectInstance? = effect@{
         val potion = if (modifiers.inverted) {

@@ -3,45 +3,34 @@ package net.msrandom.witchery.brewing.client.gui.book
 import com.mojang.blaze3d.pipeline.TextureTarget
 import com.mojang.blaze3d.platform.GlStateManager
 import com.mojang.blaze3d.systems.RenderSystem
-import com.mojang.blaze3d.vertex.BufferUploader
-import com.mojang.blaze3d.vertex.DefaultVertexFormat
-import com.mojang.blaze3d.vertex.Tesselator
-import com.mojang.blaze3d.vertex.VertexFormat
-import com.mojang.blaze3d.vertex.VertexSorting
+import com.mojang.blaze3d.vertex.*
 import it.unimi.dsi.fastutil.objects.Object2IntLinkedOpenHashMap
 import it.unimi.dsi.fastutil.objects.Object2IntMap
-import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.Button
-import net.minecraft.client.gui.components.Button.DEFAULT_NARRATION
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
-import net.minecraft.tags.TagKey
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.crafting.RecipeHolder
-import net.minecraft.world.level.biome.Biome
-import net.msrandom.witchery.brewing.actions.BrewAction
-import net.msrandom.witchery.brewing.actions.CapacityBrewAction
-import net.msrandom.witchery.brewing.actions.DispersalBrewAction
-import net.msrandom.witchery.brewing.actions.EffectBrewAction
-import net.msrandom.witchery.brewing.actions.EffectModifierBrewAction
-import net.msrandom.witchery.brewing.actions.QuaffingSpeedBrewAction
-import net.msrandom.witchery.brewing.actions.UpgradeBrewAction
+import net.msrandom.witchery.block.entity.AbstractTileEntityWitchCauldron
+import net.msrandom.witchery.brewing.actions.*
+import net.msrandom.witchery.cauldron.BrewItemDataManager
 import net.msrandom.witchery.client.gui.book.WitcheryGuiTextBook
 import net.msrandom.witchery.client.resources.WitcheryShaderReloader
 import net.msrandom.witchery.init.data.recipes.WitcheryCustomRecipeTypes
 import net.msrandom.witchery.recipe.CauldronRecipe
+import net.msrandom.witchery.util.WitcheryBookUtils
 import net.msrandom.witchery.util.asComponent
 import net.msrandom.witchery.util.asTranslated
+import net.msrandom.witchery.util.translationComponent
 import net.neoforged.bus.api.Event
 import net.neoforged.bus.api.ICancellableEvent
 import net.neoforged.neoforge.client.ClientHooks
 import net.neoforged.neoforge.common.NeoForge
-import net.neoforged.neoforge.common.Tags
 import org.joml.Matrix4f
 
 class BrewingBookScreen(stack: ItemStack, private val hand: InteractionHand) : WitcheryGuiTextBook(stack, 0x2E2E2E) {
@@ -178,7 +167,39 @@ class BrewingBookScreen(stack: ItemStack, private val hand: InteractionHand) : W
         guiGraphics.renderFakeItem(stack, x, y)
 
         if (mouseX > x && mouseY > y && mouseX < x + 16 && mouseY < y + 16) {
-            guiGraphics.renderTooltip(font, stack, mouseX, mouseY)
+            val tooltipComponents = getTooltipFromItem(this.minecraft, stack).toMutableList()
+
+            val action = BrewAction.forItem(stack.item)
+
+            val powerRequired = BrewItemDataManager.getPower(stack.item)
+            val heatSourcesRequired = BrewItemDataManager.requiredHeatSources(stack.item)
+
+            if (powerRequired > 0) {
+                tooltipComponents.add(
+                    translationComponent(
+                        "${this.stack.descriptionId}.tooltip.power",
+                        powerRequired,
+                        (powerRequired * AbstractTileEntityWitchCauldron.RITUAL_POWER_COST_FACTOR).toInt(),
+                    )
+                )
+            }
+
+            if (heatSourcesRequired != null) {
+                val heatSourceDescription = WitcheryBookUtils.getCurrentName(heatSourcesRequired.map { { it.value().descriptionId.asTranslated } }, time)
+
+                tooltipComponents.add(
+                    translationComponent(
+                        "${this.stack.descriptionId}.tooltip.heat_source",
+                        heatSourceDescription,
+                    )
+                )
+            }
+
+            if (action is EffectBrewAction) {
+                tooltipComponents.add(action.description)
+            }
+
+            guiGraphics.renderTooltip(font, tooltipComponents, stack.getTooltipImage(), stack, mouseX, mouseY)
         }
     }
 
