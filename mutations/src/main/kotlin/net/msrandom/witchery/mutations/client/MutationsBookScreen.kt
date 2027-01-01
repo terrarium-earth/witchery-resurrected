@@ -146,7 +146,7 @@ class MutationsBookScreen(stack: ItemStack, hand: InteractionHand) : WitcheryGui
 
         val margin = 15
         val baseX = (width - bookWidth) / 2 + margin
-        val baseY = 25
+        val baseY = 20
         val font = minecraft!!.font
 
         if (page > 0) {
@@ -159,10 +159,10 @@ class MutationsBookScreen(stack: ItemStack, hand: InteractionHand) : WitcheryGui
             val usableWidth = bookWidth / 2 - margin * 2
             guiGraphics.drawString(font, title, baseX + (usableWidth - titleWidth) / 2, baseY, 0, false)
 
-            guiGraphics.drawMultilineText(font, "$descriptionId.description", baseX, baseY + font.lineHeight * 2, 100, 0)
+            guiGraphics.drawMultilineText(font, "$descriptionId.description", baseX, baseY + font.lineHeight * 2 - 3, 100, 0)
 
             val x = baseX + bookWidth / 2 + 45 - margin
-            val y = baseY + 70
+            val y = baseY + 75
 
             val poseStack = guiGraphics.pose()
             poseStack.pushPose()

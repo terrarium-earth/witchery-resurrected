@@ -1,9 +1,13 @@
 package net.msrandom.witchery.brewing.client.gui.book
 
+import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.network.chat.Component
 import net.minecraft.world.item.Item
 import net.msrandom.witchery.brewing.actions.EffectBrewAction
+import net.msrandom.witchery.brewing.actions.effects.BrewEffect
+import net.msrandom.witchery.brewing.actions.effects.CustomEffectBrewAction
 import net.msrandom.witchery.brewing.client.gui.book.BrewingBookScreen.Chapter
 import net.msrandom.witchery.brewing.client.gui.book.BrewingBookScreen.Page
 import net.msrandom.witchery.brewing.item.BrewingItems
@@ -48,18 +52,20 @@ class CategorizedEffects(effects: List<Pair<Item, EffectBrewAction>>) : Chapter,
 }
 
 private class CapacityChapter(parent: CategorizedEffects, capacity: Int, effects: List<Pair<Item, EffectBrewAction>>) : Chapter {
-    override val pages: Iterable<Page> = effects.chunked(6).map(::CapacityChapterPage)
-
-    override val subchapters get() = emptyList<Chapter>()
-
-    override val title = if (effects.size == 1) {
-        effects.first().second.name
+    private val capacityTitle = if (effects.size == 1 && effects.first().second is CustomEffectBrewAction && (effects.first().second as CustomEffectBrewAction).brewEffect.type == BrewEffect.BrewEffectType.RITUAL) {
+        null
     } else {
         translationComponent("${BrewingItems.witchesBrewsBook.descriptionId}.capacity_chapter", parent.formatNumber(capacity - 1))
     }
+
+    override val pages: Iterable<Page> = effects.chunked(6).map { CapacityChapterPage(it, capacityTitle) }
+
+    override val subchapters get() = emptyList<Chapter>()
+
+    override val title = capacityTitle ?: effects.first().second.name
 }
 
-private class CapacityChapterPage(val effects: List<Pair<Item, EffectBrewAction>>) : Page {
+private class CapacityChapterPage(val effects: List<Pair<Item, EffectBrewAction>>, private val capacityTitle: Component?) : Page {
     override fun render(
         guiGraphics: GuiGraphics,
         screen: BrewingBookScreen,
@@ -71,11 +77,29 @@ private class CapacityChapterPage(val effects: List<Pair<Item, EffectBrewAction>
         mouseY: Int,
     ) {
         val font = Minecraft.getInstance().font
-        var y = y
+
+        if (capacityTitle != null) {
+            guiGraphics.drawString(
+                font,
+                capacityTitle.copy().withStyle(ChatFormatting.ITALIC),
+                x + font.width(capacityTitle) / 2 + 2,
+                y,
+                0,
+                false
+            )
+        }
+
+        var y = y + 9
 
         for ((item, effect) in effects) {
             screen.renderItem(guiGraphics, item.defaultInstance, x, y, mouseX, mouseY)
-            guiGraphics.drawString(font, effect.name, x + 20, y, 0, false)
+
+            val height = font.wordWrapHeight(effect.name, 93)
+
+            y + 3
+
+            guiGraphics.drawWordWrap(font, effect.name, x + 20, y + 3, 93, 0)
+
             y += 20
         }
     }

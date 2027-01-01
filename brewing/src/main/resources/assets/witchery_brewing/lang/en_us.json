@@ -223,9 +223,9 @@
 
   "item.witchery_brewing.witches_brews_book.capacity.description": "Added in order at the start of your brew, any of the following reagents may be skipped as long as the sum permits the contents of your spell.",
 
-  "item.witchery_brewing.witches_brews_book.effects.1": "A Practitioner may add any number of effects to their brew so long as the total combined value of their effects (before potency and duration modifiers) does not exceed the tincture’s capacity. Also, before each ingredient one can add, in order,",
-  "item.witchery_brewing.witches_brews_book.effects.2.effect_strength": "to increase the strength of the effect, and/or ",
-  "item.witchery_brewing.witches_brews_book.effects.2.effect_duration": "to increase the duration to 2x, 3x, or 4x the base length.",
+  "item.witchery_brewing.witches_brews_book.effects": "A Practitioner may add any number of effects to their brew so long as the total combined value of their effects (before potency and duration modifiers) does not exceed the tincture’s capacity. Also, before each ingredient one can add, in order,",
+  "item.witchery_brewing.witches_brews_book.effect_strength": "to increase the strength of the effect, and/or ",
+  "item.witchery_brewing.witches_brews_book.effect_duration": "to increase the duration to 2x, 3x, or 4x the base length.",
 
   "item.witchery_brewing.witches_brews_book.modifiers": "Beyond the standard evocations a Witch might invoke in their elixir, a witch may also add a number of other items to change the behavior of the magic once released into the world.",
 

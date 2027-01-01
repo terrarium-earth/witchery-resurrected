@@ -29,7 +29,7 @@ class CustomEffectBrewAction(
     nullifiers: HolderSet<Item>,
     yieldPenalty: Int,
     hidden: Boolean,
-    private val brewEffect: BrewEffect,
+    val brewEffect: BrewEffect,
     private val duration: Int,
     override val capacityRequired: Int,
 ) : BrewAction(nullifiers, yieldPenalty, hidden), EffectBrewAction {

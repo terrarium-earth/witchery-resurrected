@@ -38,6 +38,12 @@ abstract class WitcheryGuiColoredBook(protected val stack: ItemStack, private va
         protected val BACK_BUTTON_SPRITES = WidgetSprites(BACK_BUTTON, BACK_BUTTON, BACK_BUTTON_HIGHLIGHTED)
 
         @JvmField
+        val TEXT_BOOKMARK = WitcheryResurrected.identifier("text_bookmark")
+
+        @JvmField
+        val HIGHLIGHTED_TEXT_BOOKMARK = WitcheryResurrected.identifier("text_bookmark_highlighted")
+
+        @JvmField
         val HAND_DRAWN_RENDER_TYPE: RenderType = RenderType.create(
             "hand_drawn_book",
             DefaultVertexFormat.BLOCK,

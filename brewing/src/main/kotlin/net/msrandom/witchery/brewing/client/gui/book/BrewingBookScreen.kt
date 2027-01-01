@@ -8,15 +8,22 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat
 import com.mojang.blaze3d.vertex.Tesselator
 import com.mojang.blaze3d.vertex.VertexFormat
 import com.mojang.blaze3d.vertex.VertexSorting
+import it.unimi.dsi.fastutil.objects.Object2IntLinkedOpenHashMap
+import it.unimi.dsi.fastutil.objects.Object2IntMap
+import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.components.Button
+import net.minecraft.client.gui.components.Button.DEFAULT_NARRATION
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
+import net.minecraft.tags.TagKey
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.crafting.RecipeHolder
+import net.minecraft.world.level.biome.Biome
 import net.msrandom.witchery.brewing.actions.BrewAction
 import net.msrandom.witchery.brewing.actions.CapacityBrewAction
 import net.msrandom.witchery.brewing.actions.DispersalBrewAction
@@ -29,10 +36,12 @@ import net.msrandom.witchery.client.resources.WitcheryShaderReloader
 import net.msrandom.witchery.init.data.recipes.WitcheryCustomRecipeTypes
 import net.msrandom.witchery.recipe.CauldronRecipe
 import net.msrandom.witchery.util.asComponent
+import net.msrandom.witchery.util.asTranslated
 import net.neoforged.bus.api.Event
 import net.neoforged.bus.api.ICancellableEvent
 import net.neoforged.neoforge.client.ClientHooks
 import net.neoforged.neoforge.common.NeoForge
+import net.neoforged.neoforge.common.Tags
 import org.joml.Matrix4f
 
 class BrewingBookScreen(stack: ItemStack, private val hand: InteractionHand) : WitcheryGuiTextBook(stack, 0x2E2E2E) {
@@ -43,10 +52,14 @@ class BrewingBookScreen(stack: ItemStack, private val hand: InteractionHand) : W
 
     private val itemTarget = TextureTarget(100, 100, true, Minecraft.ON_OSX)
 
+    private val chapterStarts: Object2IntMap<Chapter> = Object2IntLinkedOpenHashMap<Chapter>()
+
     private val pages = buildList {
         val chapters = mutableListOf<Chapter>()
 
         fun addChapter(chapter: Chapter) {
+            chapterStarts.put(chapter, size)
+
             addAll(chapter.pages)
             chapter.subchapters.forEach(::addChapter)
         }
@@ -128,6 +141,23 @@ class BrewingBookScreen(stack: ItemStack, private val hand: InteractionHand) : W
         nextPageButton.visible = page < pages.size - 1
         previousPageButton.visible = page > 0
         firstPageButton.visible = previousPageButton.visible
+
+        val x = (width - 192) / 2
+
+        var i = 0
+
+        for ((chapter, page) in chapterStarts) {
+            addRenderableWidget(
+                Bookmark(
+                    x + 160,
+                    12 * i + 10,
+                    page,
+                    chapter.title,
+                )
+            )
+
+            ++i
+        }
     }
 
     override fun render(guiGraphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
@@ -230,6 +260,30 @@ class BrewingBookScreen(stack: ItemStack, private val hand: InteractionHand) : W
             isCanceled = true
 
             callback(chapter)
+        }
+    }
+
+    private inner class Bookmark(x: Int, y: Int, val page: Int, label: Component) :
+        Button(x, y, font.width(label) + 3, 11, label, {
+            this@BrewingBookScreen.page = page
+            init()
+        }, DEFAULT_NARRATION) {
+
+        override fun renderWidget(guiGraphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
+            if (!visible) {
+                return
+            }
+
+            val hovered = mouseX >= x && mouseY >= y && mouseX < x + width && mouseY < y + height
+            guiGraphics.setColor(1.0f, 1.0f, 1.0f, 1.0f)
+
+            if (hovered) {
+                guiGraphics.blitSprite(HIGHLIGHTED_TEXT_BOOKMARK, x, y, width, height)
+            } else {
+                guiGraphics.blitSprite(TEXT_BOOKMARK, x, y, width, height)
+            }
+
+            guiGraphics.drawString(Minecraft.getInstance().font, message, x + 2, y + 2, 0, false)
         }
     }
 }

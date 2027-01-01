@@ -4,6 +4,7 @@ import net.minecraft.ChatFormatting
 import net.minecraft.core.Holder
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.ResourceLocation
+import net.minecraft.tags.BiomeTags
 import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.item.Item
@@ -25,6 +26,7 @@ import net.msrandom.witchery.util.OR_LITERAL
 import net.msrandom.witchery.util.OR_TRANSLATION_KEY
 import net.msrandom.witchery.util.toolTipKey
 import net.neoforged.fml.ModContainer
+import net.neoforged.neoforge.common.Tags
 import net.neoforged.neoforge.common.data.LanguageProvider
 import org.apache.commons.lang3.StringUtils
 
@@ -395,6 +397,14 @@ fun LanguageProvider.addWitcheryTranslations(modContainer: ModContainer) {
     lang(WitcheryEntities.treefyd)
     lang(WitcheryGeneralItems.treefydSeeds, "Treefyd Seed")
     lang(WitcheryIngredientItems.toeOfFrog)
+
+    add(BiomeTags.IS_BEACH, "Beach")
+    add(BiomeTags.IS_FOREST, "Forest")
+    add(BiomeTags.IS_BADLANDS, "Badlands")
+    add(BiomeTags.IS_MOUNTAIN, "Mountain")
+    add(BiomeTags.IS_SAVANNA, "Savanna")
+    add(BiomeTags.IS_RIVER, "River")
+    add(BiomeTags.IS_OCEAN, "Ocean")
 
     lang("rite.witchery.natures_power", "Rite of Nature's Power")
     lang("rite.witchery.natures_power.info", "Release nature on a barren area.")

@@ -1,5 +1,6 @@
 package net.msrandom.witchery.brewing.client.gui.book
 
+import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphics
@@ -25,11 +26,25 @@ class TitlePage : Page {
     ) {
         val font = Minecraft.getInstance().font
 
+        val title = BrewingItems.witchesBrewsBook
+            .description
+            .copy()
+            .withStyle(ChatFormatting.BOLD)
+            .withStyle(ChatFormatting.ITALIC)
+
+        guiGraphics.drawString(font,
+            title,
+            x + font.width(title) / 2 - 20,
+            y,
+            0,
+            false
+        )
+
         guiGraphics.drawMultilineText(
             font,
             "${BrewingItems.witchesBrewsBook.descriptionId}.introduction",
             x,
-            y,
+            y + 12,
             WORD_WRAP,
             0,
         )

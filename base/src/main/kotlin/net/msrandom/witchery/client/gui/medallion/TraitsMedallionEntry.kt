@@ -14,6 +14,7 @@ import net.msrandom.witchery.transformation.PlayerTrait.Companion.infect
 import net.msrandom.witchery.transformation.PlayerTrait.Companion.resetTrait
 import net.msrandom.witchery.transformation.PlayerTrait.Companion.setTraitLevel
 import net.msrandom.witchery.util.asComponent
+import net.msrandom.witchery.util.asTranslated
 import net.msrandom.witchery.util.makeDescriptionId
 import kotlin.streams.asSequence
 
@@ -53,7 +54,7 @@ class TraitsMedallionEntry : CreativeMedallionEntry("traits") {
         for ((index, holder) in PlayerTrait.REGISTRY.holders().asSequence().withIndex()) {
             val key = holder.key!!.location()
 
-            guiGraphics.drawString(Minecraft.getInstance().font, makeDescriptionId("player_trait", key), xStart + 5, yStart + index * 42 + 12, 0, false)
+            guiGraphics.drawString(Minecraft.getInstance().font, makeDescriptionId("player_trait", key).asTranslated, xStart + 5, yStart + index * 42 + 12, 0, false)
         }
     }
 }

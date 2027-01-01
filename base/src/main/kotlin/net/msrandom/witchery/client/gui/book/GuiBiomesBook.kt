@@ -44,6 +44,7 @@ class GuiBiomesBook(stack: ItemStack, private val hand: InteractionHand) : Witch
             Tags.Biomes.IS_SWAMP,
             BiomeTags.IS_RIVER,
             BiomeTags.IS_OCEAN,
+            Tags.Biomes.IS_CAVE,
         )) {
             if (i >= 999) {
                 break
@@ -162,23 +163,27 @@ class GuiBiomesBook(stack: ItemStack, private val hand: InteractionHand) : Witch
         sendToServer(PacketSyncBiomesBook(hand, biomes[page]))
     }
 
-    companion object {
-        private val DOUBLE_TEXTURE = WitcheryResurrected.identifier("textures/gui/book_double.png")
-    }
-
     private inner class Bookmark(x: Int, y: Int, val nextPage: TagKey<Biome>, label: Component) :
-        Button(x, y, 60, 11, label, {
+        Button(x, y, font.width(label) + 3, 11, label, {
             page = typePages.getInt(nextPage)
             init()
         }, DEFAULT_NARRATION) {
 
         override fun renderWidget(guiGraphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
-            if (visible) {
-                val hovered = mouseX >= x && mouseY >= y && mouseX < x + width && mouseY < y + height
-                guiGraphics.setColor(1.0f, 1.0f, 1.0f, 1.0f)
-                guiGraphics.blit(DOUBLE_TEXTURE, x, y, 26, 220 + if (hovered) height else 0, width, height)
-                guiGraphics.drawString(Minecraft.getInstance().font, message, x + 2, y + 2, 0)
+            if (!visible) {
+                return
             }
+
+            val hovered = mouseX >= x && mouseY >= y && mouseX < x + width && mouseY < y + height
+            guiGraphics.setColor(1.0f, 1.0f, 1.0f, 1.0f)
+
+            if (hovered) {
+                guiGraphics.blitSprite(HIGHLIGHTED_TEXT_BOOKMARK, x, y, width, height)
+            } else {
+                guiGraphics.blitSprite(TEXT_BOOKMARK, x, y, width, height)
+            }
+
+            guiGraphics.drawString(Minecraft.getInstance().font, message, x + 2, y + 2, 0, false)
         }
     }
 }
