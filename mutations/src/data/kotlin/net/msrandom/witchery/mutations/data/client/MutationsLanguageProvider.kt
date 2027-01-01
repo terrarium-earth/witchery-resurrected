@@ -41,8 +41,8 @@ class MutationsLanguageProvider(output: PackOutput) : LanguageProvider(output, W
             "${ChatFormatting.ITALIC}${ChatFormatting.BOLD}Witchcraft${ChatFormatting.RESET}${ChatFormatting.ITALIC}: Mutations",
         )
 
-        add("mutation.witchery_mutations.intro1", "The mutating sprig is a lovely little twig, capable of changing the form of all manner of things. However, it's not quite so simple to use as something like mutandis.")
-        add("mutation.witchery_mutations.intro2", "Prepare the environment, then place the sprig in the very center; thus can one control what changes occur.")
+        add("item.witchery_mutations.mutations_book.intro1", "The mutating sprig is a lovely little twig, capable of changing the form of all manner of things. However, it's not quite so simple to use as something like mutandis.")
+        add("item.witchery_mutations.mutations_book.intro2", "Prepare the environment, then place the sprig in the very center; thus can one control what changes occur.")
         add("mutation.witchery_mutations.blood_poppy", "Blood Poppy")
         add("mutation.witchery_mutations.blood_poppy.description", "To create blood poppies, place a leech chest above water, surrounded by poppies. Use the sprig on the chest, and watch the flowers twist; any who tread thereupon will find their blood siphoned.")
         add("mutation.witchery_mutations.clay", "Clay")

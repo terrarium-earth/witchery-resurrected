@@ -149,30 +149,37 @@ class MutationsBookScreen(stack: ItemStack, hand: InteractionHand) : WitcheryGui
         val baseY = 20
         val font = minecraft!!.font
 
-        if (page > 0) {
-            val pattern = mutations.byIdOrThrow(page - 1)
-            val key = mutations.getKey(pattern)!!
-            val descriptionId = makeDescriptionId("mutation", key)
-            val title = descriptionId.asTranslated
+        val offScreenX = baseX + bookWidth / 2
 
-            val titleWidth = font.width(title)
-            val usableWidth = bookWidth / 2 - margin * 2
-            guiGraphics.drawString(font, title, baseX + (usableWidth - titleWidth) / 2, baseY, 0, false)
+        if (page <= 0) {
+            guiGraphics.drawMultilineText(font, "${stack.descriptionId}.intro1", baseX, baseY + 9, 100, 0)
+            guiGraphics.drawMultilineText(font, "${stack.descriptionId}.intro2", offScreenX, baseY + 9, 100, 0)
 
-            guiGraphics.drawMultilineText(font, "$descriptionId.description", baseX, baseY + font.lineHeight * 2 - 3, 100, 0)
-
-            val x = baseX + bookWidth / 2 + 45 - margin
-            val y = baseY + 75
-
-            val poseStack = guiGraphics.pose()
-            poseStack.pushPose()
-            poseStack.translate(x.toFloat(), y.toFloat(), 0f)
-            poseStack.scale(24.0f, -24.0f, 24.0f)
-            poseStack.mulPose(Axis.XP.rotationDegrees(45f))
-            poseStack.mulPose(Axis.YP.rotationDegrees(22.5f))
-            renderPattern(guiGraphics, partialTick)
-            poseStack.popPose()
+            return
         }
+
+        val pattern = mutations.byIdOrThrow(page - 1)
+        val key = mutations.getKey(pattern)!!
+        val descriptionId = makeDescriptionId("mutation", key)
+        val title = descriptionId.asTranslated
+
+        val titleWidth = font.width(title)
+        val usableWidth = bookWidth / 2 - margin * 2
+        guiGraphics.drawString(font, title, baseX + (usableWidth - titleWidth) / 2, baseY, 0, false)
+
+        guiGraphics.drawMultilineText(font, "$descriptionId.description", baseX, baseY + font.lineHeight * 2 - 3, 100, 0)
+
+        val x = offScreenX + 45 - margin
+        val y = baseY + 75
+
+        val poseStack = guiGraphics.pose()
+        poseStack.pushPose()
+        poseStack.translate(x.toFloat(), y.toFloat(), 0f)
+        poseStack.scale(24.0f, -24.0f, 24.0f)
+        poseStack.mulPose(Axis.XP.rotationDegrees(45f))
+        poseStack.mulPose(Axis.YP.rotationDegrees(22.5f))
+        renderPattern(guiGraphics, partialTick)
+        poseStack.popPose()
     }
 
     private fun renderPattern(guiGraphics: GuiGraphics, partialTick: Float) {
