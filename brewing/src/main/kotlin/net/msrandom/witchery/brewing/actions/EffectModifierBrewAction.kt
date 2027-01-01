@@ -4,12 +4,15 @@ import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.HolderSet
 import net.minecraft.network.RegistryFriendlyByteBuf
+import net.minecraft.network.chat.Component
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.util.StringRepresentable
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.msrandom.witchery.brewing.actions.BrewActionType.Companion.commonFields
+import net.msrandom.witchery.brewing.item.BrewingItems
+import net.msrandom.witchery.util.asTranslated
 
 class EffectModifierBrewAction(nullifiers: HolderSet<Item>, yieldPenalty: Int, hidden: Boolean, val modifier: Type) : BrewAction(nullifiers, yieldPenalty, hidden) {
     override val type get() = BrewingActionSerializers.modifier
@@ -24,6 +27,11 @@ class EffectModifierBrewAction(nullifiers: HolderSet<Item>, yieldPenalty: Int, h
             Type.SKIP_ENTITY_EFFECTS -> brewBuilder.skipEntities = true
             Type.INCREASE_POWER_LIMIT -> brewBuilder.increasedPowerLimit = true
         }
+    }
+
+    override fun appendHoverText(tooltipComponents: MutableList<Component>) {
+        super.appendHoverText(tooltipComponents)
+        tooltipComponents.add("${BrewingItems.witchesBrewsBook.descriptionId}.tooltip.modifier.${modifier.serializedName}".asTranslated)
     }
 
     enum class Type : StringRepresentable {

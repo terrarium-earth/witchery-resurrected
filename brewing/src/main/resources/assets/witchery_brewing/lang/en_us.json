@@ -236,6 +236,14 @@
 
   "item.witchery_brewing.witches_brews_book.tooltip.power": "Power: %s (%s for rituals and recipes)",
   "item.witchery_brewing.witches_brews_book.tooltip.heat_source": "Heat Source: %s",
+  "item.witchery_brewing.witches_brews_book.tooltip.capacity": "Capacity +%s",
+  "item.witchery_brewing.witches_brews_book.tooltip.modifier.": "Capacity +%s",
+  "item.witchery_brewing.witches_brews_book.tooltip.modifier.no_particles":  "Skip Next Effect Particles",
+  "item.witchery_brewing.witches_brews_book.tooltip.modifier.invert":  "Invert Next Effect",
+  "item.witchery_brewing.witches_brews_book.tooltip.modifier.skip_block_effects": "Skip remaining block effects",
+  "item.witchery_brewing.witches_brews_book.tooltip.modifier.skip_entity_effects": "Skip remaining entity effects",
+  "item.witchery_brewing.witches_brews_book.tooltip.modifier.increase_power_limit": "Increase effectiveness of strength modifiers in harming effects",
+  "item.witchery_brewing.witches_brews_book.tooltip.inverted": "When inverted: %s",
 
   "item.witchery_brewing.witches_brews_book.section.power": "Power",
   "item.witchery_brewing.witches_brews_book.section.duration": "Duration",

@@ -41,7 +41,7 @@ class BrewingBookScreen(stack: ItemStack, private val hand: InteractionHand) : W
 
     private val itemTarget = TextureTarget(100, 100, true, Minecraft.ON_OSX)
 
-    private val chapterStarts: Object2IntMap<Chapter> = Object2IntLinkedOpenHashMap<Chapter>()
+    private val chapterStarts: Object2IntMap<Chapter> = Object2IntLinkedOpenHashMap()
 
     private val pages = buildList {
         val chapters = mutableListOf<Chapter>()
@@ -86,6 +86,10 @@ class BrewingBookScreen(stack: ItemStack, private val hand: InteractionHand) : W
         val effects = mutableListOf<Pair<Item, EffectBrewAction>>()
 
         for ((key, value) in BuiltInRegistries.ITEM.getDataMap(BrewAction.DATA_MAP)) {
+            if (value.hidden) {
+                continue
+            }
+
             val item = BuiltInRegistries.ITEM.get(key)!!
 
             when (value) {
@@ -195,11 +199,9 @@ class BrewingBookScreen(stack: ItemStack, private val hand: InteractionHand) : W
                 )
             }
 
-            if (action is EffectBrewAction) {
-                tooltipComponents.add(action.description)
-            }
+            action?.appendHoverText(tooltipComponents)
 
-            guiGraphics.renderTooltip(font, tooltipComponents, stack.getTooltipImage(), stack, mouseX, mouseY)
+            guiGraphics.renderTooltip(font, tooltipComponents, stack.tooltipImage, stack, mouseX, mouseY)
         }
     }
 

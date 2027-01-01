@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.HolderSet
 import net.minecraft.network.RegistryFriendlyByteBuf
+import net.minecraft.network.chat.Component
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.util.ExtraCodecs
@@ -12,6 +13,8 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.msrandom.witchery.brewing.actions.BrewActionType.Companion.commonFields
 import net.msrandom.witchery.brewing.block.entity.CapacityCounter
+import net.msrandom.witchery.brewing.item.BrewingItems
+import net.msrandom.witchery.util.translationComponent
 
 class CapacityBrewAction(
     nullifiers: HolderSet<Item>,
@@ -35,6 +38,11 @@ class CapacityBrewAction(
         if (removeUpgradeLimit) {
             brewBuilder.unlimitedUpgrades = true
         }
+    }
+
+    override fun appendHoverText(tooltipComponents: MutableList<Component>) {
+        super.appendHoverText(tooltipComponents)
+        tooltipComponents.add(translationComponent("${BrewingItems.witchesBrewsBook.descriptionId}.tooltip.capacity", increment))
     }
 
     class Serializer : BrewActionType<CapacityBrewAction> {

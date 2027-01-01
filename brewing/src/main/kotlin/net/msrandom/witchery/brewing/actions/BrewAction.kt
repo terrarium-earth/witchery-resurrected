@@ -18,7 +18,6 @@ import net.neoforged.neoforge.registries.datamaps.DataMapType
 interface EffectBrewAction {
     val capacityRequired: Int
     val name: Component
-    val description: Component
 }
 
 abstract class BrewAction protected constructor(
@@ -62,6 +61,7 @@ abstract class BrewAction protected constructor(
     open fun augmentBrew(brewBuilder: BrewBuilder, stack: ItemStack) {}
 
     open fun bottle(data: BrewDataBuilder, capacityUsed: Int, forcedColor: DyeColor?): ItemStack = ItemStack.EMPTY
+    open fun appendHoverText(tooltipComponents: MutableList<Component>) {}
 
     companion object {
         @JvmField

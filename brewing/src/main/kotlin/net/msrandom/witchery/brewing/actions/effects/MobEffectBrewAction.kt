@@ -9,6 +9,7 @@ import net.minecraft.core.HolderSet
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.chat.Component
+import net.minecraft.network.chat.MutableComponent
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.ExtraCodecs
@@ -24,9 +25,12 @@ import net.msrandom.witchery.brewing.actions.BrewActionType.Companion.commonFiel
 import net.msrandom.witchery.brewing.actions.BrewingActionSerializers
 import net.msrandom.witchery.brewing.actions.EffectBrewAction
 import net.msrandom.witchery.brewing.block.entity.CapacityCounter
+import net.msrandom.witchery.brewing.item.BrewingItems
 import net.msrandom.witchery.util.asComponent
 import net.msrandom.witchery.util.asTranslated
+import net.msrandom.witchery.util.translationComponent
 import java.util.Optional
+import kotlin.jvm.optionals.getOrNull
 
 data class StrengthLimit(val normal: Int, val increased: Int) {
     companion object {
@@ -74,20 +78,6 @@ class MobEffectBrewAction(
 
     override val name: Component
         get() = normalPotion.value().descriptionId.asTranslated
-
-    override val description: Component
-        get() {
-            val effect = normalPotion.value()
-
-            val id = BuiltInRegistries.MOB_EFFECT.getKey(effect)
-                ?: return "${effect.descriptionId}.description".asTranslated
-
-            return if (id.namespace == ResourceLocation.DEFAULT_NAMESPACE) {
-                "effect.${WitcheryBrewing.MOD_ID}.${id.path}.description".asTranslated
-            } else {
-                "${effect.descriptionId}.description".asTranslated
-            }
-        }
 
     override val effectFactory: BrewBuilder.(ItemStack) -> PotionItemBrewEffectInstance? = effect@{
         val potion = if (modifiers.inverted) {
@@ -150,6 +140,31 @@ class MobEffectBrewAction(
 
     override fun updateCapacity(counter: CapacityCounter) {
         counter.remaining -= capacityRequired
+    }
+
+    private fun description(effect: Holder<MobEffect>): Component {
+        val id = effect.key?.location()
+
+        return if (id != null && id.namespace == ResourceLocation.DEFAULT_NAMESPACE) {
+            "effect.${WitcheryBrewing.MOD_ID}.${id.path}.description".asTranslated
+        } else {
+            "${effect.value().descriptionId}.description".asTranslated
+        }
+    }
+
+    override fun appendHoverText(tooltipComponents: MutableList<Component>) {
+        super.appendHoverText(tooltipComponents)
+
+        tooltipComponents.add(description(normalPotion))
+
+        val inverted = inversePotion.getOrNull() ?: return
+
+        tooltipComponents.add(
+            translationComponent(
+                "${BrewingItems.witchesBrewsBook.descriptionId}.tooltip.inverted",
+                description(inverted),
+            )
+        )
     }
 
     class Type : BrewActionType<MobEffectBrewAction> {
