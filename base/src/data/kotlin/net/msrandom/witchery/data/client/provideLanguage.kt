@@ -76,6 +76,7 @@ fun LanguageProvider.addWitcheryTranslations(modContainer: ModContainer) {
 
     lang("gui.medallion.button.forms", "Forms")
     lang("gui.medallion.button.traits", "Traits")
+    lang("tip.witchery.hold_shift", "Hold Shift for more info")
 
     lang(WitcheryBlocks.CANDELABRA_3, "Candelabra")
     lang(WitcheryBlocks.CANDELABRA_5, "Candelabra")
@@ -206,7 +207,7 @@ fun LanguageProvider.addWitcheryTranslations(modContainer: ModContainer) {
     lang(WitcheryGeneralItems.devilTongueCharm)
     lang(
         WitcheryGeneralItems.devilTongueCharm.toolTipKey,
-        "Even demons find your wit%sirresistible... most of the time."
+        "Even demons find your wit irresistible... most of the time."
     )
     lang(WitcheryEquipmentItems.WITCH_HAT, "Witches' Hat")
     lang(
@@ -217,6 +218,9 @@ fun LanguageProvider.addWitcheryTranslations(modContainer: ModContainer) {
     for (effect in WitcherySpellEffects.entries) {
         lang(effect)
     }
+
+    lang("item.witchery.treefyd_seeds.info", "Plant in the ground to grow Audrey 2, too")
+    lang("item.witchery.anointing_paste.tip", "Polish a cauldron with magic")
 
     lang(WitcheryBlocks.belladonnaCrop.asItem())
     lang(WitcheryBlocks.mandrakeCrop.asItem())
