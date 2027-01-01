@@ -51,7 +51,7 @@ class SetBookshopBooksProcessor(
             return super.processEntity(world, seedPos, rawEntityInfo, entityInfo, placementSettings, template)
         }
 
-        val level = (world as WorldGenRegion).level
+        val level = (world as ServerLevelAccessor).level
         val lootTable = level.server.reloadableRegistries().getLootTable(lootTable)
 
         val item = lootTable.getRandomItems(
