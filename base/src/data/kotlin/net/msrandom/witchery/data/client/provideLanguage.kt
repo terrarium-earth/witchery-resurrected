@@ -167,6 +167,7 @@ fun LanguageProvider.addWitcheryTranslations(modContainer: ModContainer) {
     lang(WitcheryPoppetItems.ARMOR_PROTECTION)
     lang(WitcheryPoppetItems.VOODOO)
     lang(WitcheryPoppetItems.VAMPIRIC)
+    lang(WitcheryPoppetItems.poppetProtectionPoppet, "Voodoo Protection Poppet")
     lang(WitcheryGeneralItems.CIRCLE_TALISMAN)
     lang("${WitcheryGeneralItems.CIRCLE_TALISMAN.descriptionId}.small", "Small")
     lang("${WitcheryGeneralItems.CIRCLE_TALISMAN.descriptionId}.medium", "Medium")
