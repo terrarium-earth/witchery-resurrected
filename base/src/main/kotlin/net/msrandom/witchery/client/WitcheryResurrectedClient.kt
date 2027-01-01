@@ -3,22 +3,22 @@ package net.msrandom.witchery.client
 import com.mojang.blaze3d.vertex.PoseStack
 import net.minecraft.client.CameraType
 import net.minecraft.client.Minecraft
+import net.minecraft.client.gui.Gui
+import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.screens.Screen
+import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen
 import net.minecraft.client.model.*
 import net.minecraft.client.model.geom.ModelLayers
 import net.minecraft.client.model.geom.builders.CubeDeformation
 import net.minecraft.client.multiplayer.ClientLevel
-import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer
-import net.minecraft.client.renderer.ItemBlockRenderTypes
-import net.minecraft.client.renderer.MultiBufferSource
-import net.minecraft.client.renderer.RenderType
-import net.minecraft.client.renderer.Sheets
+import net.minecraft.client.renderer.*
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers
 import net.minecraft.client.renderer.entity.*
 import net.minecraft.client.renderer.item.ClampedItemPropertyFunction
 import net.minecraft.client.renderer.item.ItemProperties
+import net.minecraft.client.renderer.texture.TextureAtlasSprite
 import net.minecraft.client.resources.model.BlockModelRotation
 import net.minecraft.client.resources.model.ModelResourceLocation
 import net.minecraft.core.BlockPos
@@ -30,7 +30,10 @@ import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.util.FastColor
+import net.minecraft.util.StringUtil
 import net.minecraft.world.InteractionHand
+import net.minecraft.world.effect.MobEffectInstance
+import net.minecraft.world.effect.MobEffectUtil
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.EquipmentSlot
@@ -55,6 +58,7 @@ import net.msrandom.witchery.client.gui.book.GuiKettleBrewingBook
 import net.msrandom.witchery.client.gui.inventory.GuiDistillery
 import net.msrandom.witchery.client.gui.inventory.GuiWitchesOven
 import net.msrandom.witchery.client.gui.medallion.GuiCreativeMedallion
+import net.msrandom.witchery.client.mixin.TextureAtlasHolderSpriteInvoker
 import net.msrandom.witchery.client.model.TalismanModelBaker
 import net.msrandom.witchery.client.particle.ParticleCauldronBubble
 import net.msrandom.witchery.client.particle.ParticleColoredSmokeFactory
@@ -84,8 +88,11 @@ import net.msrandom.witchery.menu.WitcheryMenuTypes
 import net.msrandom.witchery.network.PacketUsePoppet
 import net.msrandom.witchery.network.WitcheryNetworkChannel
 import net.msrandom.witchery.network.WitcheryNetworkPacket
+import net.msrandom.witchery.potion.PotionInsanity
 import net.msrandom.witchery.recipebook.WitcheryRecipeBookTypes
 import net.msrandom.witchery.transformation.PlayerForm
+import net.msrandom.witchery.util.asTranslated
+import net.msrandom.witchery.util.makeDescriptionId
 import net.neoforged.api.distmarker.Dist
 import net.neoforged.bus.api.Event
 import net.neoforged.bus.api.SubscribeEvent
@@ -93,6 +100,7 @@ import net.neoforged.fml.common.EventBusSubscriber
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
 import net.neoforged.neoforge.client.event.*
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions
+import net.neoforged.neoforge.client.extensions.common.IClientMobEffectExtensions
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.network.PacketDistributor
@@ -317,6 +325,66 @@ object WitcheryResurrectedClient {
                 return FastColor.ARGB32.opaque(DyedItemColor.getOrDefault(stack, defaultColor))
             }
         }, WitcheryEquipmentItems.icySlippers, WitcheryEquipmentItems.WITCH_ROBES, WitcheryEquipmentItems.WITCH_HAT)
+
+        event.registerMobEffect(object : IClientMobEffectExtensions {
+            override fun renderInventoryIcon(
+                instance: MobEffectInstance,
+                screen: EffectRenderingInventoryScreen<*>,
+                guiGraphics: GuiGraphics,
+                x: Int,
+                y: Int,
+                blitOffset: Int
+            ): Boolean {
+                guiGraphics.blit(x, y + 7, 0, 18, 18, sprite())
+                return true
+            }
+
+            override fun renderInventoryText(
+                instance: MobEffectInstance,
+                screen: EffectRenderingInventoryScreen<*>,
+                guiGraphics: GuiGraphics,
+                x: Int,
+                y: Int,
+                blitOffset: Int
+            ): Boolean {
+                val player = Minecraft.getInstance().player!!
+                val tickRate = screen.minecraft.level!!.tickRateManager().tickrate()
+                val effectId = PotionInsanity.getInsanityEffectId(player, tickRate)
+                val effectName = PotionInsanity.insanityDescriptionId(effectId).asTranslated
+                val font = screen.minecraft.font
+                val durationText = StringUtil.formatTickDuration(PotionInsanity.fakeInsanityDuration(player, tickRate), 1f)
+
+                guiGraphics.drawString(font, effectName, x + 10 + 18, y + 6, 16777215)
+                guiGraphics.drawString(font, durationText, x + 10 + 18, y + 6 + 10, 8355711)
+
+                return true
+            }
+
+            override fun renderGuiIcon(
+                instance: MobEffectInstance,
+                gui: Gui,
+                guiGraphics: GuiGraphics,
+                x: Int,
+                y: Int,
+                z: Float,
+                alpha: Float,
+            ): Boolean {
+                guiGraphics.setColor(1.0f, 1.0f, 1.0f, alpha)
+                guiGraphics.blit(x + 3, y + 3, 0, 18, 18, sprite())
+                guiGraphics.setColor(1.0f, 1.0f, 1.0f, 1.0f)
+
+                return true
+            }
+
+            private fun sprite(): TextureAtlasSprite {
+                val minecraft = Minecraft.getInstance()
+
+                val spriteId = PotionInsanity.getInsanityEffectId(minecraft.player!!, minecraft.level!!.tickRateManager().tickrate()).withPrefix("insanity/")
+                val atlas = minecraft.mobEffectTextures
+
+                return (atlas as TextureAtlasHolderSpriteInvoker).invokeGetSprite(spriteId)
+            }
+        }, WitcheryMobEffects.insanity)
     }
 
     fun resize(width: Int, height: Int) {

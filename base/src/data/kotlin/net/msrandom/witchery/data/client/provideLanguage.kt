@@ -21,9 +21,11 @@ import net.msrandom.witchery.init.WitcherySpellEffects
 import net.msrandom.witchery.init.WitcheryWoodTypes
 import net.msrandom.witchery.init.items.*
 import net.msrandom.witchery.item.ItemEarmuffs
+import net.msrandom.witchery.potion.PotionInsanity
 import net.msrandom.witchery.spell.SpellEffect
 import net.msrandom.witchery.util.OR_LITERAL
 import net.msrandom.witchery.util.OR_TRANSLATION_KEY
+import net.msrandom.witchery.util.makeDescriptionId
 import net.msrandom.witchery.util.toolTipKey
 import net.neoforged.fml.ModContainer
 import net.neoforged.neoforge.common.Tags
@@ -454,7 +456,7 @@ fun LanguageProvider.addWitcheryTranslations(modContainer: ModContainer) {
     lang(WitcheryIngredientItems.FROZEN_HEART)
     lang(WitcheryEquipmentItems.icySlippers)
     lang(
-        WitcheryEquipmentItems.icySlippers.toolTipKey, "Cool to the touch.\n\n" +
+        "${WitcheryEquipmentItems.icySlippers.descriptionId}.info1", "Cool to the touch.\n\n" +
                 "${ChatFormatting.DARK_PURPLE}Freezes nearby water and${ChatFormatting.BLACK}\n" +
                 "${ChatFormatting.DARK_PURPLE}turns lava to obsidian (damages shoes)${ChatFormatting.BLACK}\n." +
                 "${ChatFormatting.DARK_PURPLE}Can trigger Ice Pressure Plates.${ChatFormatting.BLACK}"
@@ -551,6 +553,15 @@ fun LanguageProvider.addWitcheryTranslations(modContainer: ModContainer) {
     lang("curse.witchery.insanity.goddess_removal", "insanity")
     lang("curse.witchery.sinking.goddess_removal", "sinking problem")
     lang("curse.witchery.overheating.goddess_removal", "temperature problem")
+
+    lang(WitcheryMobEffects.insanity)
+
+    for (effectId in PotionInsanity.EFFECTS) {
+        add(
+            PotionInsanity.insanityDescriptionId(effectId),
+            capitalize(effectId),
+        )
+    }
 
     lang(WitcheryIngredientItems.WORMY_APPLE)
 

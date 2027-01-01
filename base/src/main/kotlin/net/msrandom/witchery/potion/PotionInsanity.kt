@@ -1,20 +1,22 @@
 package net.msrandom.witchery.potion
 
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.world.effect.MobEffectCategory
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.MobSpawnType
 import net.minecraft.world.entity.player.Player
+import net.msrandom.witchery.WitcheryResurrected
 import net.msrandom.witchery.entity.EntityIllusion
 import net.msrandom.witchery.init.WitcheryEntities.illusionCreeper
 import net.msrandom.witchery.init.WitcheryEntities.illusionSpider
 import net.msrandom.witchery.init.WitcheryEntities.illusionZombie
+import net.msrandom.witchery.util.makeDescriptionId
 import net.msrandom.witchery.util.playSoundAt
 import net.msrandom.witchery.util.summonEntity
 import kotlin.math.max
 
-// TODO Insanity names
 class PotionInsanity(color: Int) : WitcheryPotion(MobEffectCategory.HARMFUL, color) {
     init {
         this.setIncurable()
@@ -54,5 +56,40 @@ class PotionInsanity(color: Int) : WitcheryPotion(MobEffectCategory.HARMFUL, col
         }
 
         return true
+    }
+
+    companion object {
+        const val EFFECT_INTERVAL = 60
+
+        // TODO Make these have different "insane" effects
+        @JvmField
+        val EFFECTS = listOf(
+            WitcheryResurrected.identifier("cheese_flavored"),
+            WitcheryResurrected.identifier("finely_groomed"),
+            WitcheryResurrected.identifier("waffle_inclined"),
+            WitcheryResurrected.identifier("hairy_legged"),
+            WitcheryResurrected.identifier("turnip_tonsured"),
+            WitcheryResurrected.identifier("captain_incredible"),
+            WitcheryResurrected.identifier("tweety_pie"),
+        )
+
+        fun getInsanityEffectId(player: Player, tickRate: Float): ResourceLocation {
+            val iteration = ((player.tickCount * 20) / (tickRate * EFFECT_INTERVAL)).toInt()
+            val effectIndex = iteration % EFFECTS.size
+
+            return EFFECTS[effectIndex]
+        }
+
+        fun insanityDescriptionId(id: ResourceLocation): String {
+            return makeDescriptionId("effect", id.withPrefix("insanity."))
+        }
+
+        @JvmStatic
+        fun fakeInsanityDuration(player: Player, tickRate: Float): Int {
+            val seconds = (player.tickCount / tickRate).toInt()
+            val random = ((seconds * 31) * 25214903917L + 11L) and 281474976710655L
+
+            return (random shr 16).toInt() % 36000
+        }
     }
 }

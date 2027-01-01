@@ -14,10 +14,13 @@ import net.minecraft.client.renderer.entity.player.PlayerRenderer
 import net.minecraft.client.renderer.texture.OverlayTexture
 import net.minecraft.commands.Commands
 import net.minecraft.core.BlockPos
+import net.minecraft.network.chat.Component
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
 import net.minecraft.util.Mth
+import net.minecraft.util.StringUtil
 import net.minecraft.world.InteractionHand
+import net.minecraft.world.effect.MobEffectUtil
 import net.minecraft.world.entity.HumanoidArm
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.BlockItem
@@ -43,6 +46,8 @@ import net.msrandom.witchery.init.items.WitcheryGeneralItems
 import net.msrandom.witchery.init.items.WitcheryIngredientItems
 import net.msrandom.witchery.item.ItemEarmuffs.Companion.isHelmWorn
 import net.msrandom.witchery.network.PacketChant
+import net.msrandom.witchery.potion.PotionInsanity
+import net.msrandom.witchery.util.asTranslated
 import net.msrandom.witchery.util.findCircleBlocks
 import net.msrandom.witchery.util.randomPitch
 import net.msrandom.witchery.util.translationComponent
@@ -55,6 +60,7 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions
 import net.neoforged.neoforge.event.PlayLevelSoundEvent
 import net.neoforged.neoforge.event.TagsUpdatedEvent
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent
+import java.util.List
 import kotlin.jvm.optionals.getOrNull
 import kotlin.random.Random
 
@@ -478,5 +484,19 @@ object ClientEvents {
         if (event.updateCause == TagsUpdatedEvent.UpdateCause.CLIENT_PACKET_RECEIVED) {
             GuiCircleMagicBook.reload(event.registryAccess)
         }
+    }
+
+    @SubscribeEvent
+    fun getEffectTooltip(event: GatherEffectScreenTooltipsEvent) {
+        val minecraft = Minecraft.getInstance()
+        val player = minecraft.player!!
+        val tickrate = minecraft.level!!.tickRateManager().tickrate()
+        val effectId = PotionInsanity.getInsanityEffectId(player, tickrate)
+
+        event.tooltip[0] = PotionInsanity.insanityDescriptionId(effectId).asTranslated
+        event.tooltip[1] = StringUtil.formatTickDuration(
+            PotionInsanity.fakeInsanityDuration(player, tickrate),
+            1f,
+        ).asTranslated
     }
 }

@@ -6,6 +6,7 @@
     "BlockElementDeserializerMixin",
     "HumanoidArmorLayerMixin",
     "GameRendererMixin",
-    "ItemInHandRendererMixin"
+    "ItemInHandRendererMixin",
+    "TextureAtlasHolderSpriteInvoker"
   ]
 }
