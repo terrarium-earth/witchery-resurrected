@@ -11,6 +11,7 @@ import net.minecraft.world.item.component.ItemContainerContents
 import net.msrandom.witchery.brewing.inventory.BrewingContainers.leonardsUrn
 import net.msrandom.witchery.brewing.inventory.SlotBrew.Companion.isBrew
 import net.msrandom.witchery.brewing.inventory.SlotBrew.Companion.wrapContents
+import net.msrandom.witchery.brewing.item.BrewingItems
 import net.msrandom.witchery.brewing.item.ItemLeonardUrn
 import net.msrandom.witchery.util.iterator
 
@@ -46,12 +47,12 @@ class ContainerLeonardsUrn(windowId: Int, inventory: Inventory) : AbstractContai
 
         for (y in 0..2) {
             for (x in 0..8) {
-                this.addSlot(Slot(player.getInventory(), x + y * 9 + 9, x * 18 + 8, y * 18 + 103))
+                this.addSlot(UrnBagSlot(player.getInventory(), x + y * 9 + 9, x * 18 + 8, y * 18 + 99))
             }
         }
 
         for (slot in 0..<Inventory.getSelectionSize()) {
-            this.addSlot(Slot(player.getInventory(), slot, slot * 18 + 8, 161))
+            this.addSlot(UrnBagSlot(player.getInventory(), slot, slot * 18 + 8, 157))
         }
     }
 
@@ -94,5 +95,13 @@ class ContainerLeonardsUrn(windowId: Int, inventory: Inventory) : AbstractContai
         slot.setChanged()
 
         return returnStack
+    }
+}
+
+private class UrnBagSlot : Slot {
+    constructor(container: Container, index: Int, x: Int, y: Int) : super(container, index, x, y)
+
+    override fun mayPickup(player: Player): Boolean {
+        return super.mayPickup(player) && this.item.item !in BrewingItems.leonardsUrns
     }
 }

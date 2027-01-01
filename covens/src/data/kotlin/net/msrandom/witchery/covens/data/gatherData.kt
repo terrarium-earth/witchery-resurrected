@@ -6,6 +6,7 @@ import net.msrandom.witchery.covens.WitcheryCovens
 import net.minecraft.core.RegistrySetBuilder
 import net.minecraft.core.registries.Registries
 import net.minecraft.data.loot.LootTableProvider
+import net.minecraft.util.random.Weight
 import net.minecraft.util.valueproviders.ConstantFloat
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets
@@ -34,8 +35,21 @@ fun gatherData(event: GatherDataEvent) {
             .add(CovenWitchVariant.REGISTRY) {
                 it.register(CovenWitchVariant.AUGUR, CovenWitchVariant(
                     WitcheryCovens.identifier("entity/coven_witch/augur"),
-                    AugurLastNames.LAST_NAMES.map(String::asComponent),
+                    CovenWitchLastNames.LAST_NAMES.map(String::asComponent),
                     Optional.of(CovenWitchVariant.AUGUR_MODEL),
+                ))
+
+                it.register(CovenWitchVariant.GRANNY, CovenWitchVariant(
+                    WitcheryCovens.identifier("entity/coven_witch/granny"),
+                    CovenWitchLastNames.LAST_NAMES.map(String::asComponent),
+                    Optional.empty(),
+                    Weight.of(3),
+                ))
+
+                it.register(CovenWitchVariant.HERMIT, CovenWitchVariant(
+                    WitcheryCovens.identifier("entity/coven_witch/hermit"),
+                    CovenWitchLastNames.LAST_NAMES.map(String::asComponent),
+                    Optional.of(CovenWitchVariant.HERMIT_MODEL),
                 ))
             },
         setOf(event.modContainer.modId, WitcheryResurrected.MOD_ID),

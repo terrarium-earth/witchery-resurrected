@@ -118,10 +118,10 @@ class ItemSubstitutionBrew(properties: Properties) : ItemKettleBrew(properties, 
                 return@spiral false
             }
 
-            ++blocksReplaced
-            val stack = items[itemIndex].item
+            val stack = items.getOrNull(itemIndex)?.item ?: return@spiral true
             val item = stack.item as BlockItem
             val placeableState: BlockState = item.block.defaultBlockState()
+            ++blocksReplaced
 
             if (level.setBlockAndUpdate(pos, placeableState)) {
                 BlockItem.updateCustomBlockEntityTag(level, caster as? Player, pos, stack)

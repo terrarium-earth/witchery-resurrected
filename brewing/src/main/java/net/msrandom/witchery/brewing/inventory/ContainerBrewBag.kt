@@ -23,20 +23,18 @@ class ContainerBrewBag(windowId: Int, inventory: Inventory) : AbstractContainerM
         this.stack = player.getItemInHand(player.usedItemHand)
         this.container = wrapContents(stack, 8)
 
-        val yOffset = -54
-
         for (slot in 0..<8) {
-            this.addSlot(SlotBrew(container, slot, slot * 18 + 16, 36, false))
+            this.addSlot(SlotBrew(container, slot, slot * 18 + 17, 20, false))
         }
 
         for (y in 0..<3) {
             for (x in 0..<9) {
-                this.addSlot(Slot(player.getInventory(), x + y * 9 + 9, x * 18 + 8, y * 18 + yOffset + 103))
+                this.addSlot(BrewBagSlot(player.getInventory(), x + y * 9 + 9, x * 18 + 8, y * 18 + 51))
             }
         }
 
         for (slot in 0..<Inventory.getSelectionSize()) {
-            this.addSlot(Slot(player.getInventory(), slot, slot * 18 + 8, yOffset + 161))
+            this.addSlot(BrewBagSlot(player.getInventory(), slot, slot * 18 + 8, 109))
         }
     }
 
@@ -79,5 +77,13 @@ class ContainerBrewBag(windowId: Int, inventory: Inventory) : AbstractContainerM
 
         slot.setChanged()
         return returnStack
+    }
+}
+
+private class BrewBagSlot : Slot {
+    constructor(container: Container, index: Int, x: Int, y: Int) : super(container, index, x, y)
+
+    override fun mayPickup(player: Player): Boolean {
+        return super.mayPickup(player) && !this.item.`is`(BrewingItems.brewBag)
     }
 }

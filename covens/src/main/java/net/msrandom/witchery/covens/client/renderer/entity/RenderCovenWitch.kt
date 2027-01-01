@@ -13,7 +13,7 @@ import net.msrandom.witchery.covens.entity.EntityCovenWitch
 
 class RenderCovenWitch(context: EntityRendererProvider.Context) : MobRenderer<EntityCovenWitch, WitchModel<EntityCovenWitch>>(
     context,
-    WitchModel(context.bakeLayer(LAYER)),
+    WitchModel(context.bakeLayer(DEFAULT_LAYER)),
     0.5f,
 ) {
     private val models = hashMapOf<ResourceLocation, WitchModel<EntityCovenWitch>>()
@@ -21,10 +21,14 @@ class RenderCovenWitch(context: EntityRendererProvider.Context) : MobRenderer<En
     init {
         this.addLayer(WitchItemLayer(this, context.itemInHandRenderer))
 
-        registerModel(LAYER, model)
+        registerModel(DEFAULT_LAYER, model)
         registerModel(
             CovenWitchAugurModel.LAYER_LOCATION,
             WitchModel<EntityCovenWitch>(context.bakeLayer(CovenWitchAugurModel.LAYER_LOCATION)),
+        )
+        registerModel(
+            CovenWitchHermitModel.LAYER_LOCATION,
+            WitchModel<EntityCovenWitch>(context.bakeLayer(CovenWitchHermitModel.LAYER_LOCATION)),
         )
     }
 
@@ -44,9 +48,11 @@ class RenderCovenWitch(context: EntityRendererProvider.Context) : MobRenderer<En
         buffer: MultiBufferSource,
         packedLight: Int
     ) {
-        val modelId = entity.getVariant().value().model.orElse(LAYER.getModel())
+        val modelId = entity.getVariant().value().model.orElse(DEFAULT_LAYER.model)
 
-        model = models.get(modelId)
+        model = models[modelId] ?: return
+
+        model.head.getChild("hat").getChild("hat_rim").visible = false
 
         poseStack.pushPose()
 
@@ -63,6 +69,6 @@ class RenderCovenWitch(context: EntityRendererProvider.Context) : MobRenderer<En
     }
 
     companion object {
-        val LAYER: ModelLayerLocation = ModelLayerLocation(WitcheryCovens.identifier("witch"), "main")
+        val DEFAULT_LAYER: ModelLayerLocation = ModelLayerLocation(WitcheryCovens.identifier("witch"), "main")
     }
 }

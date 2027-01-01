@@ -1,6 +1,6 @@
 package net.msrandom.witchery.covens.data
 
-object AugurLastNames {
+object CovenWitchLastNames {
     @JvmField
     val LAST_NAMES =
         listOf(

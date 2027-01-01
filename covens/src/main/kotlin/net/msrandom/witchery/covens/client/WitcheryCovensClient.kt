@@ -4,6 +4,7 @@ import net.msrandom.witchery.covens.WitcheryCovens
 import net.minecraft.client.model.WitchModel
 import net.msrandom.witchery.client.setRenderer
 import net.msrandom.witchery.covens.client.renderer.entity.CovenWitchAugurModel
+import net.msrandom.witchery.covens.client.renderer.entity.CovenWitchHermitModel
 import net.msrandom.witchery.covens.client.renderer.entity.RenderCovenWitch
 import net.neoforged.api.distmarker.Dist
 import net.neoforged.bus.api.SubscribeEvent
@@ -23,7 +24,8 @@ object WitcheryCovensClient {
 
     @SubscribeEvent
     fun registerModelLayers(event: EntityRenderersEvent.RegisterLayerDefinitions) {
-        event.registerLayerDefinition(RenderCovenWitch.LAYER, WitchModel<*>::createBodyLayer)
+        event.registerLayerDefinition(RenderCovenWitch.DEFAULT_LAYER, WitchModel<*>::createBodyLayer)
         event.registerLayerDefinition(CovenWitchAugurModel.LAYER_LOCATION, CovenWitchAugurModel::createBodyLayer)
+        event.registerLayerDefinition(CovenWitchHermitModel.LAYER_LOCATION, CovenWitchHermitModel::createBodyLayer)
     }
 }

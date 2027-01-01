@@ -117,7 +117,7 @@ class EntityCovenWitch(type: EntityType<EntityCovenWitch>, world: Level) : Tamab
         spawnType: MobSpawnType,
         spawnGroupData: SpawnGroupData?
     ): SpawnGroupData? {
-        registryAccess().registryOrThrow(CovenWitchVariant.REGISTRY).getRandom(random).ifPresent(::setVariant)
+        CovenWitchVariant.selectVariant(this)?.let(::setVariant)
 
         customName = CovenWitchData.pickName(random, variant)
 
