@@ -15,6 +15,7 @@ import net.msrandom.witchery.init.WitcheryEntities.illusionZombie
 import net.msrandom.witchery.util.makeDescriptionId
 import net.msrandom.witchery.util.playSoundAt
 import net.msrandom.witchery.util.summonEntity
+import kotlin.math.abs
 import kotlin.math.max
 
 class PotionInsanity(color: Int) : WitcheryPotion(MobEffectCategory.HARMFUL, color) {
@@ -89,7 +90,9 @@ class PotionInsanity(color: Int) : WitcheryPotion(MobEffectCategory.HARMFUL, col
             val seconds = (player.tickCount / tickRate).toInt()
             val random = ((seconds * 31) * 25214903917L + 11L) and 281474976710655L
 
-            return (random shr 16).toInt() % 36000
+            val baseSeconds = (random shr 16).toInt()
+
+            return abs(baseSeconds) % 36000
         }
     }
 }
