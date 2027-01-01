@@ -160,24 +160,3 @@ accessible field net/minecraft/client/renderer/entity/FoxRenderer RED_FOX_TEXTUR
 accessible field net/minecraft/world/entity/LivingEntity swimAmount F
 accessible field net/minecraft/world/entity/LivingEntity swimAmountO F
 accessible field net/minecraft/world/entity/LivingEntity fallFlyTicks I
-
-
-accessible class net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen$SlotWrapper
-
-accessible field net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen CONTAINER Lnet/minecraft/world/SimpleContainer;
-
-accessible field net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen selectedTab Lnet/minecraft/world/item/CreativeModeTab;
-accessible field net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen originalSlots Ljava/util/List;
-accessible field net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen destroyItemSlot Lnet/minecraft/world/inventory/Slot;
-accessible field net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen searchBox Lnet/minecraft/client/gui/components/EditBox;
-accessible field net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen visibleTags Ljava/util/Set;
-accessible field net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen scrollOffs F
-accessible field net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen scrolling Z
-accessible field net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen currentPage Lnet/neoforged/neoforge/client/gui/CreativeTabsScreenPage;
-accessible field net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen hasClickedOutside Z
-
-accessible method net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen hasPermissions (Lnet/minecraft/world/entity/player/Player;)Z
-accessible method net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen selectTab (Lnet/minecraft/world/item/CreativeModeTab;)V
-accessible method net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen refreshCurrentTabContents (Ljava/util/Collection;)V
-accessible method net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen tryRebuildTabContents (Lnet/minecraft/client/multiplayer/SessionSearchTrees;Lnet/minecraft/world/flag/FeatureFlagSet;ZLnet/minecraft/core/HolderLookup$Provider;)Z
-accessible method net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen refreshSearchResults ()V
