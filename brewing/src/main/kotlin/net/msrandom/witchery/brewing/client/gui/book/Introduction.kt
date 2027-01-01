@@ -34,7 +34,7 @@ class TitlePage : Page {
 
         guiGraphics.drawString(font,
             title,
-            x + font.width(title) / 2 - 20,
+            x + font.width(title) / 2 - 30,
             y,
             0,
             false

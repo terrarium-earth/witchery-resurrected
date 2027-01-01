@@ -47,9 +47,14 @@ class ConstructingSpells(
         this,
         ConstructingSpellsExtraPage,
         CapacityPage(capacityModifiers),
-        EffectsPage(strengthModifiers, durationModifiers),
-        ModifiersPage(brewModifiers, quaffing),
-        DispersalsPage(dispersals, lingering, extent),
+        Effects1Page(),
+        Effects2Page(strengthModifiers, durationModifiers),
+        ModifiersPage(brewModifiers),
+        QuaffingPage(quaffing),
+        DispersalsIntroPage(0),
+        DispersalsIntroPage(1),
+        DispersalModifiersPage(lingering, extent),
+        DispersalsIntroPage(3),
         BottlingPage(),
     )
 
@@ -112,7 +117,31 @@ private class CapacityPage(val capacityModifiers: List<Pair<Item, CapacityBrewAc
     }
 }
 
-private class EffectsPage(
+private class Effects1Page: BrewingBookScreen.Page {
+    override fun render(
+        guiGraphics: GuiGraphics,
+        screen: BrewingBookScreen,
+        x: Int,
+        y: Int,
+        width: Int,
+        height: Int,
+        mouseX: Int,
+        mouseY: Int
+    ) {
+        val font = Minecraft.getInstance().font
+
+        guiGraphics.drawMultilineText(
+            font,
+            "${BrewingItems.witchesBrewsBook.descriptionId}.effects_1",
+            x,
+            y,
+            WORD_WRAP,
+            0
+        )
+    }
+}
+
+private class Effects2Page(
     val strengthModifiers: List<Pair<Item, UpgradeBrewAction>>,
     val durationModifiers: List<Pair<Item, UpgradeBrewAction>>
 ) : BrewingBookScreen.Page {
@@ -130,14 +159,14 @@ private class EffectsPage(
 
         val height = guiGraphics.drawMultilineText(
             font,
-            "${BrewingItems.witchesBrewsBook.descriptionId}.effects",
+            "${BrewingItems.witchesBrewsBook.descriptionId}.effects_2",
             x,
             y,
             WORD_WRAP,
             0
         )
 
-        var itemY = y + height + 11
+        var itemY = y + height
 
         run {
             var x = x
@@ -183,7 +212,6 @@ private class EffectsPage(
 
 private class ModifiersPage(
     val brewModifiers: List<Pair<Item, EffectModifierBrewAction>>,
-    val quaffing: List<Pair<Item, QuaffingSpeedBrewAction>>
 ) : BrewingBookScreen.Page {
     override fun render(
         guiGraphics: GuiGraphics,
@@ -206,7 +234,7 @@ private class ModifiersPage(
             0,
         )
 
-        var itemY = y + height + 11
+        val itemY = y + height + 11
 
         run {
             var x = x
@@ -217,17 +245,34 @@ private class ModifiersPage(
                 x += 20
             }
         }
+    }
+}
+
+private class QuaffingPage(val quaffing: List<Pair<Item, QuaffingSpeedBrewAction>>) : BrewingBookScreen.Page {
+    override fun render(
+        guiGraphics: GuiGraphics,
+        screen: BrewingBookScreen,
+        x: Int,
+        y: Int,
+        width: Int,
+        height: Int,
+        mouseX: Int,
+        mouseY: Int
+    ) {
+        val font = Minecraft.getInstance().font
+
+        var itemY = y
 
         val quaffingTextHeight = guiGraphics.drawMultilineText(
             font,
             "${BrewingItems.witchesBrewsBook.descriptionId}.quaffing",
             x,
-            itemY + 20,
+            itemY,
             WORD_WRAP,
             0,
         )
 
-        itemY += quaffingTextHeight + 20
+        itemY += quaffingTextHeight
 
         run {
             var x = x
@@ -241,8 +286,31 @@ private class ModifiersPage(
     }
 }
 
-private class DispersalsPage(
-    val dispersals: List<Pair<Item, DispersalBrewAction>>,
+private class DispersalsIntroPage(val index: Int) : BrewingBookScreen.Page {
+    override fun render(
+        guiGraphics: GuiGraphics,
+        screen: BrewingBookScreen,
+        x: Int,
+        y: Int,
+        width: Int,
+        height: Int,
+        mouseX: Int,
+        mouseY: Int
+    ) {
+        val font = Minecraft.getInstance().font
+
+        guiGraphics.drawMultilineText(
+            font,
+            "${BrewingItems.witchesBrewsBook.descriptionId}.${index + 1}.dispersals",
+            x,
+            y,
+            WORD_WRAP,
+            0,
+        )
+    }
+}
+
+private class DispersalModifiersPage(
     val lingering: List<Pair<Item, UpgradeBrewAction>>,
     val extent: List<Pair<Item, UpgradeBrewAction>>
 ) : BrewingBookScreen.Page {
@@ -258,18 +326,60 @@ private class DispersalsPage(
     ) {
         val font = Minecraft.getInstance().font
 
-        guiGraphics.drawMultilineText(
+        val height = guiGraphics.drawMultilineText(
             font,
-            "${BrewingItems.witchesBrewsBook.descriptionId}.dispersals",
+            "${BrewingItems.witchesBrewsBook.descriptionId}.3.dispersal_modifiers",
             x,
             y,
+            WORD_WRAP,
+            0
+        )
+
+        var itemY = y + height
+
+        run {
+            var x = x
+
+            for ((item, _) in extent) {
+                screen.renderItem(guiGraphics, item.defaultInstance, x, itemY, mouseX, mouseY)
+
+                x += 20
+            }
+        }
+
+        val extentTextHeight = guiGraphics.drawMultilineText(
+            font,
+            "${BrewingItems.witchesBrewsBook.descriptionId}.3.dispersal_extent",
+            x,
+            itemY + 20,
+            WORD_WRAP,
+            0
+        )
+
+        itemY += extentTextHeight + 20
+
+        run {
+            var x = x
+
+            for ((item, _) in lingering) {
+                screen.renderItem(guiGraphics, item.defaultInstance, x, itemY, mouseX, mouseY)
+
+                x += 20
+            }
+        }
+
+        guiGraphics.drawMultilineText(
+            font,
+            "${BrewingItems.witchesBrewsBook.descriptionId}.3.dispersal_linger",
+            x,
+            itemY + 20,
             WORD_WRAP,
             0,
         )
     }
 }
 
-private class BottlingPage() : BrewingBookScreen.Page {
+private class BottlingPage : BrewingBookScreen.Page {
     override fun render(
         guiGraphics: GuiGraphics,
         screen: BrewingBookScreen,

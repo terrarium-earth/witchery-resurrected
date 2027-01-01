@@ -148,6 +148,10 @@ internal val ENTITY_LOOT_TABLE_INJECTS = mapOf<() -> EntityType<*>, ResourceKey<
         Registries.LOOT_TABLE,
         WitcheryResurrected.identifier("entity_injects/skeleton"),
     ),
+    EntityType<*>::FROG to ResourceKey.create(
+        Registries.LOOT_TABLE,
+        WitcheryResurrected.identifier("entity_injects/frog"),
+    ),
     EntityType<*>::BOGGED to SKELETAL_REDUCED_SPECTRAL_DUST_LOOT_INJECT,
     EntityType<*>::STRAY to SKELETAL_REDUCED_SPECTRAL_DUST_LOOT_INJECT,
     EntityType<*>::WITHER_SKELETON to SKELETAL_SPECTRAL_DUST_INJECT,
@@ -256,6 +260,24 @@ class WitcheryEntityInjectLootSubProvider(registries: HolderLookup.Provider) :
 
         add(EntityType.WOLF, LootTable.lootTable().withPool(dogTongueLootPool(looting)))
         add(EntityType.FOX, LootTable.lootTable().withPool(dogTongueLootPool(looting)))
+
+        add(
+            EntityType.FROG, LootTable.lootTable().withPool(
+                LootPool.lootPool().add(
+                    LootItem
+                        .lootTableItem(WitcheryIngredientItems.toeOfFrog)
+                        .`when`(
+                            conditionalChanceCondition(
+                                arthanaCondition,
+                                Optional.of(looting),
+                                0.5f,
+                                0.33f,
+                            )
+                        )
+                )
+            )
+        )
+        add(EntityType.FROG, LootTable.lootTable().withPool(dogTongueLootPool(looting)))
 
         val skeletonSpectralDustDrop = LootItem.lootTableItem(WitcheryGeneralItems.spectralDust)
             .`when`(

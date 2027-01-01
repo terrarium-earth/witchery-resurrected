@@ -48,6 +48,6 @@ object InfusionBarRenderer {
         val percentage = currentPower / Infusion.MAX_CHARGES.toFloat()
         val height = percentage * fullHeight
 
-        guiGraphics.blitSprite(barSprite, 11/2, fullHeight/2, 0, 0, x + 3, (y + 85 - height).toInt(), 11/2, (height/2).toInt())
+        guiGraphics.blitSprite(barSprite, 11/2, fullHeight/2, 0, 0, x + 3, (y + 85/2 - height).toInt(), 11/2, (height/2).toInt())
     }
 }

@@ -24,7 +24,7 @@ class ItemBiomesBook(properties: Item.Properties) : WitcheryItemBook(properties)
             tooltipComponents.add(
                 translationComponent(
                     "$descriptionId.current_page",
-                    makeDescriptionId("biome", biomeId)
+                    makeDescriptionId("biome", biomeId).asTranslated
                 )
             )
 

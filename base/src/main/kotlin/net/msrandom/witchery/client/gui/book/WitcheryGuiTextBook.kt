@@ -34,7 +34,7 @@ abstract class WitcheryGuiTextBook(stack: ItemStack, color: Int) : WitcheryGuiCo
          * Allow resourcepacks devs to freely add or remove paragraphs from the translation mappings, by suffixing the keys with an index
          */
         fun GuiGraphics.drawMultilineText(font: Font, translationKey: String, x: Int, y: Int, wrapWidth: Int, color: Int): Int {
-            var i = 0
+            var i = 1
             var offset = 0
 
             while (true) {
@@ -44,7 +44,7 @@ abstract class WitcheryGuiTextBook(stack: ItemStack, color: Int) : WitcheryGuiCo
                     val component = key.asTranslated
                     drawWordWrap(font, component, x, y + offset, wrapWidth, color)
                     offset += font.wordWrapHeight(component, wrapWidth)
-                } else if (i == 0) {
+                } else if (i == 1) {
                     val component = translationKey.asTranslated
                     drawWordWrap(font, component, x, y, wrapWidth, color)
                     return font.wordWrapHeight(component, wrapWidth)

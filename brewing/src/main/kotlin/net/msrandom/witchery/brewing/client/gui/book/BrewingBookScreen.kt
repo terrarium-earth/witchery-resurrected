@@ -80,9 +80,11 @@ class BrewingBookScreen(stack: ItemStack, private val hand: InteractionHand) : W
         val recipes = Minecraft.getInstance().level!!.recipeManager.getAllRecipesFor(WitcheryCustomRecipeTypes.cauldron)
 
         val groupedRecipes = recipes
-            .map(RecipeHolder<CauldronRecipe>::value)
-            .groupBy(CauldronRecipe::getGroup)
-            .values
+            .groupBy {
+                it.value().recipeGroup.orElse(it.id.path)!!
+            }.mapValues {
+                it.value.map(RecipeHolder<CauldronRecipe>::value)
+            }
 
         val capacityModifiers = mutableListOf<Pair<Item, CapacityBrewAction>>()
         val strengthModifiers = mutableListOf<Pair<Item, UpgradeBrewAction>>()
@@ -161,6 +163,8 @@ class BrewingBookScreen(stack: ItemStack, private val hand: InteractionHand) : W
     }
 
     override fun render(guiGraphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
+        time += partialTick
+
         val x = (width - bookWidth) / 2 + 35
         val y = 35
 

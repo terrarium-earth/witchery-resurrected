@@ -110,7 +110,7 @@ subprojects {
     }
 
     tasks.named("runData") {
-        if (gradle.startParameter.taskNames.none { "runData" in it || "jar" in it.lowercase() }) {
+        if (gradle.startParameter.taskNames.none { "runData" in it || "jar" in it.lowercase() || "build" in it || "assemble" in it }) {
             enabled = false
         }
     }

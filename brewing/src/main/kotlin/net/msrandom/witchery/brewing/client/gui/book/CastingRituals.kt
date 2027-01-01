@@ -7,10 +7,7 @@ import net.msrandom.witchery.client.gui.book.WitcheryGuiTextBook.Companion.WORD_
 import net.msrandom.witchery.client.gui.book.WitcheryGuiTextBook.Companion.drawMultilineText
 import net.msrandom.witchery.util.asTranslated
 
-class CastingRituals : BrewingBookScreen.Chapter, BrewingBookScreen.Page {
-    override val pages = listOf(this)
-    override val title = "${BrewingItems.witchesBrewsBook.descriptionId}.casting_rituals".asTranslated
-
+class CastingRitualsPage(val index: Int) : BrewingBookScreen.Page {
     override fun render(
         guiGraphics: GuiGraphics,
         screen: BrewingBookScreen,
@@ -25,11 +22,17 @@ class CastingRituals : BrewingBookScreen.Chapter, BrewingBookScreen.Page {
 
         guiGraphics.drawMultilineText(
             font,
-            "${BrewingItems.witchesBrewsBook.descriptionId}.casting_rituals.description",
+            "${BrewingItems.witchesBrewsBook.descriptionId}.casting_rituals.${index + 1}.description",
             x,
             y,
             WORD_WRAP,
             0,
         )
     }
+}
+
+class CastingRituals : BrewingBookScreen.Chapter {
+    override val pages = (0..<5).map(::CastingRitualsPage)
+    override val title = "${BrewingItems.witchesBrewsBook.descriptionId}.casting_rituals".asTranslated
+
 }
