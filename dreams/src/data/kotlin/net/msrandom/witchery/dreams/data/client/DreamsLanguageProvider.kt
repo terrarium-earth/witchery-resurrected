@@ -61,10 +61,10 @@ class DreamsLanguageProvider(output: PackOutput) : LanguageProvider(output, Witc
         add("item.witchery_dreams.dreamwalkers_guide_book.misc_entries.6", "5. In addition to a Dream Weaver of Nightmares, Wispy Cotton, Flowing Spirit, and an Owl Familiar all offer some protection against Nightmares.")
         add("item.witchery_dreams.dreamwalkers_guide_book.misc_entries.7", "6. Sleeping in the Mundane World will transport you to a similar part of the Spirit Realm, just as sleeping in the Nether will bring you to an infernal aspect of it. Likewise, Ghostwalking will deposit you on the Plane closest to where the Spirit Portal lay.")
 
-        add("item.witchery_dreams.biting_belt.info", "Careful, it bites")
-        add("item.witchery_dreams.alder_bark_belt.info", "So this is how an Ent feels...")
-        add("item.witchery_dreams.hawthorn_bark_belt.info", "So this is how an Ent feels...")
-        add("item.witchery_dreams.rowan_bark_belt.info", "So this is how an Ent feels...")
+        add("item.witchery_dreams.biting_belt.info1", "Careful, it bites")
+        add("item.witchery_dreams.alder_bark_belt.info1", "So this is how an Ent feels...")
+        add("item.witchery_dreams.hawthorn_bark_belt.info1", "So this is how an Ent feels...")
+        add("item.witchery_dreams.rowan_bark_belt.info1", "So this is how an Ent feels...")
 
         add("commands.witchery_dreams.manifestation_ticks", "Manifestation Ticks set to %s")
 

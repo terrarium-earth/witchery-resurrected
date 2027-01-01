@@ -15,17 +15,17 @@ import net.msrandom.witchery.util.makeColorMap
 object WitcheryEquipmentItems : ItemContentRegistrar(WitcheryResurrected.MOD_ID) {
     @JvmStatic
     val WITCH_HAT by register("witches_hat") {
-        ItemWitchesClothes(ArmorItem.Type.HELMET, Item.Properties().rarity(Rarity.UNCOMMON))
+        ItemWitchesClothes(ArmorItem.Type.HELMET, Item.Properties().rarity(Rarity.UNCOMMON), 2)
     }
 
     @JvmStatic
     val WITCH_ROBES by register("witches_robes") {
-        ItemWitchesClothes(ArmorItem.Type.CHESTPLATE, Item.Properties().rarity(Rarity.UNCOMMON))
+        ItemWitchesClothes(ArmorItem.Type.CHESTPLATE, Item.Properties().rarity(Rarity.UNCOMMON), 2)
     }
 
     @JvmStatic
     val icySlippers by register("icy_slippers") {
-        ItemWitchesClothes(ArmorItem.Type.BOOTS, Item.Properties().rarity(Rarity.UNCOMMON))
+        ItemWitchesClothes(ArmorItem.Type.BOOTS, Item.Properties().rarity(Rarity.UNCOMMON), 1)
     }
 
     @JvmField

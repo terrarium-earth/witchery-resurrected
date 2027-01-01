@@ -15,9 +15,9 @@ import net.neoforged.neoforge.common.data.LanguageProvider
 class InfusionsLanguageProvider(output: PackOutput) : LanguageProvider(output, WitcheryInfusions.MOD_ID, "en_us") {
     override fun addTranslations() {
         lang(InfusionItems.rubySlippers)
-        add(InfusionItems.rubySlippers.toolTipKey, "There's no place like home.\n\n${ChatFormatting.DARK_PURPLE}Teleport using a waystone (1 min cooldown)\nTeleport to bed (30 min cooldown)${ChatFormatting.RESET}")
+        add("${InfusionItems.rubySlippers.descriptionId}.info1", "There's no place like home.\n\n${ChatFormatting.DARK_PURPLE}Teleport using a waystone (1 min cooldown)\nTeleport to bed (30 min cooldown)${ChatFormatting.RESET}")
         lang(InfusionItems.seepingShoes)
-        add(InfusionItems.seepingShoes.toolTipKey, "Cave spider's bane.\n\n${ChatFormatting.DARK_PURPLE}Remove poison effects when standing on ground${ChatFormatting.RESET}")
+        add("${InfusionItems.seepingShoes.descriptionId}.info1", "Cave spider's bane.\n\n${ChatFormatting.DARK_PURPLE}Remove poison effects when standing on ground${ChatFormatting.RESET}")
         lang(InfusionItems.witchesHand)
 
         lang(InfusionItems.infernalAnimus)

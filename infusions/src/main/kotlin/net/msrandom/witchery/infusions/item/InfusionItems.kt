@@ -50,8 +50,8 @@ object InfusionItems : ItemContentRegistrar(WitcheryInfusions.MOD_ID) {
     }
 
     @JvmStatic
-    val rubySlippers by register("ruby_slippers") { ItemWitchesClothes(ArmorItem.Type.BOOTS, Item.Properties()) }
+    val rubySlippers by register("ruby_slippers") { ItemWitchesClothes(ArmorItem.Type.BOOTS, Item.Properties(), 1) }
 
     @JvmStatic
-    val seepingShoes by register("seeping_shoes") { ItemWitchesClothes(ArmorItem.Type.BOOTS, Item.Properties()) }
+    val seepingShoes by register("seeping_shoes") { ItemWitchesClothes(ArmorItem.Type.BOOTS, Item.Properties(), 1) }
 }

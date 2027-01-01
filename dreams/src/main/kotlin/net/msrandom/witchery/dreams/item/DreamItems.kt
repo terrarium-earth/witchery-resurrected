@@ -73,14 +73,14 @@ object DreamItems : ItemContentRegistrar(WitcheryDreams.MOD_ID) {
 
     @JvmStatic
     val hawthornBarkBelt by registering {
-        ItemWitchesClothes(ArmorItem.Type.LEGGINGS, Item.Properties().rarity(Rarity.RARE).component(WitcheryDreams.barkCharges, 0))
+        ItemWitchesClothes(ArmorItem.Type.LEGGINGS, Item.Properties().rarity(Rarity.RARE).component(WitcheryDreams.barkCharges, 0), 1)
     }
 
     @JvmStatic
-    val alderBarkBelt by registering { ItemWitchesClothes(ArmorItem.Type.LEGGINGS, Item.Properties().rarity(Rarity.RARE).component(WitcheryDreams.barkCharges, 0)) }
+    val alderBarkBelt by registering { ItemWitchesClothes(ArmorItem.Type.LEGGINGS, Item.Properties().rarity(Rarity.RARE).component(WitcheryDreams.barkCharges, 0), 1) }
 
     @JvmStatic
-    val rowanBarkBelt by registering { ItemWitchesClothes(ArmorItem.Type.LEGGINGS, Item.Properties().rarity(Rarity.RARE).component(WitcheryDreams.barkCharges, 0)) }
+    val rowanBarkBelt by registering { ItemWitchesClothes(ArmorItem.Type.LEGGINGS, Item.Properties().rarity(Rarity.RARE).component(WitcheryDreams.barkCharges, 0), 1) }
 
     @JvmStatic
     val flowingSpiritBucket by register("flowing_spirit_bucket") {

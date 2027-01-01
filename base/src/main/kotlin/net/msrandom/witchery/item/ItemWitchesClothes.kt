@@ -13,8 +13,13 @@ import net.msrandom.witchery.init.WitcheryArmorMaterials
 import net.msrandom.witchery.util.asTranslated
 import net.msrandom.witchery.util.toolTipKey
 
-open class ItemWitchesClothes(material: Holder<ArmorMaterial>, armorSlot: Type, properties: Properties) : ArmorItem(material, armorSlot, properties) {
-    constructor(armorSlot: Type, properties: Properties) : this(WitcheryArmorMaterials.WITCHES_CLOTHES, armorSlot, properties)
+open class ItemWitchesClothes(
+    material: Holder<ArmorMaterial>,
+    armorSlot: Type,
+    properties: Properties,
+    private val tooltipSize: Int,
+) : ArmorItem(material, armorSlot, properties) {
+    constructor(armorSlot: Type, properties: Properties, tooltipSize: Int) : this(WitcheryArmorMaterials.WITCHES_CLOTHES, armorSlot, properties, tooltipSize)
 
     override fun appendHoverText(
         stack: ItemStack,
@@ -22,8 +27,9 @@ open class ItemWitchesClothes(material: Holder<ArmorMaterial>, armorSlot: Type, 
         tooltipComponents: MutableList<Component>,
         tooltipFlag: TooltipFlag,
     ) {
-        tooltipComponents.add("$descriptionId.info1".asTranslated)
-        tooltipComponents.add("$descriptionId.info2".asTranslated)
+        repeat(tooltipSize) {
+            tooltipComponents.add("$descriptionId.info${it + 1}".asTranslated)
+        }
     }
 
     override fun getArmorTexture(
