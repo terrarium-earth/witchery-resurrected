@@ -52,7 +52,11 @@ object CommonEvents {
             return
         }
 
-        if (entity.level().gameTime % 100L != 0L) {
+        if (entity.level().isClientSide) {
+            return
+        }
+
+        if (entity.tickCount % 100 != 0) {
             return
         }
 

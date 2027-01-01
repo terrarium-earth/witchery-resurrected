@@ -1,17 +1,19 @@
 package net.msrandom.witchery.dreams.client
 
-import net.msrandom.witchery.dreams.WitcheryDreams
 import net.minecraft.client.Minecraft
 import net.minecraft.client.RecipeBookCategories
 import net.minecraft.client.model.HumanoidModel
 import net.minecraft.client.renderer.ItemBlockRenderTypes
 import net.minecraft.client.renderer.RenderType
+import net.minecraft.client.renderer.entity.LivingEntityRenderer
+import net.minecraft.client.resources.PlayerSkin
 import net.minecraft.core.SectionPos
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.FastColor
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.component.DyedItemColor
 import net.minecraft.world.level.Level
@@ -19,22 +21,16 @@ import net.msrandom.witchery.brewing.client.gui.book.BrewingBookScreen
 import net.msrandom.witchery.client.WitcheryResurrectedClient
 import net.msrandom.witchery.client.WitcheryResurrectedClient.bindItemRenderer
 import net.msrandom.witchery.client.setRenderer
-import net.msrandom.witchery.dreams.DreamsDataExtensions
-import net.msrandom.witchery.dreams.NightmareType
-import net.msrandom.witchery.dreams.SpinningWheelRecipe
+import net.msrandom.witchery.dreams.*
 import net.msrandom.witchery.dreams.block.DreamBlocks
 import net.msrandom.witchery.dreams.block.entity.DreamBlockEntities
 import net.msrandom.witchery.dreams.client.gui.GuiSpinningWheel
 import net.msrandom.witchery.dreams.client.renderer.block.ModelSpinningWheel
 import net.msrandom.witchery.dreams.client.renderer.block.RenderSpinningWheel
-import net.msrandom.witchery.dreams.client.renderer.entity.ModelNightmare
-import net.msrandom.witchery.dreams.client.renderer.entity.RenderMinedrake
-import net.msrandom.witchery.dreams.client.renderer.entity.RenderNightmare
-import net.msrandom.witchery.dreams.client.renderer.entity.RenderSleepingBody
+import net.msrandom.witchery.dreams.client.renderer.entity.*
 import net.msrandom.witchery.dreams.entity.DreamEntities
 import net.msrandom.witchery.dreams.fluid.DreamFluids
 import net.msrandom.witchery.dreams.item.DreamItems
-import net.msrandom.witchery.dreams.nightmareEffectStrength
 import net.msrandom.witchery.extensions.get
 import net.msrandom.witchery.util.enums.EnumExtension
 import net.msrandom.witchery.util.enums.enumExtension
@@ -198,6 +194,16 @@ object DreamsClient {
         event.registerLayerDefinition(ModelNightmare.MODEL_LAYER, ModelNightmare::createLayer)
         event.registerLayerDefinition(ModelSpinningWheel.MODEL_LAYER, ModelSpinningWheel::createLayer)
         event.registerLayerDefinition(MinedrakeModel.LAYER_LOCATION, MinedrakeModel::createBodyLayer)
+        event.registerLayerDefinition(BarkBeltModelDefinition.LAYER_LOCATION, BarkBeltModelDefinition::createBodyLayer)
+    }
+
+    @SubscribeEvent
+    fun registerRenderLayers(event: EntityRenderersEvent.AddLayers) {
+        val barkModel = event.entityModels.bakeLayer(BarkBeltModelDefinition.LAYER_LOCATION)
+        for (model in PlayerSkin.Model.entries) {
+            val renderer = event.getSkin<LivingEntityRenderer<Player, HumanoidModel<Player>>>(model)!!
+            renderer.addLayer(BarkBeltLayer(renderer, BarkBeltModel(barkModel)))
+        }
     }
 
     @SubscribeEvent
