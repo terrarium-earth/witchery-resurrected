@@ -16,7 +16,7 @@ object SymbologySpellEffects : ContentRegistrar<SpellEffect>(SpellEffect.REGISTR
     val unseal by register("unseal", ::UnsealSpellEffect)
 
     @JvmStatic
-    val butcher by register("butcher", ::ButcherSpellEffect)
+    val death by register("death", ::DeathSpellEffect)
 
     @JvmStatic
     val temper by register("temper", ::TemperSpellEffect)

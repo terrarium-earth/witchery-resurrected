@@ -14,7 +14,7 @@ import net.msrandom.witchery.spell.ProjectileSpellEffect
 import net.msrandom.witchery.util.findSourceOwner
 import net.msrandom.witchery.util.killPlayer
 
-class ButcherSpellEffect : ProjectileSpellEffect(101, true) {
+class DeathSpellEffect : ProjectileSpellEffect(101, true) {
     init {
         color = 0xFF00
         size = 2.0f
