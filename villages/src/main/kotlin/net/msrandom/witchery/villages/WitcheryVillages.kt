@@ -20,6 +20,9 @@ import net.msrandom.witchery.init.items.WitcheryIngredientItems
 import net.msrandom.witchery.util.getValue
 import net.msrandom.witchery.villages.block.VillageBlocks
 import net.msrandom.witchery.villages.entity.EntityVillageGuard
+import net.msrandom.witchery.villages.world.SetBookshopBooksProcessor
+import net.msrandom.witchery.villages.world.SetVillageBannerPatternsFunctions
+import net.msrandom.witchery.villages.world.VillageBrandingProcessor
 import net.msrandom.witchery.villages.world.WallStructurePoolElement
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.common.Mod
@@ -32,6 +35,19 @@ class WitcheryVillages(bus: IEventBus) {
     init {
         ContentRegistrar(Registries.STRUCTURE_POOL_ELEMENT, MOD_ID).apply {
             register("wall_start", WallStructurePoolElement::TYPE)
+
+            initialize(bus)
+        }
+
+        ContentRegistrar(Registries.LOOT_FUNCTION_TYPE, MOD_ID).apply {
+            register("set_structure_banner_patterns", SetVillageBannerPatternsFunctions::TYPE)
+
+            initialize(bus)
+        }
+
+        ContentRegistrar(Registries.STRUCTURE_PROCESSOR, MOD_ID).apply {
+            register("set_structure_banner_patterns", VillageBrandingProcessor::TYPE)
+            register("set_item_frame_loot", SetBookshopBooksProcessor::TYPE)
 
             initialize(bus)
         }

@@ -2,7 +2,6 @@
 
 package net.msrandom.witchery.villages.data
 
-import com.google.common.collect.ImmutableList
 import com.mojang.datafixers.util.Pair
 import net.minecraft.core.RegistrySetBuilder
 import net.minecraft.core.registries.Registries
@@ -28,23 +27,32 @@ fun gatherData(event: GatherDataEvent) {
                 val pools = it.lookup(Registries.TEMPLATE_POOL)
                 val emptyPool = pools.getOrThrow(Pools.EMPTY)
 
-                fun wallPiece(name: String, weight: Int): Pair<StructurePoolElement, Int> = Pair.of(
-                    StructurePoolElement.legacy(WitcheryVillages.identifier(name).toString()).apply(StructureTemplatePool.Projection.RIGID),
+                fun wallPiece(name: String, weight: Int, projection: StructureTemplatePool.Projection = StructureTemplatePool.Projection.RIGID): Pair<StructurePoolElement, Int> = Pair.of(
+                    StructurePoolElement.legacy(WitcheryVillages.identifier(name).toString()).apply(projection),
                     weight,
                 )
 
-                val straightWallPieces = listOf(
+                val plainsStraightWallPieces = listOf(
                     wallPiece("wall/plains/straight/normal", 20),
                     wallPiece("wall/plains/straight/barrel", 5),
                     wallPiece("wall/plains/straight/ladder", 5),
                     wallPiece("wall/plains/gatehouse", 1),
                 )
 
+                val desertStraightWallPieces = listOf(
+                    wallPiece("wall/desert/straight", 30, StructureTemplatePool.Projection.TERRAIN_MATCHING),
+                    wallPiece("wall/desert/gatehouse", 1),
+                )
+
+                val taigaStraightWallPieces = listOf(wallPiece("wall/taiga/straight", 1, StructureTemplatePool.Projection.TERRAIN_MATCHING))
+
+                val snowyStraightWallPieces = listOf(wallPiece("wall/snowy/straight", 1, StructureTemplatePool.Projection.TERRAIN_MATCHING))
+
                 it.register(
                     ResourceKey.create(Registries.TEMPLATE_POOL, WitcheryVillages.identifier("plains_wall")),
                     StructureTemplatePool(
                         emptyPool,
-                        straightWallPieces + listOf(
+                        plainsStraightWallPieces + listOf(
                             wallPiece("wall/plains/corner/in", 1),
                             wallPiece("wall/plains/corner/out", 1),
                         )
@@ -52,8 +60,56 @@ fun gatherData(event: GatherDataEvent) {
                 )
 
                 it.register(
+                    ResourceKey.create(Registries.TEMPLATE_POOL, WitcheryVillages.identifier("desert_wall")),
+                    StructureTemplatePool(
+                        emptyPool,
+                        desertStraightWallPieces + listOf(
+                            wallPiece("wall/desert/corner/in", 1),
+                            wallPiece("wall/desert/corner/out", 1),
+                        )
+                    ),
+                )
+
+                it.register(
+                    ResourceKey.create(Registries.TEMPLATE_POOL, WitcheryVillages.identifier("taiga_wall")),
+                    StructureTemplatePool(
+                        emptyPool,
+                        taigaStraightWallPieces + listOf(
+                            wallPiece("wall/taiga/corner/in", 1),
+                            wallPiece("wall/taiga/corner/out", 1),
+                        )
+                    ),
+                )
+
+                it.register(
+                    ResourceKey.create(Registries.TEMPLATE_POOL, WitcheryVillages.identifier("snowy_wall")),
+                    StructureTemplatePool(
+                        emptyPool,
+                        snowyStraightWallPieces + listOf(
+                            wallPiece("wall/snowy/corner/in", 1),
+                            wallPiece("wall/snowy/corner/out", 1),
+                        )
+                    ),
+                )
+
+                it.register(
                     ResourceKey.create(Registries.TEMPLATE_POOL, WitcheryVillages.identifier("plains_wall/straight")),
-                    StructureTemplatePool(emptyPool, straightWallPieces),
+                    StructureTemplatePool(emptyPool, plainsStraightWallPieces),
+                )
+
+                it.register(
+                    ResourceKey.create(Registries.TEMPLATE_POOL, WitcheryVillages.identifier("desert_wall/straight")),
+                    StructureTemplatePool(emptyPool, desertStraightWallPieces),
+                )
+
+                it.register(
+                    ResourceKey.create(Registries.TEMPLATE_POOL, WitcheryVillages.identifier("taiga_wall/straight")),
+                    StructureTemplatePool(emptyPool, taigaStraightWallPieces),
+                )
+
+                it.register(
+                    ResourceKey.create(Registries.TEMPLATE_POOL, WitcheryVillages.identifier("snowy_wall/straight")),
+                    StructureTemplatePool(emptyPool, snowyStraightWallPieces),
                 )
             }
     )

@@ -101,6 +101,10 @@
                 "min": 0.32,
                 "max": 0.5
               }
+            },
+            {
+              "function": "witchery_villages:set_structure_banner_patterns",
+              "structure": "#minecraft:village"
             }
           ]
         },

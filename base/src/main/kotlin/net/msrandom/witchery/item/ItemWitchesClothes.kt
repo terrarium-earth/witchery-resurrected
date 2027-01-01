@@ -22,8 +22,8 @@ open class ItemWitchesClothes(material: Holder<ArmorMaterial>, armorSlot: Type, 
         tooltipComponents: MutableList<Component>,
         tooltipFlag: TooltipFlag,
     ) {
-        // TODO (release) allow multiple lines
-        tooltipComponents.add(toolTipKey.asTranslated)
+        tooltipComponents.add("$descriptionId.info1".asTranslated)
+        tooltipComponents.add("$descriptionId.info2".asTranslated)
     }
 
     override fun getArmorTexture(

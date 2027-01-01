@@ -511,12 +511,12 @@ class WallJigsawPlacer private constructor(
                 }
             }
 
-            for (x in minX..maxX) {
+            for (x in minX..maxX step max(maxX - minX, 16)) {
                 testPos(x, minZ, Direction.NORTH)
                 testPos(x, maxZ, Direction.SOUTH)
             }
 
-            for (z in minZ..maxZ) {
+            for (z in minZ..maxZ step max(maxZ - minZ, 16)) {
                 testPos(minX, z, Direction.WEST)
                 testPos(maxX, z, Direction.EAST)
             }

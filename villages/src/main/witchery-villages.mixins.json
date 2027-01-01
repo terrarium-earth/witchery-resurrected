@@ -4,7 +4,6 @@
   "required": true,
   "mixins": [
     "JigsawStructureMixin",
-    //"JigsawPlacerMixin",
     "JigsawPlacementMixin"
   ],
   "mixinextras": {"minVersion": "0.5.3"}

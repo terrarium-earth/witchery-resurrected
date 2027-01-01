@@ -1,8 +1,11 @@
 package net.msrandom.witchery.villages.world
 
+import com.mojang.serialization.Codec
+import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Holder
 import net.minecraft.core.HolderSet
+import net.minecraft.core.RegistryCodecs
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.Registries
 import net.minecraft.nbt.CompoundTag
@@ -29,6 +32,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate
+import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction.commonFields
 
 class VillageBrandingProcessor(
     val structure: Holder<Structure>,
@@ -81,6 +85,16 @@ class VillageBrandingProcessor(
             Blocks.BLACK_WALL_BANNER,
         )
 
+        private val CODEC = RecordCodecBuilder.mapCodec {
+            it.group(
+                Structure.CODEC.fieldOf("structure").forGetter(VillageBrandingProcessor::structure),
+                Codec.intRange(0, 1024).optionalFieldOf("structure_search_distance", 256).forGetter(VillageBrandingProcessor::startSearchDistance),
+            ).apply(it, ::VillageBrandingProcessor)
+        }
+
+        @JvmField
+        val TYPE = StructureProcessorType(::CODEC)
+
         private fun findStart(level: ServerLevel, pos: BlockPos, startSearchDistance: Int, structures: HolderSet<Structure>): BlockPos {
             val start = level.chunkSource.generator
                 .findNearestMapStructure(
@@ -88,7 +102,7 @@ class VillageBrandingProcessor(
                     structures,
                     pos,
                     startSearchDistance,
-                    false
+                    false,
                 )?.first
 
             return start ?: pos
@@ -138,9 +152,7 @@ class VillageBrandingProcessor(
         }
     }
 
-    override fun getType(): StructureProcessorType<*> {
-        TODO("Not yet implemented")
-    }
+    override fun getType() = TYPE
 
     override fun finalizeProcessing(
         serverLevel: ServerLevelAccessor,

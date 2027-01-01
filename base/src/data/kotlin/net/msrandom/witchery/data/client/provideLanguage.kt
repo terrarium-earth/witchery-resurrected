@@ -215,9 +215,15 @@ fun LanguageProvider.addWitcheryTranslations(modContainer: ModContainer) {
         "Even demons find your wit irresistible... most of the time."
     )
     lang(WitcheryEquipmentItems.WITCH_HAT, "Witches' Hat")
+
     lang(
-        WitcheryEquipmentItems.WITCH_HAT.toolTipKey,
-        "How original... a pointy hat.\n\n${ChatFormatting.BLUE}+35%% chance of second brew${ChatFormatting.BLACK}"
+        "${WitcheryEquipmentItems.WITCH_HAT.descriptionId}.info1",
+        "How original... a pointy hat."
+    )
+
+    lang(
+        "${WitcheryEquipmentItems.WITCH_HAT.descriptionId}.info2",
+        "${ChatFormatting.BLUE}+35%% chance of second brew${ChatFormatting.BLACK}"
     )
 
     for (effect in WitcherySpellEffects.entries) {
@@ -417,9 +423,15 @@ fun LanguageProvider.addWitcheryTranslations(modContainer: ModContainer) {
     lang("rite.witchery.natures_power.info", "Release nature on a barren area.")
 
     lang(WitcheryEquipmentItems.WITCH_ROBES)
+
     lang(
-        WitcheryEquipmentItems.WITCH_ROBES.toolTipKey,
-        "For the discerning witch about town.\n\n${ChatFormatting.DARK_PURPLE}Creepers will ignore the wearer.${ChatFormatting.BLACK}\n\n${ChatFormatting.BLUE}+35%% chance of second brew (except necromantic)${ChatFormatting.BLACK}"
+        "${WitcheryEquipmentItems.WITCH_ROBES.descriptionId}.info1",
+        "For the discerning witch about town."
+    )
+
+    lang(
+        "${WitcheryEquipmentItems.WITCH_ROBES.descriptionId}.info2",
+        "${ChatFormatting.DARK_PURPLE}Creepers will ignore the wearer.${ChatFormatting.BLACK}\n\n${ChatFormatting.BLUE}+35%% chance of second brew (except necromantic)${ChatFormatting.BLACK}"
     )
 
     lang(WitcheryIngredientItems.CREEPER_HEART)
