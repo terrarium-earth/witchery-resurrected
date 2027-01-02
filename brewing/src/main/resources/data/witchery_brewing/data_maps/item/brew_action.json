@@ -1,6 +1,6 @@
 {
   "values": {
-    "witchery:whiff_of_magic": {
+    "witchery_base:whiff_of_magic": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 4,
       "potion": "witchery_brewing:absorb_magic",
@@ -12,17 +12,17 @@
       "potion": "minecraft:absorption",
       "duration": 600
     },
-    "witchery:bound_waystone": {
+    "witchery_base:bound_waystone": {
       "type": "witchery_brewing:add_target"
     },
-    "witchery:breath_of_the_goddess": {
+    "witchery_base:breath_of_the_goddess": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 2,
       "potion": "witchery_brewing:air_hike",
       "power_limit": -1,
       "level_group": 2
     },
-    "witchery:golden_heart": {
+    "witchery_base:golden_heart": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 4,
       "potion": "witchery_brewing:animal_attraction",
@@ -30,12 +30,12 @@
       "power_limit": -1,
       "level_group": 1
     },
-    "witchery:water_artichoke_globe": {
+    "witchery_base:water_artichoke_globe": {
       "type": "witchery_brewing:dispersal",
       "dispersal": "witchery_brewing:instant",
       "nullifiers": [
         "minecraft:gunpowder",
-        "witchery:wool_of_bat",
+        "witchery_base:wool_of_bat",
         "witchery_dreams:wormwood",
         "minecraft:zombie_head",
         "minecraft:wheat"
@@ -87,7 +87,7 @@
         "minecraft:brown_wool"
       ]
     },
-    "witchery:mandrake_root": {
+    "witchery_base:mandrake_root": {
       "type": "witchery_brewing:capacity",
       "increase": 1,
       "limit": 1
@@ -97,12 +97,12 @@
       "increase": 2,
       "limit": 2
     },
-    "witchery:tear_of_the_goddess": {
+    "witchery_base:tear_of_the_goddess": {
       "type": "witchery_brewing:capacity",
       "increase": 2,
       "limit": 4
     },
-    "witchery:diamond_vapor": {
+    "witchery_base:diamond_vapor": {
       "type": "witchery_brewing:capacity",
       "increase": 2,
       "limit": 6
@@ -119,13 +119,13 @@
       "limit": 10,
       "remove_upgrade_limit": true
     },
-    "witchery:pentacle": {
+    "witchery_base:pentacle": {
       "type": "witchery_brewing:capacity",
       "secret": true,
       "increase": 6,
       "limit": 16
     },
-    "witchery:icy_needle": {
+    "witchery_base:icy_needle": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 2,
       "potion": "witchery_brewing:cold",
@@ -140,7 +140,7 @@
       "has_note": true,
       "effect": "witchery_brewing:combustion"
     },
-    "witchery:purified_milk": {
+    "witchery_base:purified_milk": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 2,
       "potion": "witchery_brewing:cure_debuffs",
@@ -154,12 +154,12 @@
         "minecraft:cyan_wool"
       ]
     },
-    "witchery:drop_of_luck": {
+    "witchery_base:drop_of_luck": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 4,
       "curse": true,
       "potion": "witchery_brewing:decanting",
-      "inverted_potion": "witchery:insanity",
+      "inverted_potion": "witchery_base:insanity",
       "duration": 7200,
       "inverted_duration": 3600
     },
@@ -207,7 +207,7 @@
       "upgrade": "duration",
       "limit": 3
     },
-    "witchery:ender_dew": {
+    "witchery_base:ender_dew": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 1,
       "potion": "witchery_brewing:ender_inhibition",
@@ -220,17 +220,17 @@
       "has_note": true,
       "effect": "witchery_brewing:endless_water"
     },
-    "witchery:oil_of_vitriol": {
+    "witchery_base:oil_of_vitriol": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 2,
       "potion": "witchery_brewing:erosion",
       "power_limit": -1,
       "level_group": 2
     },
-    "witchery:quicklime": {
+    "witchery_base:quicklime": {
       "type": "witchery_brewing:explode"
     },
-    "witchery:wood_ash": {
+    "witchery_base:wood_ash": {
       "type": "witchery_brewing:upgrade",
       "upgrade": "extent",
       "limit": 1
@@ -277,7 +277,7 @@
       "potion": "minecraft:fire_resistance",
       "duration": 3600
     },
-    "witchery:glint_weed": {
+    "witchery_base:glint_weed": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 3,
       "level_group": 4,
@@ -302,7 +302,7 @@
       "potion": "witchery_brewing:fortune",
       "duration": 3600
     },
-    "witchery:toe_of_frog": {
+    "witchery_base:toe_of_frog": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 4,
       "potion": "witchery_brewing:frogs_leg",
@@ -311,16 +311,16 @@
     "minecraft:slime_ball": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 2,
-      "potion": "witchery:frogs_tongue",
+      "potion": "witchery_base:frogs_tongue",
       "power_limit": -1,
       "level_group": 2
     },
-    "witchery:wool_of_bat": {
+    "witchery_base:wool_of_bat": {
       "type": "witchery_brewing:dispersal",
       "dispersal": "witchery_brewing:gas",
       "nullifiers": [
         "minecraft:gunpowder",
-        "witchery:water_artichoke_globe",
+        "witchery_base:water_artichoke_globe",
         "witchery_dreams:wormwood",
         "minecraft:zombie_head",
         "minecraft:wheat"
@@ -346,11 +346,11 @@
         "minecraft:green_wool"
       ]
     },
-    "witchery:demonic_blood": {
+    "witchery_base:demonic_blood": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 2,
       "level_group": 4,
-      "potion": "witchery:grotesque",
+      "potion": "witchery_base:grotesque",
       "duration": 3600
     },
     "#minecraft:saplings": {
@@ -369,8 +369,8 @@
       "type": "witchery_brewing:dispersal",
       "dispersal": "witchery_brewing:instant",
       "nullifiers": [
-        "witchery:water_artichoke_globe",
-        "witchery:wool_of_bat",
+        "witchery_base:water_artichoke_globe",
+        "witchery_base:wool_of_bat",
         "witchery_dreams:wormwood",
         "minecraft:zombie_head",
         "minecraft:wheat"
@@ -403,14 +403,14 @@
       "capacity_required": 5,
       "effect": "witchery_brewing:ice_world"
     },
-    "witchery:frozen_heart": {
+    "witchery_base:frozen_heart": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 5,
       "duration": 200,
       "potion": "witchery_brewing:icy_shell",
       "power_limit": -1
     },
-    "witchery:wild_bramble": {
+    "witchery_base:wild_bramble": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 6,
       "potion": "witchery_brewing:ill_fitting",
@@ -421,7 +421,7 @@
       "secret": true,
       "modifier": "increase_power_limit"
     },
-    "witchery:refined_evil": {
+    "witchery_base:refined_evil": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 5,
       "potion": "witchery_brewing:inferno",
@@ -449,7 +449,7 @@
       "duration": 3600,
       "level_group": 1
     },
-    "witchery:redstone_soup": {
+    "witchery_base:redstone_soup": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 8,
       "potion": "witchery_brewing:sticky_potion_effects",
@@ -508,7 +508,7 @@
         "minecraft:lime_wool"
       ]
     },
-    "witchery:belladonna_flower": {
+    "witchery_base:belladonna_flower": {
       "type": "witchery_brewing:upgrade",
       "upgrade": "linger",
       "limit": 1
@@ -568,17 +568,17 @@
         "minecraft:orange_wool"
       ]
     },
-    "witchery:ember_moss": {
+    "witchery_base:ember_moss": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 4,
       "curse": true,
       "potion": "witchery_brewing:overheating",
       "duration": 3600
     },
-    "witchery:demon_heart": {
+    "witchery_base:demon_heart": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 4,
-      "potion": "witchery:paralyzed",
+      "potion": "witchery_base:paralyzed",
       "duration": 200
     },
     "minecraft:pink_wool": {
@@ -607,7 +607,7 @@
       "duration": 1800,
       "level_group": 1
     },
-    "witchery:creeper_heart": {
+    "witchery_base:creeper_heart": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 6,
       "potion": "witchery_brewing:potion_longevity",
@@ -623,7 +623,7 @@
       "upgrade": "power",
       "limit": 2
     },
-    "witchery:charged_attuned_stone": {
+    "witchery_base:charged_attuned_stone": {
       "type": "witchery_brewing:upgrade",
       "upgrade": "power",
       "limit": 3
@@ -665,7 +665,7 @@
         "minecraft:red_wool"
       ]
     },
-    "witchery:spectral_dust": {
+    "witchery_base:spectral_dust": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 5,
       "potion": "witchery_brewing:reflect_damage",
@@ -687,20 +687,20 @@
       "inverted_potion": "minecraft:poison",
       "duration": 900
     },
-    "witchery:hint_of_rebirth": {
+    "witchery_base:hint_of_rebirth": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 6,
       "potion": "witchery_brewing:reincarnate",
       "duration": 3600
     },
-    "witchery:reek_of_misfortune": {
+    "witchery_base:reek_of_misfortune": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 2,
       "potion": "witchery_brewing:remove_buffs",
       "power_limit": -1,
       "level_group": 3
     },
-    "witchery:ender_bramble": {
+    "witchery_base:ender_bramble": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 2,
       "potion": "witchery_brewing:repell",
@@ -712,17 +712,17 @@
       "potion": "witchery_brewing:resizing",
       "duration": 400
     },
-    "witchery:biome_note": {
+    "witchery_base:biome_note": {
       "type": "witchery_brewing:brew_effect",
       "capacity_required": 8,
       "effect": "witchery_brewing:shifting_seasons",
       "nullifiers": [
         "minecraft:gunpowder",
-        "witchery:water_artichoke_globe",
-        "witchery:wool_of_bat",
+        "witchery_base:water_artichoke_globe",
+        "witchery_base:wool_of_bat",
         "witchery_dreams:wormwood",
         "minecraft:wheat",
-        "witchery:belladonna_flower",
+        "witchery_base:belladonna_flower",
         "minecraft:lapis_lazuli",
         "minecraft:end_stone"
       ]
@@ -749,15 +749,15 @@
       "duration": 3600,
       "power_limit": -1
     },
-    "witchery:rowan_berries": {
+    "witchery_base:rowan_berries": {
       "type": "witchery_brewing:quaffing_speed",
       "speed": 8
     },
-    "witchery:exhale_of_the_horned_one": {
+    "witchery_base:exhale_of_the_horned_one": {
       "type": "witchery_brewing:quaffing_speed",
       "speed": 4
     },
-    "witchery:spanish_moss": {
+    "witchery_base:spanish_moss": {
       "type": "witchery_brewing:quaffing_speed",
       "speed": 4
     },
@@ -767,7 +767,7 @@
       "potion": "witchery_brewing:spread_debuffs",
       "power_limit": -1
     },
-    "witchery:ent_twig": {
+    "witchery_base:ent_twig": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 2,
       "potion": "witchery_brewing:sprouting",
@@ -781,7 +781,7 @@
       "potion": "witchery_brewing:steal_buffs",
       "power_limit": -1
     },
-    "witchery:foul_fume": {
+    "witchery_base:foul_fume": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 4,
       "links": [
@@ -798,7 +798,7 @@
       "duration": 3600,
       "inverted_duration": 1800
     },
-    "witchery:witches_hat": {
+    "witchery_base:witches_hat": {
       "type": "witchery_brewing:brew_effect",
       "capacity_required": 12,
       "effect": "witchery_brewing:summon_leonard"
@@ -970,13 +970,13 @@
       "capacity_required": 4,
       "effect": "witchery_brewing:transpose_ore"
     },
-    "witchery:bound_taglock_kit": {
+    "witchery_base:bound_taglock_kit": {
       "type": "witchery_brewing:trigger_entity_ritual"
     },
-    "witchery:taglock_kit": {
+    "witchery_base:taglock_kit": {
       "type": "witchery_brewing:trigger_entity_ritual"
     },
-    "witchery:tongue_of_dog": {
+    "witchery_base:tongue_of_dog": {
       "type": "witchery_brewing:trigger_ritual"
     },
     "minecraft:zombie_head": {
@@ -985,8 +985,8 @@
       "duration_scale": 1.0,
       "nullifiers": [
         "minecraft:gunpowder",
-        "witchery:water_artichoke_globe",
-        "witchery:wool_of_bat",
+        "witchery_base:water_artichoke_globe",
+        "witchery_base:wool_of_bat",
         "witchery_dreams:wormwood",
         "minecraft:wheat"
       ]
@@ -1028,7 +1028,7 @@
       "potion": "witchery_dreams:waking_nightmare",
       "duration": 3600
     },
-    "witchery:subdued_spirit": {
+    "witchery_base:subdued_spirit": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 4,
       "potion": "witchery_brewing:wasting",

@@ -1,0 +1,60 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery_base:charged_attuned_stone"
+        },
+        "returns": {
+          "type": "witchery_base:copy_data",
+          "item": "witchery_base:attuned_stone"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:redstone_soup"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:reek_of_misfortune"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:fermented_spider_eye"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:glistering_melon_slice"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:rotten_flesh"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:diamond"
+        }
+      }
+    ]
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:infernal_circle_glyph",
+      "size": 2
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:sky_broom_infusion",
+    "next": "witchery_base:blindness_curse"
+  },
+  "result": {
+    "type": "witchery_base:blight_curse",
+    "radius": 80
+  },
+  "group": "witchery_base:curse"
+}

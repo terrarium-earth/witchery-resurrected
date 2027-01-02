@@ -1,0 +1,28 @@
+{
+  "type": "witchery_base:kettle",
+  "hat_bonus": 1,
+  "ingredients": [
+    {
+      "item": "minecraft:green_dye"
+    },
+    {
+      "item": "minecraft:brown_mushroom"
+    },
+    {
+      "item": "witchery_base:oil_of_vitriol"
+    },
+    {
+      "item": "witchery_base:odor_of_purity"
+    },
+    {
+      "item": "minecraft:poppy"
+    },
+    {
+      "item": "witchery_base:mandrake_root"
+    }
+  ],
+  "result": {
+    "id": "witchery_base:brew_of_thorns",
+    "count": 3
+  }
+}

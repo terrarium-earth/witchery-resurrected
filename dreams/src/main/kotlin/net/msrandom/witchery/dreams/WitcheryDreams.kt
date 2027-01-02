@@ -172,7 +172,7 @@ class WitcheryDreams(bus: IEventBus) {
 
     companion object {
         const val MODULE_ID = "dreams"
-        const val MOD_ID = WitcheryResurrected.MOD_ID + "_" + MODULE_ID
+        const val MOD_ID = "witchery_" + MODULE_ID
 
         @JvmField
         val REGISTRIES = RegistryRegistrar()

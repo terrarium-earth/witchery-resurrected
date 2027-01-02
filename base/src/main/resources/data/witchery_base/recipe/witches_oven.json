@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " z ",
+    "xxx",
+    "xzx"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:iron_ingot"
+    },
+    "z": {
+      "item": "minecraft:iron_bars"
+    }
+  },
+  "result": {
+    "id": "witchery_base:witches_oven"
+  }
+}

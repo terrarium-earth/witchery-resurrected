@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "xyx",
+    "ayb",
+    "x x"
+  ],
+  "key": {
+    "a": {
+      "item": "witchery_base:bone_needle"
+    },
+    "b": {
+      "item": "minecraft:string"
+    },
+    "x": {
+      "item": "minecraft:white_wool"
+    },
+    "y": {
+      "item": "witchery_base:spanish_moss"
+    }
+  },
+  "result": {
+    "id": "witchery_base:poppet"
+  }
+}

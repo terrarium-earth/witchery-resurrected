@@ -1,0 +1,49 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery_base:waystone"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:ender_dew"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:slime_ball"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:snowball"
+        }
+      }
+    ],
+    "power": 500
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:ritual_circle_glyph",
+      "size": 1
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:portable_waystone_copy_binding",
+    "next": "witchery_base:portable_player_waystone_binding"
+  },
+  "result": {
+    "type": "witchery_base:item_summoning",
+    "stack": {
+      "id": "witchery_base:blooded_waystone"
+    },
+    "actions": [
+      {
+        "type": "witchery_base:entity_binding"
+      }
+    ]
+  },
+  "group": "witchery_base:setup"
+}

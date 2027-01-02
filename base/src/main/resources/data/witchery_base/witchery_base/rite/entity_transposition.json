@@ -1,0 +1,43 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery_base:waystone"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:bound_taglock_kit"
+        },
+        "identifier": "creature_taglock"
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:ender_dew"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:iron_axe"
+        }
+      }
+    ],
+    "power": 3000
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:otherwhere_circle_glyph",
+      "size": 2
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:creature_waystone_transposition",
+    "next": "witchery_base:ore_transposition"
+  },
+  "result": {
+    "type": "witchery_base:entity_transposition",
+    "target": "creature_taglock"
+  },
+  "group": "witchery_base:transposition"
+}

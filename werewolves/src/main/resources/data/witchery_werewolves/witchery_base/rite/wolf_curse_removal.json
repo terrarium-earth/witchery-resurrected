@@ -1,0 +1,59 @@
+{
+  "requirements": [
+    {
+      "type": "witchery_base:night"
+    }
+  ],
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery_base:bound_taglock_kit"
+        },
+        "identifier": "target"
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:breath_of_the_goddess"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_werewolves:silver_sword",
+          "data": 32767
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_werewolves:wolfsbane"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:diamond"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:love_brew"
+        }
+      }
+    ],
+    "power": 10000
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:ritual_circle_glyph",
+      "size": 1
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:overheating_curse_removal"
+  },
+  "result": {
+    "type": "witchery_werewolves:wolf_curse",
+    "target": "target",
+    "remove": true
+  },
+  "group": "witchery_base:curse"
+}

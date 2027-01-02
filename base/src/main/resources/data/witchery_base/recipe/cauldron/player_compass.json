@@ -1,0 +1,25 @@
+{
+  "type": "witchery_base:witch_cauldron",
+  "group": "player_compass",
+  "cauldron_block": "witchery_base:witch_cauldron",
+  "ingredients": [
+    {
+      "item": "minecraft:nether_wart"
+    },
+    {
+      "item": "witchery_base:tear_of_the_goddess"
+    },
+    {
+      "item": "minecraft:vine"
+    },
+    {
+      "item": "minecraft:spider_eye"
+    }
+  ],
+  "trigger_ingredient": {
+    "item": "minecraft:compass"
+  },
+  "result": {
+    "id": "witchery_brewing:player_compass"
+  }
+}

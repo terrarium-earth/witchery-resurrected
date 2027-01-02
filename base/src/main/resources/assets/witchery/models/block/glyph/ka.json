@@ -1,6 +1,0 @@
-{
-  "parent": "witchery:block/glyph/base",
-  "textures": {
-    "symbol": "witchery:block/glyph/ka"
-  }
-}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:milk_bucket"
+    },
+    {
+      "item": "witchery_base:odor_of_purity"
+    },
+    {
+      "item": "witchery_base:clay_jar"
+    },
+    {
+      "item": "witchery_base:clay_jar"
+    },
+    {
+      "item": "witchery_base:clay_jar"
+    }
+  ],
+  "result": {
+    "id": "witchery_base:purified_milk",
+    "count": 3
+  }
+}

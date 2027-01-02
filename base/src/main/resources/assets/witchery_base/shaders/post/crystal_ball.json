@@ -1,0 +1,59 @@
+{
+  "targets": [
+    "temp",
+    "blur",
+    "swap"
+  ],
+  "passes": [
+    {
+      "name": "witchery_base:crystal_ball_blur",
+      "intarget": "minecraft:main",
+      "outtarget": "temp"
+    },
+    {
+      "name": "witchery_base:crystal_ball_blur",
+      "intarget": "temp",
+      "outtarget": "blur"
+    },
+    {
+      "name": "spider",
+      "intarget": "minecraft:main",
+      "outtarget": "temp",
+      "auxtargets": [
+        {
+          "name": "BlurSampler",
+          "id": "blur"
+        }
+      ],
+      "uniforms": [
+        {
+          "name": "InScale",
+          "values": [ 0.5, 0.5 ]
+        },
+        {
+          "name": "InOffset",
+          "values": [ -0.25, -0.25 ]
+        },
+        {
+          "name": "Scissor",
+          "values": [ 0.0, 0.0, 1.0, 1.0 ]
+        },
+        {
+          "name": "Vignette",
+          "values": [ 0.5, 0.5, 0.5, 0.5 ]
+        }
+      ]
+    },
+    {
+      "name": "blit",
+      "intarget": "temp",
+      "outtarget": "minecraft:main",
+      "uniforms": [
+        {
+          "name": "ColorModulate",
+          "values": [ 0.3, 0.7, 1.0, 1.0 ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "requirements": [
+    {
+      "type": "witchery_base:thunder"
+    }
+  ],
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery_base:bound_taglock_kit"
+        },
+        "identifier": "target"
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:exhale_of_the_horned_one"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:ink_sac"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:nether_wart"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:brew_of_the_grotesque"
+        }
+      }
+    ],
+    "power": 2000
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:infernal_circle_glyph",
+      "size": 2
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:insanity_curse",
+    "next": "witchery_base:overheating_curse"
+  },
+  "result": {
+    "type": "witchery_base:curse",
+    "target": "target",
+    "curse": "witchery_base:sinking",
+    "caster_buffs": [
+      {
+        "buff": 1,
+        "predicate": {
+          "type_specific": {
+            "type": "witchery_base:familiar_present",
+            "powers": "#witchery_base:familiar_power/curse_mastery"
+          }
+        }
+      }
+    ],
+    "coven_buffs": {
+      "3": 1,
+      "6": 2
+    }
+  },
+  "group": "witchery_base:curse"
+}

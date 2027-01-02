@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "a",
+    "b"
+  ],
+  "key": {
+    "a": {
+      "item": "witchery_dreams:golden_thread"
+    },
+    "b": {
+      "item": "witchery_base:impregnated_leather"
+    }
+  },
+  "result": {
+    "id": "witchery_base:component_pouch"
+  }
+}

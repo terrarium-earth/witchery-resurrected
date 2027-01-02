@@ -1,0 +1,11 @@
+{
+  "type": "witchery_base:witch_cauldron",
+  "cauldron_block": "witchery_base:witch_cauldron",
+  "group": "boiled_meat",
+  "trigger_ingredient": {
+    "item": "minecraft:mutton"
+  },
+  "result": {
+    "id": "minecraft:cooked_mutton"
+  }
+}

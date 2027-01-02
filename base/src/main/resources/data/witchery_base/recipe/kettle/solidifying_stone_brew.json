@@ -1,0 +1,30 @@
+{
+  "type": "witchery_base:kettle",
+  "hat_bonus": 1,
+  "power_required": 2000,
+  "ingredients": [
+    {
+      "item": "minecraft:stone"
+    },
+    {
+      "item": "witchery_base:foul_fume"
+    },
+    {
+      "item": "witchery_base:odor_of_purity"
+    },
+    {
+      "item": "witchery_base:mutandis"
+    },
+    {
+      "item": "witchery_base:wood_ash"
+    },
+    {
+      "item": "witchery_base:spanish_moss"
+    }
+  ],
+  "heat_sources": "#witchery_base:heat_sources/normal_or_better",
+  "result": {
+    "id": "witchery_dreams:solidifying_brew_of_stone",
+    "count": 3
+  }
+}

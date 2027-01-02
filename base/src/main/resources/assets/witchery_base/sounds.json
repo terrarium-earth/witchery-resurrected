@@ -1,0 +1,163 @@
+{
+  "entity.baba_yaga.death": {
+    "sounds": [
+      "witchery_base:entity/baba_yaga/death"
+    ]
+  },
+  "entity.baba_yaga.ambient": {
+    "sounds": [
+      "witchery_base:entity/baba_yaga/ambient"
+    ]
+  },
+  "entity.banshee.scream": {
+    "sounds": [
+      "witchery_base:entity/banshee/scream"
+    ]
+  },
+  "entity.spectre.death": {
+    "sounds": [
+      "witchery_base:entity/spectre/death"
+    ]
+  },
+  "entity.spectre.hurt": {
+    "sounds": [
+      "witchery_base:entity/spectre/hurt"
+    ]
+  },
+  "entity.spectre.ambient": {
+    "sounds": [
+      "witchery_base:entity/spectre/ambient"
+    ]
+  },
+  "entity.treefyd.ambient": {
+    "sounds": [
+      "witchery_base:entity/treefyd/ambient"
+    ]
+  },
+  "entity.imp.laugh": {
+    "sounds": [
+      "witchery_base:entity/imp/laugh"
+    ]
+  },
+  "entity.imp.hurt": {
+    "sounds": [
+      "witchery_base:entity/imp/hurt"
+    ]
+  },
+  "entity.imp.death": {
+    "sounds": [
+      "witchery_base:entity/imp/death"
+    ]
+  },
+  "entity.imp.goodbye": {
+    "sounds": [
+      "witchery_base:random/blood"
+    ]
+  },
+  "entity.torment.laugh": {
+    "sounds": [
+      "witchery_base:entity/torment/laugh"
+    ]
+  },
+  "entity.torment.hurt": {
+    "sounds": [
+      "witchery_base:entity/torment/hurt"
+    ]
+  },
+  "entity.torment.death": {
+    "sounds": [
+      "witchery_base:entity/torment/death"
+    ]
+  },
+  "item.crossbow.click": {
+    "sounds": [
+      "witchery_base:random/click"
+    ]
+  },
+  "block.demon_heart.beat": {
+    "sounds": [
+      "witchery_base:block/demon_heart/beat"
+    ]
+  },
+  "item.chalk.use": {
+    "sounds": [
+      "witchery_base:item/chalk/use"
+    ]
+  },
+  "block.cauldron.blop": {
+    "sounds": [
+      "witchery_base:block/cauldron/blop"
+    ]
+  },
+  "entity.hunter.coming": {
+    "sounds": [
+      "witchery_base:entity/hunter/coming"
+    ]
+  },
+  "item.crossbow.windup": {
+    "sounds": [
+      "witchery_base:item/crossbow/windup"
+    ]
+  },
+  "entity.darkmark.ambient": {
+    "sounds": [
+      "witchery_base:entity/darkmark/ambient"
+    ]
+  },
+  "entity.goblin.ambient": {
+    "sounds": [
+      "witchery_base:entity/goblin/ambient1",
+      "witchery_base:entity/goblin/ambient2",
+      "witchery_base:entity/goblin/ambient3"
+    ]
+  },
+  "entity.goblin.haggle": {
+    "sounds": [
+      "witchery_base:entity/goblin/haggle1",
+      "witchery_base:entity/goblin/haggle2",
+      "witchery_base:entity/goblin/haggle3"
+    ]
+  },
+  "entity.goblin.hurt": {
+    "sounds": [
+      "witchery_base:entity/goblin/hurt1",
+      "witchery_base:entity/goblin/hurt2",
+      "witchery_base:entity/goblin/hurt3",
+      "witchery_base:entity/goblin/hurt4"
+    ]
+  },
+  "entity.goblin.yes": {
+    "sounds": [
+      "witchery_base:entity/goblin/yes1",
+      "witchery_base:entity/goblin/yes2",
+      "witchery_base:entity/goblin/yes3"
+    ]
+  },
+  "entity.goblin.no": {
+    "sounds": [
+      "witchery_base:entity/goblin/no1",
+      "witchery_base:entity/goblin/no2",
+      "witchery_base:entity/goblin/no3"
+    ]
+  },
+  "entity.goblin.death": {
+    "sounds": [
+      "witchery_base:entity/goblin/death"
+    ]
+  },
+  "entity.goblin_gulg.ambient": {
+    "sounds": [
+      "witchery_base:entity/goblin/gulg_ambient"
+    ]
+  },
+  "entity.goblin_mog.ambient": {
+    "sounds": [
+      "witchery_base:entity/goblin/mog_ambient"
+    ]
+  },
+  "generic.failure": {
+    "sounds": [
+      "note/snare"
+    ]
+  }
+}

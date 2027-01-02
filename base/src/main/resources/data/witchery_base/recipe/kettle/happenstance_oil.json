@@ -1,0 +1,32 @@
+{
+  "type": "witchery_base:kettle",
+  "power_required": 2000,
+  "ingredients": [
+    {
+      "item": "witchery_base:redstone_soup"
+    },
+    {
+      "type": "neoforge:components",
+      "items": "minecraft:potion",
+      "components": {
+        "minecraft:potion_contents": "minecraft:long_night_vision"
+      }
+    },
+    {
+      "item": "minecraft:ender_eye"
+    },
+    {
+      "item": "minecraft:golden_carrot"
+    },
+    {
+      "item": "minecraft:spider_eye"
+    },
+    {
+      "item": "witchery_base:mandrake_root"
+    }
+  ],
+  "heat_sources": "#witchery_base:heat_sources/high",
+  "result": {
+    "id": "witchery_base:happenstance_oil"
+  }
+}

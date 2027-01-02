@@ -1,0 +1,43 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "minecraft:obsidian"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:redstone"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:bound_waystone"
+        },
+        "action": "witchery_base:set_location",
+        "optional": true
+      }
+    ],
+    "power": 500
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:ritual_circle_glyph",
+      "size": 1
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:imprisonment",
+    "next": "witchery_base:large_protection"
+  },
+  "result": {
+    "type": "witchery_base:protection",
+    "radius": 4,
+    "height": 5,
+    "power": 6,
+    "power_draw_interval": 5,
+    "block_players": false
+  },
+  "group": "witchery_base:protection"
+}

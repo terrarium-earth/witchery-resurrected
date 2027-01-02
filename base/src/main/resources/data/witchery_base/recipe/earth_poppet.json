@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " a ",
+    "b#b",
+    " c "
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:clay_ball"
+    },
+    "b": {
+      "item": "minecraft:feather"
+    },
+    "#": {
+      "item": "witchery_base:poppet"
+    },
+    "c": {
+      "item": "minecraft:dirt"
+    }
+  },
+  "result": {
+    "id": "witchery_base:earth_protection_poppet"
+  }
+}

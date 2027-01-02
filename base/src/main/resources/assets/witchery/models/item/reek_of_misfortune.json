@@ -1,7 +1,0 @@
-{
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "witchery:item/clay_jar",
-    "layer1": "witchery:item/reek_of_misfortune"
-  }
-}

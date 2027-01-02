@@ -1,0 +1,37 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "minecraft:blaze_rod"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:wood_ash"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:coal"
+        }
+      }
+    ],
+    "power": 1000
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:infernal_circle_glyph",
+      "size": 1
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:natures_power",
+    "next": "witchery_base:portable_broiling"
+  },
+  "result": {
+    "type": "witchery_base:broiling",
+    "burn_chance": 0.08
+  },
+  "group": "witchery_base:nature"
+}

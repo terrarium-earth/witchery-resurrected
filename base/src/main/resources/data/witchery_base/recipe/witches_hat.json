@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " l ",
+    " l ",
+    "lgl"
+  ],
+  "key": {
+    "g": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "l": {
+      "item": "witchery_base:impregnated_leather"
+    }
+  },
+  "result": {
+    "id": "witchery_base:witches_hat"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "witchery_dreams"
+      }
+    }
+  ]
+}

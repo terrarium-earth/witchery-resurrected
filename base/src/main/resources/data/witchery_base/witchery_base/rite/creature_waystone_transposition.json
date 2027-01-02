@@ -1,0 +1,29 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery_base:blooded_waystone"
+        },
+        "identifier": "creature_waystone"
+      }
+    ]
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:otherwhere_circle_glyph",
+      "size": 1
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:position_waystone_transposition",
+    "next": "witchery_base:entity_transposition"
+  },
+  "name_type": "by_path",
+  "name_path": "waystone_transposition",
+  "result": {
+    "type": "witchery_base:waystone_transposition",
+    "target": "creature_waystone"
+  },
+  "group": "witchery_base:transposition"
+}

@@ -46,8 +46,8 @@ class InfusionsLanguageProvider(output: PackOutput) : LanguageProvider(output, W
 
         add("rite.witchery_infusions.infusion_charging", "Rite of Charging")
         add("rite.witchery_infusions.infusion_charging.info", "Recharge infused power by standing in the circle. Lasts indefinitely, but requires 40 power/s")
-        add("rite.witchery.enchanted_golden_apple", "Rite of Infusion")
-        add("rite.witchery.enchanted_golden_apple.info", "Enchant a golden apple with even more power.")
+        add("rite.witchery_base.enchanted_golden_apple", "Rite of Infusion")
+        add("rite.witchery_base.enchanted_golden_apple.info", "Enchant a golden apple with even more power.")
         add("rite.witchery_infusions.light_infusion", "Rite of Infusion")
         add("rite.witchery_infusions.light_infusion.info", "You must stand inside the circle.")
         add("rite.witchery_infusions.earth_infusion", "Rite of Infusion")

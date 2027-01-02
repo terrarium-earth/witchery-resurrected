@@ -1,0 +1,6 @@
+{
+  "parent": "witchery_base:block/fume_funnel_sides",
+  "textures": {
+    "oven": "witchery_base:block/witches_oven_burning"
+  }
+}

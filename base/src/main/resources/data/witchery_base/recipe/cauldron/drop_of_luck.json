@@ -1,0 +1,25 @@
+{
+  "type": "witchery_base:witch_cauldron",
+  "group": "drop_of_luck",
+  "cauldron_block": "witchery_base:witch_cauldron",
+  "ingredients": [
+    {
+      "item": "witchery_base:mandrake_root"
+    },
+    {
+      "item": "minecraft:nether_wart"
+    },
+    {
+      "item": "witchery_base:tear_of_the_goddess"
+    },
+    {
+      "item": "witchery_base:refined_evil"
+    }
+  ],
+  "trigger_ingredient": {
+    "item": "witchery_base:mutandis_extremis"
+  },
+  "result": {
+    "id": "witchery_base:drop_of_luck"
+  }
+}

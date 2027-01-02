@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "mlm",
+    "ldl",
+    "mlm"
+  ],
+  "key": {
+    "d": {
+      "item": "witchery_base:diamond_vapor"
+    },
+    "l": {
+      "item": "minecraft:leather"
+    },
+    "m": {
+      "item": "witchery_base:whiff_of_magic"
+    }
+  },
+  "result": {
+    "id": "witchery_base:impregnated_leather",
+    "count": 4
+  }
+}

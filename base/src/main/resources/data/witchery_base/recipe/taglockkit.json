@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ab"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:glass_bottle"
+    },
+    "b": {
+      "item": "witchery_base:bone_needle"
+    }
+  },
+  "result": {
+    "id": "witchery_base:taglock_kit"
+  }
+}

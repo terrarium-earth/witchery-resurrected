@@ -10,11 +10,11 @@
       "item": "witchery_dreams:golden_thread"
     },
     "l": {
-      "item": "witchery:impregnated_leather"
+      "item": "witchery_base:impregnated_leather"
     }
   },
   "result": {
-    "id": "witchery:brew_bag"
+    "id": "witchery_base:brew_bag"
   },
   "neoforge:conditions": [
     {

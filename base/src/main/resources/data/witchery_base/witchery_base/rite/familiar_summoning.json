@@ -1,0 +1,36 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery_base:breath_of_the_goddess"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:hint_of_rebirth"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:whiff_of_magic"
+        }
+      }
+    ],
+    "power": 1000
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:ritual_circle_glyph",
+      "size": 2
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:witch_summoning",
+    "next": "witchery_base:sky_broom_infusion"
+  },
+  "result": {
+    "type": "witchery_base:familiar_summoning"
+  },
+  "group": "witchery_base:summons"
+}

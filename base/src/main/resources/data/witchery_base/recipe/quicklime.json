@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "witchery_base:wood_ash"
+    }
+  },
+  "result": {
+    "id": "witchery_base:quicklime"
+  }
+}

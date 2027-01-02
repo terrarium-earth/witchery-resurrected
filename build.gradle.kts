@@ -43,14 +43,10 @@ subprojects {
     }
 
     cloche.metadata {
-        modId = if (isBase) {
-            "witchery"
-        } else {
-            "witchery_${project.name}"
-        }
+        modId = "witchery_${project.name}"
 
         if (!isBase) {
-            require(modId = "witchery", version = "0", ordering = CommonMetadata.Dependency.Ordering.After)
+            require(modId = "witchery_base", version = "0", ordering = CommonMetadata.Dependency.Ordering.After)
         }
 
         license = "ARR"
@@ -68,16 +64,16 @@ subprojects {
             // TODO (cloche) Access wideners should be in consumable configurations
             accessWideners.from(
                 rootProject.files(
-                    "witchery.accessWidener",
-                    "witchery-client.accessWidener",
+                    "witchery-base.accessWidener",
+                    "witchery-base-client.accessWidener",
                 )
             )
 
             data {
                 accessWideners.from(
                     rootProject.files(
-                        "witchery-data.accessWidener",
-                        "witchery-client-data.accessWidener",
+                        "witchery-base-data.accessWidener",
+                        "witchery-base-client-data.accessWidener",
                     )
                 )
 
@@ -102,7 +98,7 @@ subprojects {
                 data {
                     if (!isBase) {
                         // TODO Do this automatically in Cloche
-                        arguments("--existing-mod", "witchery")
+                        arguments("--existing-mod", "witchery_base")
                     }
                 }
             }
@@ -139,8 +135,8 @@ cloche {
 
             accessWideners.from(
                 rootProject.files(
-                    "witchery.accessWidener",
-                    "witchery-client.accessWidener",
+                    "witchery-base.accessWidener",
+                    "witchery-base-client.accessWidener",
                     "brewing/witchery_brewing.accessWidener",
                     "vampires/witchery_vampires.accessWidener",
                 )

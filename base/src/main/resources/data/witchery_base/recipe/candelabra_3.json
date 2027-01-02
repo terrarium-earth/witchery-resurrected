@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "nan",
+    " i "
+  ],
+  "key": {
+    "a": {
+      "item": "witchery_base:attuned_stone"
+    },
+    "i": {
+      "item": "minecraft:iron_ingot"
+    },
+    "n": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "result": {
+    "id": "witchery_base:candelabra_3"
+  }
+}

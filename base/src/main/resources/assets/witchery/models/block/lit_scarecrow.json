@@ -1,7 +1,0 @@
-{
-  "parent": "witchery:block/scarecrow",
-  "textures": {
-    "all": "witchery:block/lit_scarecrow",
-    "particle": "witchery:block/lit_scarecrow"
-  }
-}

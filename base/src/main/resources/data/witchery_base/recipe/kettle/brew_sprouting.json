@@ -1,0 +1,28 @@
+{
+  "type": "witchery_base:kettle",
+  "hat_bonus": 1,
+  "ingredients": [
+    {
+      "item": "witchery_base:rowan_sapling"
+    },
+    {
+      "item": "witchery_base:alder_sapling"
+    },
+    {
+      "item": "witchery_base:hawthorn_sapling"
+    },
+    {
+      "item": "witchery_base:tongue_of_dog"
+    },
+    {
+      "item": "witchery_base:mandrake_root"
+    },
+    {
+      "item": "minecraft:poppy"
+    }
+  ],
+  "result": {
+    "id": "witchery_base:brew_of_sprouting",
+    "count": 3
+  }
+}

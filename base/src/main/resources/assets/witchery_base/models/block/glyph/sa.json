@@ -1,0 +1,6 @@
+{
+  "parent": "witchery_base:block/glyph/base",
+  "textures": {
+    "symbol": "witchery_base:block/glyph/sa"
+  }
+}

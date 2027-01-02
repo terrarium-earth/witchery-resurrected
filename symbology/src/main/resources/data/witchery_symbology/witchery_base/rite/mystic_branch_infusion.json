@@ -1,0 +1,43 @@
+{
+  "requirements": [
+    {
+      "type": "witchery_base:night"
+    }
+  ],
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery_base:ent_twig"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:mystic_unguent"
+        }
+      }
+    ],
+    "power": 3000
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:ritual_circle_glyph",
+      "size": 1
+    },
+    {
+      "glyph": "witchery_base:ritual_circle_glyph",
+      "size": 2
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:sky_broom_infusion",
+    "next": "witchery_base:blight_curse"
+  },
+  "result": {
+    "type": "witchery_base:item_summoning",
+    "stack": {
+      "id": "witchery_symbology:mystic_branch"
+    }
+  },
+  "group": "witchery_base:infusion"
+}

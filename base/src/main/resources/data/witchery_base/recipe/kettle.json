@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "bxb",
+    "xax",
+    " y "
+  ],
+  "key": {
+    "a": {
+      "item": "witchery_base:attuned_stone"
+    },
+    "b": {
+      "item": "minecraft:stick"
+    },
+    "x": {
+      "item": "minecraft:string"
+    },
+    "y": {
+      "item": "minecraft:cauldron"
+    }
+  },
+  "result": {
+    "id": "witchery_base:kettle"
+  }
+}

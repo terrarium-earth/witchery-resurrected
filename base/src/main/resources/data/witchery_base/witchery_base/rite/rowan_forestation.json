@@ -1,0 +1,52 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery_base:rowan_sapling"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:wicker_bundle"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:brew_of_sprouting"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:ent_twig"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:bound_waystone"
+        },
+        "action": "witchery_base:set_location",
+        "optional": true
+      }
+    ],
+    "power": 4000
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:ritual_circle_glyph",
+      "size": 2
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:jungle_forestation",
+    "next": "witchery_base:alder_forestation"
+  },
+  "hidden": true,
+  "result": {
+    "type": "witchery_base:forestation",
+    "state": {
+    "Name": "witchery_base:rowan_sapling"
+  }
+  },
+  "group": "witchery_base:nature"
+}

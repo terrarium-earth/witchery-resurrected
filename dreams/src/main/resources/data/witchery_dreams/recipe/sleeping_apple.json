@@ -7,16 +7,16 @@
   ],
   "key": {
     "a": {
-      "item": "witchery:wormy_apple"
+      "item": "witchery_base:wormy_apple"
     },
     "s": {
       "item": "witchery_dreams:brew_of_sleeping"
     },
     "g": {
-      "item": "witchery:mutandis"
+      "item": "witchery_base:mutandis"
     },
     "m": {
-      "item": "witchery:reek_of_misfortune"
+      "item": "witchery_base:reek_of_misfortune"
     }
   },
   "result": {

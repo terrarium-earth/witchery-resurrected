@@ -1,0 +1,74 @@
+{
+  "requirements": [
+    {
+      "type": "witchery_base:thunder"
+    }
+  ],
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery_base:bound_taglock_kit"
+        },
+        "identifier": "target"
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:exhale_of_the_horned_one"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_dreams:mellifluous_hunger"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_dreams:tormented_twine"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:diamond"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:brew_of_the_grotesque"
+        }
+      }
+    ],
+    "power": 10000
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:infernal_circle_glyph",
+      "size": 2
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:overheating_curse",
+    "next": "witchery_base:misfortune_curse_removal"
+  },
+  "result": {
+    "type": "witchery_base:curse",
+    "target": "target",
+    "curse": "witchery_dreams:waking_nightmare",
+    "caster_buffs": [
+      {
+        "buff": 1,
+        "predicate": {
+          "type_specific": {
+            "type": "witchery_base:familiar_present",
+            "powers": "#witchery_base:familiar_power/curse_mastery"
+          }
+        }
+      }
+    ],
+    "coven_buffs": {
+      "3": 1,
+      "6": 2
+    }
+  },
+  "group": "witchery_base:curse"
+}

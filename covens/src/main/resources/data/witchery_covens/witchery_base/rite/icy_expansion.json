@@ -1,0 +1,43 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "minecraft:diamond_sword",
+          "data": 32767
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:frozen_heart"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:charged_attuned_stone"
+        },
+        "returns": {
+          "type": "witchery_base:copy_data",
+          "item": "witchery_base:attuned_stone"
+        }
+      }
+    ]
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:ritual_circle_glyph",
+      "size": 1
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:portable_protection",
+    "next": "witchery_base:earth_wrath"
+  },
+  "result": {
+    "type": "witchery_base:spherical_expansion",
+    "block": {
+      "Name": "minecraft:packed_ice"
+    }
+  },
+  "group": "witchery_base:protection"
+}

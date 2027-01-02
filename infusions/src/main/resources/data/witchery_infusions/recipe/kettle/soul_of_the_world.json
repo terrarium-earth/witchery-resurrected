@@ -1,9 +1,9 @@
 {
-  "type": "witchery:kettle",
+  "type": "witchery_base:kettle",
   "power_required": 4000,
   "ingredients": [
     {
-      "item": "witchery:redstone_soup"
+      "item": "witchery_base:redstone_soup"
     },
     {
       "type": "neoforge:components",
@@ -16,16 +16,16 @@
       "item": "minecraft:oxidized_copper"
     },
     {
-      "item": "witchery:attuned_stone"
+      "item": "witchery_base:attuned_stone"
     },
     {
-      "item": "witchery:mandrake_root"
+      "item": "witchery_base:mandrake_root"
     },
     {
-      "item": "witchery:rowan_sapling"
+      "item": "witchery_base:rowan_sapling"
     }
   ],
-  "heat_sources": "#witchery:heat_sources/high",
+  "heat_sources": "#witchery_base:heat_sources/high",
   "result": {
     "id": "witchery_infusions:soul_of_the_world",
     "count": 2

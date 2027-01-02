@@ -1,0 +1,66 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "minecraft:spider_eye"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_mutations:eye_of_newt"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:wool_of_bat"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:tongue_of_dog"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_mutations:owlets_wing"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:attuned_stone"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:biome_note",
+          "identifier": "biome"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:charged_attuned_stone"
+        },
+        "returns": {
+          "type": "witchery_base:copy_data",
+          "item": "witchery_base:attuned_stone"
+        }
+      }
+    ]
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:ritual_circle_glyph",
+      "size": 3
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:portable_broiling",
+    "next": "witchery_base:oak_forestation"
+  },
+  "result": {
+    "type": "witchery_base:shifting_seasons",
+    "biome": "biome"
+  },
+  "group": "witchery_base:nature"
+}

@@ -1,7 +1,0 @@
-{
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "witchery:item/hunterboots",
-    "layer1": "witchery:item/hunterboots_garlicked"
-  }
-}

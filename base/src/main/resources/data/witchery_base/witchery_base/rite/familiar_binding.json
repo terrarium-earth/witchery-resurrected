@@ -1,0 +1,46 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery_base:tear_of_the_goddess"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:odor_of_purity"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:whiff_of_magic"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:diamond"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:demonic_blood"
+        }
+      }
+    ],
+    "power": 8000
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:ritual_circle_glyph",
+      "size": 2
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:portable_player_waystone_binding",
+    "next": "witchery_base:attuned_stone_charging"
+  },
+  "result": {
+    "type": "witchery_base:familiar_binding"
+  },
+  "group": "witchery_base:setup"
+}

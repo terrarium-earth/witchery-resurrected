@@ -1,0 +1,8 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "witchery_base:item/clay_jar",
+    "layer1": "witchery_base:item/diamond_vapor"
+  }
+}
+

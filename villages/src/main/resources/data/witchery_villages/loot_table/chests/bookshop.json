@@ -64,32 +64,32 @@
       ]
     },
     {
-      "name": "witchery:circle_magic_book",
+      "name": "witchery_base:circle_magic_book",
       "rolls": 1,
       "entries": [
         {
           "type": "item",
-          "name": "witchery:circle_magic_book"
+          "name": "witchery_base:circle_magic_book"
         }
       ]
     },
     {
-      "name": "witchery:kettle_brewing_book",
+      "name": "witchery_base:kettle_brewing_book",
       "rolls": 1,
       "entries": [
         {
           "type": "item",
-          "name": "witchery:kettle_brewing_book"
+          "name": "witchery_base:kettle_brewing_book"
         }
       ]
     },
     {
-      "name": "witchery:biomes_book",
+      "name": "witchery_base:biomes_book",
       "rolls": 1,
       "entries": [
         {
           "type": "item",
-          "name": "witchery:biomes_book"
+          "name": "witchery_base:biomes_book"
         }
       ]
     },
@@ -104,12 +104,12 @@
       ]
     },
     {
-      "name": "witchery:biomes_book",
+      "name": "witchery_base:biomes_book",
       "rolls": 1,
       "entries": [
         {
           "type": "item",
-          "name": "witchery:biomes_book"
+          "name": "witchery_base:biomes_book"
         }
       ]
     },

@@ -1,0 +1,42 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "minecraft:blaze_powder"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:waystone"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:charged_attuned_stone"
+        },
+        "returns": {
+          "type": "witchery_base:copy_data",
+          "item": "witchery_base:attuned_stone"
+        }
+      }
+    ]
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:ritual_circle_glyph",
+      "size": 1
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:banishing",
+    "next": "witchery_base:demon_summoning"
+  },
+  "name_type": "by_path",
+  "name_path": "banishing",
+  "result": {
+    "type": "witchery_base:banishing",
+    "entities": "#witchery_base:banishable_demon"
+  },
+  "group": "witchery_base:summons"
+}

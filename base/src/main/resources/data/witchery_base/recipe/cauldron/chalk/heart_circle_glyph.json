@@ -1,0 +1,19 @@
+{
+  "type": "witchery_base:witch_cauldron",
+  "group": "heart_circle_glyph",
+  "cauldron_block": "witchery_base:witch_cauldron",
+  "ingredients": [
+    {
+      "item": "witchery_base:mandrake_root"
+    },
+    {
+      "item": "minecraft:gold_nugget"
+    }
+  ],
+  "trigger_ingredient": {
+    "item": "witchery_base:ritual_chalk"
+  },
+  "result": {
+    "id": "witchery_base:golden_chalk"
+  }
+}

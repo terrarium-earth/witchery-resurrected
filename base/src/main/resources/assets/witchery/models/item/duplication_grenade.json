@@ -1,7 +1,0 @@
-{
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "witchery:item/duplication_grenade",
-    "layer1": "witchery:item/quartz_sphere"
-  }
-}

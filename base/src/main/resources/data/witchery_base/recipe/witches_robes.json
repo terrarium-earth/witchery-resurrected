@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "l l",
+    "l#l",
+    "lll"
+  ],
+  "key": {
+    "#": {
+      "item": "witchery_base:creeper_heart"
+    },
+    "l": {
+      "item": "witchery_base:impregnated_leather"
+    }
+  },
+  "result": {
+    "id": "witchery_base:witches_robes"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "witchery_dreams"
+      }
+    }
+  ]
+}

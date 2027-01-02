@@ -1,0 +1,57 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery_base:spectral_dust"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_dreams:mellifluous_hunger"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_dreams:necromantic_stone"
+        },
+        "returns": {
+          "type": "witchery_base:self"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:golden_pickaxe"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:arthana"
+        },
+        "returns": {
+          "type": "witchery_base:self"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:gunpowder"
+        }
+      }
+    ],
+    "power": 5000
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:otherwhere_circle_glyph",
+      "size": 1
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:ore_transposition",
+    "next": "witchery_base:sanctity"
+  },
+  "result": {
+    "type": "witchery_dreams:manifestation"
+  },
+  "group": "witchery_base:transposition"
+}

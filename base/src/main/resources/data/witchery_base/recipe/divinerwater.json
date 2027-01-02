@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "yay",
+    "yay",
+    "axa"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:stick"
+    },
+    "x": {
+      "item": "witchery_base:tear_of_the_goddess"
+    },
+    "y": [
+      {
+        "type": "neoforge:components",
+        "items": "minecraft:potion",
+        "components": {
+          "minecraft:potion_contents": "minecraft:water"
+        }
+      },
+      {
+        "tag": "c:drinks/water"
+      }
+    ]
+  },
+  "result": {
+    "id": "witchery_base:water_diviner"
+  }
+}

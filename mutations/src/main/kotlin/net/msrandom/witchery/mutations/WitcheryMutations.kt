@@ -167,7 +167,7 @@ class WitcheryMutations(bus: IEventBus) {
 
     companion object {
         const val MODULE_ID = "mutations"
-        const val MOD_ID = WitcheryResurrected.MOD_ID + "_" + MODULE_ID
+        const val MOD_ID = "witchery_" + MODULE_ID
 
         private val entitySubPredicateTypeRegistrar = ContentRegistrar(Registries.ENTITY_SUB_PREDICATE_TYPE, MOD_ID)
         private val recipeSerializerRegistrar = ContentRegistrar(Registries.RECIPE_SERIALIZER, MOD_ID)

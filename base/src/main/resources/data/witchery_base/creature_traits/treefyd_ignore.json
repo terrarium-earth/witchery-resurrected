@@ -1,0 +1,30 @@
+[
+  {
+    "type": "witchery_base:entity_type",
+    "entity_type": "witchery_base:horned_huntsman",
+    "traits": [
+      "witchery_base:treefyd_ignore"
+    ]
+  },
+  {
+    "type": "witchery_base:entity_type",
+    "entity_type": "witchery_base:ent",
+    "traits": [
+      "witchery_base:treefyd_ignore"
+    ]
+  },
+  {
+    "type": "witchery_base:entity_type",
+    "entity_type": "witchery_base:spirit",
+    "traits": [
+      "witchery_base:treefyd_ignore"
+    ]
+  },
+  {
+    "type": "witchery_base:entity_type",
+    "entity_type": "witchery_mutations:winged_monkey",
+    "traits": [
+      "witchery_base:treefyd_ignore"
+    ]
+  }
+]

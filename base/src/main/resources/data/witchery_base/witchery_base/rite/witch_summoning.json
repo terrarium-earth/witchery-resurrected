@@ -1,0 +1,50 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery_base:diamond_vapor"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:exhale_of_the_horned_one"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:magma_cream"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:arthana"
+        },
+        "returns": {
+          "type": "witchery_base:self"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:fermented_spider_eye"
+        }
+      }
+    ],
+    "power": 2000
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:infernal_circle_glyph",
+      "size": 1
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:expensive_wither_summoning",
+    "next": "witchery_base:spectral_familiar_summoning"
+  },
+  "result": {
+    "type": "witchery_base:entity_summoning",
+    "entity": "minecraft:witch"
+  },
+  "group": "witchery_base:summons"
+}

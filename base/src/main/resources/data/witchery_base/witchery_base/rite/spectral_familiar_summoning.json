@@ -1,0 +1,46 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery_base:drop_of_luck"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:porkchop"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:gold_ingot"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:arthana"
+        },
+        "returns": {
+          "type": "witchery_base:self"
+        }
+      }
+    ],
+    "power": 2000
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:ritual_circle_glyph",
+      "size": 1
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:witch_summoning",
+    "next": "witchery_base:sky_broom_infusion"
+  },
+  "result": {
+    "type": "witchery_base:entity_summoning",
+    "entity": "witchery_base:spectral_familiar",
+    "tame": true
+  },
+  "group": "witchery_base:summons"
+}

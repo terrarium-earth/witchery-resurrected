@@ -97,8 +97,8 @@ interface MutablePlayerData {
             for ((id, data) in registry) {
                 val literal = if (id.namespace == WitcheryResurrected.MOD_ID) {
                     id.path
-                } else if (id.namespace.startsWith("${WitcheryResurrected.MOD_ID}_")) {
-                    val moduleId = id.namespace.substring("${WitcheryResurrected.MOD_ID}_".length)
+                } else if (id.namespace.startsWith("witchery_")) {
+                    val moduleId = id.namespace.substring("witchery_".length)
 
                     "$moduleId:${id.path}"
                 } else {

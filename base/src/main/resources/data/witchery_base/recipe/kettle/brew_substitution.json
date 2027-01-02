@@ -1,0 +1,29 @@
+{
+  "type": "witchery_base:kettle",
+  "hat_bonus": 1,
+  "ingredients": [
+    {
+      "item": "witchery_base:ender_dew"
+    },
+    {
+      "item": "witchery_base:ender_dew"
+    },
+    {
+      "item": "witchery_base:mutandis_extremis"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "minecraft:magma_cream"
+    },
+    {
+      "item": "witchery_base:ent_twig"
+    }
+  ],
+  "heat_sources": "#witchery_base:heat_sources/normal_or_better",
+  "result": {
+    "id": "witchery_base:brew_of_substitution",
+    "count": 3
+  }
+}

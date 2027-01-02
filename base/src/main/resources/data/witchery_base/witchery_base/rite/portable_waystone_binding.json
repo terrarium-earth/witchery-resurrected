@@ -1,0 +1,54 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery_base:waystone"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:ender_dew"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:wood_ash"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:charged_attuned_stone"
+        },
+        "returns": {
+          "type": "witchery_base:copy_data",
+          "item": "witchery_base:attuned_stone"
+        }
+      }
+    ]
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:ritual_circle_glyph",
+      "size": 1
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:waystone_binding",
+    "next": "witchery_base:waystone_copy_binding"
+  },
+  "name_type": "by_path",
+  "name_path": "waystone_binding",
+  "result": {
+    "type": "witchery_base:item_summoning",
+    "stack": {
+      "id": "witchery_base:bound_waystone"
+    },
+    "actions": [
+      {
+        "type": "witchery_base:location_binding"
+      }
+    ]
+  },
+  "group": "witchery_base:setup"
+}

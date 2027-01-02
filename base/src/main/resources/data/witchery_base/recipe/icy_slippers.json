@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "l l",
+    "l#l",
+    "dod"
+  ],
+  "key": {
+    "#": {
+      "item": "witchery_base:frozen_heart"
+    },
+    "d": {
+      "item": "witchery_base:diamond_vapor"
+    },
+    "l": {
+      "item": "witchery_base:impregnated_leather"
+    },
+    "o": {
+      "item": "witchery_base:odor_of_purity"
+    }
+  },
+  "result": {
+    "id": "witchery_base:icy_slippers"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "witchery_dreams"
+      }
+    }
+  ]
+}

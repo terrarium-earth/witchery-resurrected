@@ -240,7 +240,7 @@ class WitcheryBrewing(bus: IEventBus) {
     companion object {
         const val MODULE_ID = "brewing"
 
-        const val MOD_ID = WitcheryResurrected.MOD_ID + "_" + MODULE_ID
+        const val MOD_ID = "witchery_" + MODULE_ID
 
         private val attachmentTypeRegistrar = ContentRegistrar(NeoForgeRegistries.ATTACHMENT_TYPES, MOD_ID)
         private val entityDataSerializerRegistrar = ContentRegistrar(NeoForgeRegistries.ENTITY_DATA_SERIALIZERS, MOD_ID)

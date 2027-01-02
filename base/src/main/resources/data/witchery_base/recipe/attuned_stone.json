@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "a",
+    "b",
+    "c"
+  ],
+  "key": {
+    "a": {
+      "item": "witchery_base:whiff_of_magic"
+    },
+    "b": {
+      "item": "minecraft:diamond"
+    },
+    "c": {
+      "item": "minecraft:lava_bucket"
+    }
+  },
+  "result": {
+    "id": "witchery_base:attuned_stone"
+  }
+}

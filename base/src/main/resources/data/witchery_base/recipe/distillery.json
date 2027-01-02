@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "bxb",
+    "xxx",
+    "yay"
+  ],
+  "key": {
+    "a": {
+      "item": "witchery_base:attuned_stone"
+    },
+    "b": {
+      "item": "witchery_base:clay_jar"
+    },
+    "x": {
+      "item": "minecraft:iron_ingot"
+    },
+    "y": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "id": "witchery_base:distillery"
+  }
+}

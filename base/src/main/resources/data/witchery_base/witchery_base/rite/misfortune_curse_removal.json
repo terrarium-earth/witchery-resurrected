@@ -1,0 +1,64 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery_base:bound_taglock_kit"
+        },
+        "identifier": "target"
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:breath_of_the_goddess"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:spider_eye"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:gunpowder"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:love_brew"
+        }
+      }
+    ],
+    "power": 2000
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:ritual_circle_glyph",
+      "size": 1
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:overheating_curse",
+    "next": "witchery_base:insanity_curse_removal"
+  },
+  "result": {
+    "type": "witchery_base:curse_removal",
+    "target": "target",
+    "curse": "witchery_base:misfortune",
+    "caster_buffs": [
+      {
+        "buff": 1,
+        "predicate": {
+          "type_specific": {
+            "type": "witchery_base:familiar_present",
+            "powers": "#witchery_base:familiar_power/curse_mastery"
+          }
+        }
+      }
+    ],
+    "coven_buffs": {
+      "3": 1,
+      "6": 2
+    }
+  },
+  "group": "witchery_base:curse"
+}

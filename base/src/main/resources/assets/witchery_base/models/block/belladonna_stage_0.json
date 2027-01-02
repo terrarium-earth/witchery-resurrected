@@ -1,0 +1,6 @@
+{
+  "parent": "block/crop",
+  "textures": {
+    "crop": "witchery_base:block/belladonna_stage0"
+  }
+}

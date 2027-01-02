@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "witchery:block/wolftrap"
+      "model": "witchery_base:block/wolftrap"
     }
   }
 }

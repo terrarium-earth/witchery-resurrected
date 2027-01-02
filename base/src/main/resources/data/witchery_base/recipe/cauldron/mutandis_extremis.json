@@ -1,0 +1,16 @@
+{
+  "type": "witchery_base:witch_cauldron",
+  "group": "mutandis_extremis",
+  "cauldron_block": "witchery_base:witch_cauldron",
+  "ingredients": [
+    {
+      "item": "minecraft:nether_wart"
+    }
+  ],
+  "trigger_ingredient": {
+    "item": "witchery_base:mutandis"
+  },
+  "result": {
+    "id": "witchery_base:mutandis_extremis"
+  }
+}

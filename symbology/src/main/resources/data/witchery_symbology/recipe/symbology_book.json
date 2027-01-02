@@ -16,7 +16,7 @@
       "item": "minecraft:feather"
     },
     "c": {
-      "item": "witchery:ent_twig"
+      "item": "witchery_base:ent_twig"
     }
   },
   "result": {

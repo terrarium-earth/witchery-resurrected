@@ -1,7 +1,7 @@
 {
   "parent": "item/handheld",
   "textures": {
-    "layer0": "witchery:item/ent_twig"
+    "layer0": "witchery_base:item/ent_twig"
   },
   "overrides": [
     {

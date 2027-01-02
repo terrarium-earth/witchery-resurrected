@@ -1,7 +1,0 @@
-{
-  "parent": "witchery:block/witches_oven_base",
-  "textures": {
-    "oven": "witchery:block/witches_oven_burning",
-    "particle": "witchery:block/witches_oven_burning"
-  }
-}

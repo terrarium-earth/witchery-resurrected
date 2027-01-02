@@ -1,0 +1,34 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "type": "neoforge:components",
+          "items": "minecraft:potion",
+          "components": {
+            "potion_contents": "minecraft:regeneration"
+          }
+        }
+      }
+    ],
+    "power": 4000
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:ritual_circle_glyph",
+      "size": 1
+    },
+    {
+      "glyph": "witchery_base:ritual_circle_glyph",
+      "size": 2
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:attuned_stone_charging",
+    "next": "witchery_base:glyphic_transformation"
+  },
+  "result": {
+    "type": "witchery_infusions:infusion_charging"
+  },
+  "group": "witchery_base:setup"
+}

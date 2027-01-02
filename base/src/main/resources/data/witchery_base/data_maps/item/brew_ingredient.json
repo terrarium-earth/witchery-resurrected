@@ -1,0 +1,848 @@
+{
+  "values": {
+    "minecraft:beef": {
+      "color": 4969470
+    },
+    "minecraft:blaze_powder": {
+      "power": 200,
+      "particle": {
+        "type": "flame"
+      },
+      "sound": "block.fire.extinguish"
+    },
+    "minecraft:blaze_rod": {
+      "power": 100,
+      "color": 13164181,
+      "particle": {
+        "type": "flame"
+      },
+      "sound": "entity.blaze.shoot",
+      "heat_sources": "#witchery_base:heat_sources/normal_or_better"
+    },
+    "minecraft:bone": {
+      "power": 2000,
+      "sound": "entity.skeleton.step"
+    },
+    "minecraft:brick": {
+      "power": 50,
+      "color": 1636379
+    },
+    "minecraft:cactus": {
+      "power": 150,
+      "particle": {
+        "type": "witchery_base:nature_power",
+        "color": [
+          0,
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    "minecraft:chicken": {
+      "color": 14435939
+    },
+    "minecraft:clay": {
+      "color": 10901201
+    },
+    "minecraft:clay_ball": {
+      "power": 1000
+    },
+    "minecraft:cobblestone": {
+      "power": 100
+    },
+    "minecraft:compass": {
+      "power": 5000,
+      "color": 12060588
+    },
+    "minecraft:dead_bush": {
+      "power": 1000
+    },
+    "minecraft:diamond": {
+      "power": 150,
+      "color": 11987950,
+      "heat_sources": "#witchery_base:heat_sources/normal_or_better"
+    },
+    "minecraft:dirt": {
+      "color": 9401148
+    },
+    "minecraft:sunflower": {
+      "power": 500
+    },
+    "minecraft:ink_sac": {
+      "power": 1000,
+      "particle": {
+        "type": "squid_ink"
+      }
+    },
+    "minecraft:cocoa_beans": {
+      "power": 100,
+      "heat_sources": "#witchery_base:heat_sources/normal_or_better"
+    },
+    "minecraft:lapis_lazuli": {
+      "power": 100,
+      "heat_sources": "#witchery_base:heat_sources/normal_or_better"
+    },
+    "minecraft:bone_meal": {
+      "power": 250
+    },
+    "minecraft:egg": {
+      "color": 1977631
+    },
+    "minecraft:emerald": {
+      "power": 2500
+    },
+    "minecraft:end_stone": {
+      "power": 150,
+      "color": 10052465,
+      "particle": {
+        "type": "portal"
+      },
+      "heat_sources": "#witchery_base:heat_sources/high"
+    },
+    "minecraft:ender_eye": {
+      "power": 2000,
+      "particle": {
+        "type": "portal"
+      }
+    },
+    "minecraft:ender_pearl": {
+      "power": 1000,
+      "particle": {
+        "type": "portal"
+      }
+    },
+    "minecraft:feather": {
+      "power": 100
+    },
+    "minecraft:fermented_spider_eye": {
+      "power": 25,
+      "color": 1477708
+    },
+    "minecraft:salmon": {
+      "power": 1000
+    },
+    "minecraft:tropical_fish": {
+      "power": 200,
+      "color": 10988232,
+      "heat_sources": "#witchery_base:heat_sources/high"
+    },
+    "minecraft:pufferfish": {
+      "power": 100
+    },
+    "minecraft:flint": {
+      "power": 250,
+      "color": 5152067
+    },
+    "minecraft:ghast_tear": {
+      "power": 200
+    },
+    "minecraft:glowstone_dust": {
+      "power": 50,
+      "color": 14206326
+    },
+    "minecraft:gold_ingot": {
+      "power": 500
+    },
+    "minecraft:gold_nugget": {
+      "power": 50,
+      "color": 13427846
+    },
+    "minecraft:golden_apple": {
+      "power": 1000
+    },
+    "minecraft:enchanted_golden_apple": {
+      "power": 1000,
+      "particle": {
+        "type": "instant_effect"
+      }
+    },
+    "minecraft:golden_carrot": {
+      "power": 200
+    },
+    "minecraft:gravel": {
+      "power": 100
+    },
+    "minecraft:gunpowder": {
+      "color": 4903545
+    },
+    "minecraft:ice": {
+      "power": 500,
+      "particle": {
+        "type": "snowflake"
+      }
+    },
+    "minecraft:iron_ingot": {
+      "power": 2000
+    },
+    "minecraft:leather": {
+      "power": 200
+    },
+    "minecraft:magma_cream": {
+      "power": 100
+    },
+    "minecraft:nether_star": {
+      "power": 150,
+      "color": 13714170,
+      "heat_sources": "#witchery_base:heat_sources/high",
+      "particle": {
+        "type": "instant_effect"
+      }
+    },
+    "minecraft:nether_wart": {
+      "power": 50,
+      "color": 7356971,
+      "heat_sources": "#witchery_base:heat_sources/normal_or_better",
+      "particle": {
+        "type": "witchery_base:nature_power",
+        "color": [
+          1,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "minecraft:nether_brick": {
+      "power": 50,
+      "color": 2713347
+    },
+    "minecraft:netherrack": {
+      "power": 200
+    },
+    "minecraft:obsidian": {
+      "power": 100,
+      "color": 16115728,
+      "heat_sources": "#witchery_base:heat_sources/normal_or_better"
+    },
+    "minecraft:poisonous_potato": {
+      "power": 2000
+    },
+    "minecraft:porkchop": {
+      "color": 12903908
+    },
+    "minecraft:pumpkin": {
+      "power": 200,
+      "particle": {
+        "type": "witchery_base:nature_power",
+        "color": [
+          1,
+          128,
+          0,
+          1
+        ]
+      }
+    },
+    "minecraft:quartz": {
+      "power": 2000
+    },
+    "minecraft:poppy": {
+      "power": 500,
+      "particle": {
+        "type": "witchery_base:nature_power",
+        "color": [
+          1,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "minecraft:blue_orchid": {
+      "power": 200,
+      "particle": {
+        "type": "witchery_base:nature_power",
+        "color": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    "minecraft:red_mushroom": {
+      "power": 200,
+      "particle": {
+        "type": "witchery_base:nature_power",
+        "color": [
+          1,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "minecraft:redstone": {
+      "power": 50,
+      "color": 5452132,
+      "particle": {
+        "type": "dust",
+        "color": [
+          1,
+          0,
+          0
+        ],
+        "scale": 1
+      }
+    },
+    "minecraft:sugar_cane": {
+      "power": 250,
+      "particle": {
+        "type": "witchery_base:nature_power",
+        "color": [
+          0,
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    "minecraft:rotten_flesh": {
+      "power": 2000
+    },
+    "minecraft:oak_sapling": {
+      "power": 200,
+      "particle": {
+        "type": "witchery_base:nature_power",
+        "color": [
+          0,
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    "minecraft:spruce_sapling": {
+      "power": 200,
+      "particle": {
+        "type": "witchery_base:nature_power",
+        "color": [
+          0,
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    "minecraft:birch_sapling": {
+      "power": 200,
+      "particle": {
+        "type": "witchery_base:nature_power",
+        "color": [
+          0,
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    "minecraft:jungle_sapling": {
+      "power": 200,
+      "particle": {
+        "type": "witchery_base:nature_power",
+        "color": [
+          0,
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    "minecraft:acacia_sapling": {
+      "power": 200,
+      "particle": {
+        "type": "witchery_base:nature_power",
+        "color": [
+          0,
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    "minecraft:dark_oak_sapling": {
+      "power": 200,
+      "particle": {
+        "type": "witchery_base:nature_power",
+        "color": [
+          0,
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    "minecraft:skeleton_skull": {
+      "power": 100
+    },
+    "minecraft:wither_skeleton_skull": {
+      "power": 200,
+      "particle": {
+        "type": "smoke"
+      }
+    },
+    "minecraft:zombie_head": {
+      "color": 362295
+    },
+    "minecraft:creeper_head": {
+      "power": 2000
+    },
+    "minecraft:slime_ball": {
+      "power": 150,
+      "particle": {
+        "type": "item_slime"
+      },
+      "sound": "block.slime_block.step"
+    },
+    "minecraft:snow_block": {
+      "power": 3000,
+      "particle": {
+        "type": "item_snowball"
+      },
+      "sound": "block.snow.step",
+      "heat_sources": "#witchery_base:heat_sources/normal_or_better"
+    },
+    "minecraft:soul_sand": {
+      "power": 4000,
+      "particle": {
+        "type": "soul"
+      }
+    },
+    "minecraft:glistering_melon_slice": {
+      "power": 200
+    },
+    "minecraft:stick": {
+      "power": 200
+    },
+    "minecraft:sugar": {
+      "power": 100
+    },
+    "minecraft:vine": {
+      "power": 150,
+      "particle": {
+        "type": "witchery_base:nature_power",
+        "color": [
+          0,
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    "lily_pad": {
+      "power": 200,
+      "particle": {
+        "type": "witchery_base:nature_power",
+        "color": [
+          0,
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    "minecraft:cobweb": {
+      "power": 200
+    },
+    "minecraft:dandelion": {
+      "power": 200,
+      "particle": {
+        "type": "witchery_base:nature_power",
+        "color": [
+          1,
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    "witchery_base:alder_sapling": {
+      "power": 200,
+      "particle": {
+        "type": "instant_effect"
+      }
+    },
+    "witchery_base:water_artichoke_globe": {
+      "color": 16123712,
+      "particle": {
+        "type": "instant_effect"
+      }
+    },
+    "witchery_base:wool_of_bat": {
+      "color": 16123712
+    },
+    "witchery_base:belladonna_flower": {
+      "power": 50,
+      "color": 16123712,
+      "particle": {
+        "type": "instant_effect"
+      }
+    },
+    "witchery_base:biome_note": {
+      "power": 5000
+    },
+    "witchery_base:bound_taglock_kit": {
+      "power": 1000,
+      "particle": {
+        "type": "smoke"
+      }
+    },
+    "witchery_base:bound_waystone": {
+      "power": 100,
+      "color": 16123712
+    },
+    "witchery_base:charged_attuned_stone": {
+      "power": 150,
+      "color": 16123712,
+      "particle": {
+        "type": "instant_effect"
+      },
+      "heat_sources": "#witchery_base:heat_sources/high"
+    },
+    "witchery_mutations:concentrated_bat_ball": {
+      "power": 1000
+    },
+    "witchery_dreams:condensed_fear": {
+      "power": 1000,
+      "particle": {
+        "type": "smoke"
+      },
+      "sound": "block.fire.extinguish"
+    },
+    "witchery_base:creeper_heart": {
+      "power": 5000,
+      "particle": {
+        "type": "explosion"
+      },
+      "sound": "entity.generic.explode"
+    },
+    "witchery_base:demon_heart": {
+      "power": 750,
+      "particle": {
+        "type": "flame"
+      },
+      "sound": "item.firecharge.use"
+    },
+    "witchery_base:demonic_blood": {
+      "power": 500,
+      "particle": {
+        "type": "flame"
+      },
+      "sound": "block.fire.extinguish"
+    },
+    "witchery_base:diamond_vapor": {
+      "power": 150,
+      "color": 16123712,
+      "heat_sources": "#witchery_base:heat_sources/normal_or_better",
+      "particle": {
+        "type": "instant_effect"
+      }
+    },
+    "witchery_dreams:disturbed_cotton": {
+      "power": 3000,
+      "particle": {
+        "type": "smoke"
+      },
+      "sound": "block.fire.extinguish"
+    },
+    "witchery_base:tongue_of_dog": {
+      "power": 250,
+      "color": 16123712
+    },
+    "witchery_base:ember_moss": {
+      "power": 3000,
+      "particle": {
+        "type": "flame"
+      },
+      "sound": "block.fire.extinguish"
+    },
+    "witchery_base:ender_bramble": {
+      "power": 250,
+      "particle": {
+        "type": "portal"
+      }
+    },
+    "witchery_base:ender_dew": {
+      "power": 200,
+      "particle": {
+        "type": "portal"
+      }
+    },
+    "witchery_base:ent_twig": {
+      "power": 350,
+      "particle": {
+        "type": "instant_effect"
+      }
+    },
+    "witchery_dreams:focused_will": {
+      "power": 10000,
+      "particle": {
+        "type": "instant_effect"
+      }
+    },
+    "witchery_base:foul_fume": {
+      "power": 1000,
+      "particle": {
+        "type": "smoke"
+      },
+      "sound": "block.fire.extinguish"
+    },
+    "witchery_base:toe_of_frog": {
+      "power": 500
+    },
+    "witchery_base:frozen_heart": {
+      "power": 500,
+      "particle": {
+        "type": "snowflake"
+      }
+    },
+    "witchery_base:glint_weed": {
+      "power": 750,
+      "particle": {
+        "type": "instant_effect"
+      }
+    },
+    "witchery_base:breath_of_the_goddess": {
+      "power": 750,
+      "particle": {
+        "type": "instant_effect"
+      }
+    },
+    "witchery_base:tear_of_the_goddess": {
+      "power": 100,
+      "color": 16123712,
+      "heat_sources": "#witchery_base:heat_sources/normal_or_better",
+      "particle": {
+        "type": "instant_effect"
+      }
+    },
+    "witchery_base:golden_heart": {
+      "power": 500,
+      "particle": {
+        "type": "instant_effect"
+      }
+    },
+    "witchery_base:hawthorn_sapling": {
+      "power": 200,
+      "particle": {
+        "type": "instant_effect"
+      }
+    },
+    "witchery_base:exhale_of_the_horned_one": {
+      "color": 16123712,
+      "particle": {
+        "type": "instant_effect"
+      }
+    },
+    "witchery_base:icy_needle": {
+      "power": 200,
+      "particle": {
+        "type": "snowflake"
+      }
+    },
+    "witchery_base:infernal_chalk": {
+      "color": 16738816
+    },
+    "witchery_base:drop_of_luck": {
+      "power": 5000,
+      "color": 16123712,
+      "particle": {
+        "type": "instant_effect"
+      },
+      "heat_sources": "#witchery_base:heat_sources/normal_or_better"
+    },
+    "witchery_base:whiff_of_magic": {
+      "power": 2000,
+      "particle": {
+        "type": "instant_effect"
+      }
+    },
+    "witchery_base:mandrake_root": {
+      "color": 16123712,
+      "particle": {
+        "type": "instant_effect"
+      }
+    },
+    "witchery_dreams:mellifluous_hunger": {
+      "power": 10000,
+      "color": 16123712,
+      "particle": {
+        "type": "smoke"
+      },
+      "sound": "block.fire.extinguish"
+    },
+    "witchery_dreams:minedrake_bulb": {
+      "power": 150,
+      "particle": {
+        "type": "instant_effect"
+      },
+      "sound": "entity.ghast.scream",
+      "heat_sources": "#witchery_base:heat_sources/high"
+    },
+    "witchery_base:reek_of_misfortune": {
+      "power": 250,
+      "particle": {
+        "type": "smoke"
+      },
+      "sound": "block.fire.extinguish"
+    },
+    "witchery_base:mutandis": {
+      "color": 16123712
+    },
+    "witchery_base:mutandis_extremis": {
+      "power": 1800,
+      "color": 16123712
+    },
+    "witchery_base:odd_porkchop": {
+      "color": 16123712
+    },
+    "witchery_base:otherwhere_chalk": {
+      "color": 15027455
+    },
+    "witchery_base:pentacle": {
+      "power": 1000,
+      "color": 16123712,
+      "heat_sources": "#witchery_base:heat_sources/high"
+    },
+    "witchery_base:purified_milk": {
+      "power": 200,
+      "particle": {
+        "type": "instant_effect"
+      }
+    },
+    "witchery_base:odor_of_purity": {
+      "power": 100,
+      "particle": {
+        "type": "instant_effect"
+      }
+    },
+    "witchery_base:hint_of_rebirth": {
+      "power": 2500,
+      "particle": {
+        "type": "instant_effect"
+      }
+    },
+    "witchery_base:redstone_soup": {
+      "power": 10000,
+      "particle": {
+        "type": "dust",
+        "color": [
+          1,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "heat_sources": "#witchery_base:heat_sources/normal_or_better"
+    },
+    "witchery_base:refined_evil": {
+      "power": 3000,
+      "particle": {
+        "type": "flame"
+      },
+      "sound": "item.firecharge.use"
+    },
+    "witchery_base:ritual_chalk": {
+      "power": 2000,
+      "color": 16777215
+    },
+    "witchery_base:rowan_berries": {
+      "power": 50,
+      "color": 16123712,
+      "particle": {
+        "type": "witchery_base:nature_power",
+        "color": [
+          1,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "witchery_base:rowan_sapling": {
+      "power": 200,
+      "particle": {
+        "type": "instant_effect"
+      }
+    },
+    "witchery_base:spanish_moss": {
+      "power": 50,
+      "color": 8641654,
+      "particle": {
+        "type": "witchery_base:nature_power",
+        "color": [
+          0,
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    "witchery_base:spectral_dust": {
+      "power": 2000,
+      "particle": {
+        "type": "soul"
+      }
+    },
+    "witchery_base:subdued_spirit": {
+      "power": 500,
+      "particle": {
+        "type": "witchery_base:nature_power",
+        "color": [
+          1,
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    "witchery_dreams:tormented_twine": {
+      "power": 4000,
+      "color": 16123712
+    },
+    "witchery_base:oil_of_vitriol": {
+      "power": 200,
+      "particle": {
+        "type": "smoke"
+      },
+      "sound": "block.fire.extinguish"
+    },
+    "witchery_base:wild_bramble": {
+      "power": 8000,
+      "particle": {
+        "type": "witchery_base:nature_power",
+        "color": [
+          0,
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    "witchery_dreams:wispy_cotton": {
+      "power": 150,
+      "color": 8152964,
+      "particle": {
+        "type": "instant_effect"
+      },
+      "heat_sources": "#witchery_base:heat_sources/high"
+    },
+    "minecraft:charcoal": {
+      "heat_sources": "#witchery_base:heat_sources/normal_or_better"
+    },
+    "witchery_base:witches_hat": {
+      "power": 10000,
+      "heat_sources": "#witchery_base:heat_sources/high"
+    },
+    "witchery_base:wood_ash": {
+      "power": 50,
+      "color": 16123712
+    },
+    "witchery_dreams:wormwood": {
+      "color": 16123712,
+      "particle": {
+        "type": "instant_effect"
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery_base:bound_waystone"
+        },
+        "action": "witchery_base:keep",
+        "identifier": "old_waystone"
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:waystone"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:ender_dew"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:redstone"
+        }
+      }
+    ],
+    "power": 500
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:ritual_circle_glyph",
+      "size": 1
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:portable_waystone_binding",
+    "next": "witchery_base:portable_waystone_copy_binding"
+  },
+  "result": {
+    "type": "witchery_base:item_summoning",
+    "stack": {
+      "id": "witchery_base:bound_waystone"
+    },
+    "actions": [
+      {
+        "type": "witchery_base:copy_binding",
+        "target": "old_waystone"
+      }
+    ]
+  },
+  "group": "witchery_base:setup"
+}

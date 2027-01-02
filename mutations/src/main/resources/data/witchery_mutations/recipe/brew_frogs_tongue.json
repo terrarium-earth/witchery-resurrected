@@ -1,5 +1,5 @@
 {
-  "type": "witchery:kettle",
+  "type": "witchery_base:kettle",
   "hat_bonus": 1,
   "ingredients": [
     {
@@ -9,22 +9,22 @@
       "item": "minecraft:wheat"
     },
     {
-      "item": "witchery:brew_of_webs"
+      "item": "witchery_base:brew_of_webs"
     },
     {
-      "item": "witchery:water_artichoke_globe"
+      "item": "witchery_base:water_artichoke_globe"
     },
     {
       "item": "minecraft:slime_ball"
     },
     {
-      "item": "witchery:toe_of_frog"
+      "item": "witchery_base:toe_of_frog"
     }
   ],
-  "heat_sources": "#witchery:heat_sources/normal_or_better",
-  "familiar_power": "#witchery:familiar_power/kettle_brew_mastery",
+  "heat_sources": "#witchery_base:heat_sources/normal_or_better",
+  "familiar_power": "#witchery_base:familiar_power/kettle_brew_mastery",
   "result": {
-    "id": "witchery:brew_of_frogs_tongue",
+    "id": "witchery_base:brew_of_frogs_tongue",
     "count": 3
   }
 }

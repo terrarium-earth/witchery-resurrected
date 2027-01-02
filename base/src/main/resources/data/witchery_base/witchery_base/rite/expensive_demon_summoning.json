@@ -1,0 +1,54 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery_base:refined_evil"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:blaze_rod"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:ender_pearl"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:attuned_stone"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:charged_attuned_stone"
+        },
+        "returns": {
+          "type": "witchery_base:copy_data",
+          "item": "witchery_base:attuned_stone"
+        }
+      }
+    ],
+    "power": 3000
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:infernal_circle_glyph",
+      "size": 3
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:demon_summoning",
+    "next": "witchery_base:wither_summoning"
+  },
+  "name_type": "by_path",
+  "name_path": "demon_summoning",
+  "result": {
+    "type": "witchery_base:entity_summoning",
+    "entity": "witchery_base:demon",
+    "persistent": true
+  },
+  "group": "witchery_base:summons"
+}

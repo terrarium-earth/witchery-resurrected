@@ -1,0 +1,23 @@
+{
+  "type": "witchery_base:witch_cauldron",
+  "group": "end_stone",
+  "cauldron_block": "witchery_base:witch_cauldron",
+  "ingredients": [
+    {
+      "item": "witchery_base:mandrake_root"
+    },
+    {
+      "item": "minecraft:stone"
+    },
+    {
+      "item": "minecraft:end_stone"
+    }
+  ],
+  "trigger_ingredient": {
+    "item": "witchery_base:mutandis_extremis"
+  },
+  "result": {
+    "id": "minecraft:end_stone",
+    "count": 2
+  }
+}

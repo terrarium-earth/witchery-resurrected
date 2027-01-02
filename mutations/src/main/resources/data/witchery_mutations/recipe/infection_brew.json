@@ -1,23 +1,23 @@
 {
-  "type": "witchery:kettle",
+  "type": "witchery_base:kettle",
   "ingredients": [
     {
       "item": "witchery_mutations:eye_of_newt"
     },
     {
-      "item": "witchery:creeper_heart"
+      "item": "witchery_base:creeper_heart"
     },
     {
-      "item": "witchery:wormy_apple"
+      "item": "witchery_base:wormy_apple"
     },
     {
-      "item": "witchery:belladonna_flower"
+      "item": "witchery_base:belladonna_flower"
     },
     {
       "item": "minecraft:rotten_flesh"
     },
     {
-      "item": "witchery:mutandis"
+      "item": "witchery_base:mutandis"
     }
   ],
   "result": {

@@ -1,0 +1,32 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "minecraft:blaze_powder"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:waystone"
+        }
+      }
+    ],
+    "power": 2000
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:ritual_circle_glyph",
+      "size": 1
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:hawthorn_forestation",
+    "next": "witchery_base:portable_banishing"
+  },
+  "result": {
+    "type": "witchery_base:banishing",
+    "entities": "#witchery_base:banishable_demon"
+  },
+  "group": "witchery_base:summons"
+}

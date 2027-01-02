@@ -1,0 +1,19 @@
+{
+  "type": "witchery_base:witch_cauldron",
+  "group": "infernal_circle_glyph",
+  "cauldron_block": "witchery_base:witch_cauldron",
+  "ingredients": [
+    {
+      "item": "minecraft:nether_wart"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    }
+  ],
+  "trigger_ingredient": {
+    "item": "witchery_base:ritual_chalk"
+  },
+  "result": {
+    "id": "witchery_base:infernal_chalk"
+  }
+}

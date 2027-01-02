@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "witchery:block/wolf_altar"
+      "model": "witchery_base:block/wolf_altar"
     }
   }
 }

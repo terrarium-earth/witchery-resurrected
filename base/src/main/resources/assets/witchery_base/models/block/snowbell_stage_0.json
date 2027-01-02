@@ -1,0 +1,6 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "witchery_base:block/snowbell_stage0"
+  }
+}

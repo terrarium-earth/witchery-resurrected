@@ -96,7 +96,7 @@ class WitcherySymbology(bus: IEventBus) {
 
     companion object {
         const val MODULE_ID = "symbology"
-        const val MOD_ID = WitcheryResurrected.MOD_ID + "_" + MODULE_ID
+        const val MOD_ID = "witchery_" + MODULE_ID
 
         // TODO should be a tag
         val COLLECT_KNOWLEDGE_SPELLS_EVENT: EventHandler<Any?, CollectKnowledgeSpellsEventArgs> = SimpleEventHandler()

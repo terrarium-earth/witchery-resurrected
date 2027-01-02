@@ -1,0 +1,23 @@
+{
+  "type": "witchery_base:witch_cauldron",
+  "group": "ritual_circle_glyph",
+  "cauldron_block": "witchery_base:witch_cauldron",
+  "ingredients": [
+    {
+      "item": "witchery_base:tear_of_the_goddess"
+    },
+    {
+      "item": "witchery_base:wood_ash"
+    },
+    {
+      "item": "witchery_base:wood_ash"
+    }
+  ],
+  "trigger_ingredient": {
+    "item": "witchery_base:gypsum"
+  },
+  "result": {
+    "id": "witchery_base:ritual_chalk"
+  },
+  "stacks": 2
+}

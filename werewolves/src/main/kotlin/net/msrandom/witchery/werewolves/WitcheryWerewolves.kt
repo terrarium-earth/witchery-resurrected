@@ -171,7 +171,7 @@ class WitcheryWerewolves(bus: IEventBus) {
 
     companion object {
         const val MODULE_ID = "werewolves"
-        const val MOD_ID = WitcheryResurrected.MOD_ID + "_" + MODULE_ID
+        const val MOD_ID = "witchery_" + MODULE_ID
 
         private val mobEffectRegistrar = ContentRegistrar(Registries.MOB_EFFECT, MOD_ID)
         private val dataComponentRegistrar = ContentRegistrar(Registries.DATA_COMPONENT_TYPE, MOD_ID)

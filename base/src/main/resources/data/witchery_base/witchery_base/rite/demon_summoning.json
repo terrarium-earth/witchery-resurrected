@@ -1,0 +1,41 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery_base:refined_evil"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:blaze_powder"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:ender_pearl"
+        }
+      }
+    ],
+    "entities": [
+      "minecraft:villager"
+    ],
+    "power": 3000
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:infernal_circle_glyph",
+      "size": 3
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:banishing",
+    "next": "witchery_base:expensive_demon_summoning"
+  },
+  "result": {
+    "type": "witchery_base:entity_summoning",
+    "entity": "witchery_base:demon",
+    "persistent": true
+  },
+  "group": "witchery_base:summons"
+}

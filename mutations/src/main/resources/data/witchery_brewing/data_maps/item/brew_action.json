@@ -10,20 +10,20 @@
     "ochre_froglight": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 5,
-      "potion": "witchery:poison_frogs",
+      "potion": "witchery_base:poison_frogs",
       "power_limit": -1
     },
     "verdant_froglight": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 5,
-      "potion": "witchery:cold_poison_frogs",
+      "potion": "witchery_base:cold_poison_frogs",
       "power_limit": -1,
       "hidden": true
     },
     "pearlescent_froglight": {
       "type": "witchery_brewing:potion_effect",
       "capacity_required": 5,
-      "potion": "witchery:warm_poison_frogs",
+      "potion": "witchery_base:warm_poison_frogs",
       "power_limit": -1,
       "hidden": true
     }

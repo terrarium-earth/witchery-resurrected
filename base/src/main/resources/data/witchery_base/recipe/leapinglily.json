@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#p#",
+    "c#c",
+    "#b#"
+  ],
+  "key": {
+    "p": {
+      "type": "neoforge:components",
+      "items": "minecraft:potion",
+      "components": {
+        "potion_contents": "minecraft:swiftness"
+      }
+    },
+    "b": {
+      "item": "witchery_base:breath_of_the_goddess"
+    },
+    "#": {
+      "item": "lily_pad"
+    },
+    "c": {
+      "item": "minecraft:glowstone_dust"
+    }
+  },
+  "result": {
+    "id": "witchery_base:leaping_lily",
+    "count": 5
+  }
+}

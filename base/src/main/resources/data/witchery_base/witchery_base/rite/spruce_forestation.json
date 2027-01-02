@@ -1,0 +1,54 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "minecraft:spruce_sapling"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:wicker_bundle"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:brew_of_sprouting"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:ent_twig"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:bound_waystone"
+        },
+        "action": "witchery_base:set_location",
+        "optional": true
+      }
+    ],
+    "power": 4000
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:ritual_circle_glyph",
+      "size": 2
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:oak_forestation",
+    "next": "witchery_base:birch_forestation"
+  },
+  "hidden": true,
+  "name_type": "by_path",
+  "name_path": "forestation",
+  "result": {
+    "type": "witchery_base:forestation",
+    "state": {
+    "Name": "minecraft:spruce_sapling"
+  }
+  },
+  "group": "witchery_base:nature"
+}

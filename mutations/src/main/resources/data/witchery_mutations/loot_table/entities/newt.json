@@ -24,7 +24,7 @@
                 {
                   "condition": "match_tool",
                   "predicate": {
-                    "item": "witchery:arthana"
+                    "item": "witchery_base:arthana"
                   }
                 },
                 {
@@ -41,7 +41,7 @@
                   "term": {
                     "condition": "match_tool",
                     "predicate": {
-                      "item": "witchery:arthana"
+                      "item": "witchery_base:arthana"
                     }
                   }
                 },

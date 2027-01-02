@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "n",
+    "h",
+    "t"
+  ],
+  "key": {
+    "t": {
+      "item": "minecraft:ghast_tear"
+    },
+    "h": {
+      "item": "witchery_base:creeper_heart"
+    },
+    "n": {
+      "item": "witchery_base:icy_needle"
+    }
+  },
+  "result": {
+    "id": "witchery_base:frozen_heart"
+  }
+}

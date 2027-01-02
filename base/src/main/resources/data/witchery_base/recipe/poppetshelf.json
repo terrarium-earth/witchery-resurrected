@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "yzy",
+    "zxz",
+    "yzy"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:green_wool"
+    },
+    "y": {
+      "item": "witchery_base:attuned_stone"
+    },
+    "z": {
+      "item": "minecraft:nether_brick"
+    }
+  },
+  "result": {
+    "id": "witchery_base:poppet_shelf"
+  }
+}

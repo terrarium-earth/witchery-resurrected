@@ -1,0 +1,11 @@
+{
+  "type": "witchery_base:witch_cauldron",
+  "cauldron_block": "witchery_base:witch_cauldron",
+  "group": "boiled_meat",
+  "trigger_ingredient": {
+    "item": "witchery_base:odd_porkchop"
+  },
+  "result": {
+    "id": "witchery_base:cooked_odd_porkchop"
+  }
+}

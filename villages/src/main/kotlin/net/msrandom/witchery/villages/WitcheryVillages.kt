@@ -84,7 +84,7 @@ class WitcheryVillages(bus: IEventBus) {
 
     companion object {
         const val MODULE_ID = "villages"
-        const val MOD_ID = WitcheryResurrected.MOD_ID + "_" + MODULE_ID
+        const val MOD_ID = "witchery_" + MODULE_ID
 
         val spawnEggRegistrar = ContentRegistrar(Registries.ITEM, WitcheryVillages.MOD_ID)
 

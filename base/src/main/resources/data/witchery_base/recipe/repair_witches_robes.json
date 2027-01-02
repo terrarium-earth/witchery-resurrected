@@ -1,0 +1,7 @@
+{
+  "type": "witchery_base:impregnated_leather_repair",
+  "ingredient": {
+    "item": "witchery_base:witches_robes"
+  },
+  "required": 4
+}

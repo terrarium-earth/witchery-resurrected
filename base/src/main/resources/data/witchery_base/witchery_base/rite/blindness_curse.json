@@ -1,0 +1,65 @@
+{
+  "sacrifices": {
+    "items": [
+      {
+        "ingredient": {
+          "item": "witchery_base:redstone_soup"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:reek_of_misfortune"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:exhale_of_the_horned_one"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:brew_of_ink"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:poisonous_potato"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:spider_eye"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:diamond"
+        }
+      },
+      {
+        "ingredient": {
+          "item": "witchery_base:charged_attuned_stone"
+        },
+        "returns": {
+          "type": "witchery_base:copy_data",
+          "item": "witchery_base:attuned_stone"
+        }
+      }
+    ]
+  },
+  "circles": [
+    {
+      "glyph": "witchery_base:infernal_circle_glyph",
+      "size": 1
+    }
+  ],
+  "sorting_hints": {
+    "previous": "witchery_base:blight_curse",
+    "next": "witchery_base:earth_hell_curse"
+  },
+  "result": {
+    "type": "witchery_base:blindness_curse",
+    "radius": 80
+  },
+  "group": "witchery_base:curse"
+}

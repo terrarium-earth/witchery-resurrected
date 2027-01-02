@@ -1,0 +1,29 @@
+{
+  "type": "witchery_base:kettle",
+  "hat_bonus": 1,
+  "ingredients": [
+    {
+      "item": "minecraft:poppy"
+    },
+    {
+      "item": "witchery_base:whiff_of_magic"
+    },
+    {
+      "item": "witchery_base:water_artichoke_globe"
+    },
+    {
+      "item": "minecraft:golden_carrot"
+    },
+    {
+      "item": "lily_pad"
+    },
+    {
+      "item": "minecraft:cocoa_beans"
+    }
+  ],
+  "heat_sources": "#witchery_base:heat_sources/normal_or_better",
+  "result": {
+    "id": "witchery_base:love_brew",
+    "count": 3
+  }
+}

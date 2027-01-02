@@ -1,0 +1,11 @@
+{
+  "type": "witchery_base:bind_door",
+  "door": [
+    {
+      "item": "witchery_base:alder_door"
+    }
+  ],
+  "disguise": {
+    "tag": "minecraft:wooden_doors"
+  }
+}

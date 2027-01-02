@@ -1,0 +1,23 @@
+{
+  "targets": [
+    "main"
+  ],
+  "passes": [
+    {
+      "name": "witchery_base:mirror_vision",
+      "intarget": "minecraft:main",
+      "outtarget": "main"
+    },
+    {
+      "name": "blit",
+      "intarget": "main",
+      "outtarget": "minecraft:main",
+      "uniforms": [
+        {
+          "name": "ColorModulate",
+          "values": [ 1.0, 1.0, 0.9, 1.0 ]
+        }
+      ]
+    }
+  ]
+}

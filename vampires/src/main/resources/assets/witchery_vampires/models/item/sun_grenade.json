@@ -2,6 +2,6 @@
   "parent": "item/generated",
   "textures": {
     "layer0": "witchery_vampires:item/sun_grenade",
-    "layer1": "witchery:item/quartz_sphere"
+    "layer1": "witchery_base:item/quartz_sphere"
   }
 }

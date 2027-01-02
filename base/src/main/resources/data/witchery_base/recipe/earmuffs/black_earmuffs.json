@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "iii",
+    "i i",
+    "w w"
+  ],
+  "key": {
+    "w": {
+      "item": "minecraft:black_wool"
+    },
+    "i": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "id": "witchery_base:black_earmuffs"
+  }
+}

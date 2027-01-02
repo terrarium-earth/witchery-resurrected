@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " d ",
+    "a#b",
+    " c "
+  ],
+  "key": {
+    "a": {
+      "item": "witchery_base:belladonna_flower"
+    },
+    "b": {
+      "item": "witchery_base:mandrake_root"
+    },
+    "#": {
+      "item": "witchery_base:poppet"
+    },
+    "c": {
+      "item": "witchery_base:exhale_of_the_horned_one"
+    },
+    "d": {
+      "item": "minecraft:fermented_spider_eye"
+    }
+  },
+  "result": {
+    "id": "witchery_base:voodoo_poppet"
+  }
+}
