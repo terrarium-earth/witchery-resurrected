@@ -103,9 +103,9 @@ class EntityCovenWitch(type: EntityType<EntityCovenWitch>, world: Level) : Tamab
 
     private fun playWitchTalk() {
         val sound = if (random.nextBoolean()) {
-            WitcherySounds.ENTITY_BABA_DEATH.value()
+            WitcherySounds.ENTITY_WITCH_DEATH.value()
         } else {
-            WitcherySounds.ENTITY_BABA_AMBIENT.value()
+            WitcherySounds.ENTITY_WITCH_AMBIENT.value()
         }
 
         playSound(sound, 1f, 1f)

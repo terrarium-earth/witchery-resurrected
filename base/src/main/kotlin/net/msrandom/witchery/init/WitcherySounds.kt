@@ -2,7 +2,6 @@ package net.msrandom.witchery.init
 
 import net.minecraft.core.Holder
 import net.minecraft.core.registries.Registries
-import net.minecraft.resources.ResourceLocation
 import net.minecraft.sounds.SoundEvent
 import net.msrandom.kotlinutils.registry.ContentRegistrar
 import net.msrandom.witchery.WitcheryResurrected
@@ -15,10 +14,10 @@ object WitcherySounds : ContentRegistrar<SoundEvent>(Registries.SOUND_EVENT, Wit
     val ENTITY_HUNTER_COMING = create("entity.hunter.coming")
 
     @JvmField
-    val ENTITY_BABA_DEATH = create("entity.baba_yaga.death")
+    val ENTITY_WITCH_DEATH = create("entity.witch.death")
 
     @JvmField
-    val ENTITY_BABA_AMBIENT = create("entity.baba_yaga.ambient")
+    val ENTITY_WITCH_AMBIENT = create("entity.witch.ambient")
 
     @JvmField
     val ITEM_CROSSBOW_CLICK = create("item.crossbow.click")
