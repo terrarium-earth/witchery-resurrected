@@ -142,6 +142,8 @@ fun LanguageProvider.addWitcheryTranslations(modContainer: ModContainer) {
     lang(WitcheryBlocks.ALDER_DOOR.asItem().toolTipKey, "Craft with another door to disguise")
     lang("${WitcheryBlocks.ALDER_DOOR.descriptionId}.disguise", "Disguised as ${ChatFormatting.LIGHT_PURPLE}%s")
     lang(WitcheryBlocks.hawthornDoor)
+    add("item.witchery_base.bound_waystone.info", "Dimension: %s x: %s y: %s z: %s")
+    add("item.witchery_base.rowan_door_key.info", "Dimension: %s x: %s y: %s z: %s")
     lang(WitcheryIngredientItems.DOOR_KEY)
     lang(WitcheryBrewItems.VINES_BREW, "Brew of Vines")
     lang(WitcheryBrewItems.WEBS_BREW, "Brew of Webs")
