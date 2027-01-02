@@ -241,6 +241,7 @@ object WitcheryVampiresClient {
             VampireItems.vampireTopHat,
             VampireItems.vampireHelmet,
             VampireItems.vampireWaistCoat,
+            VampireItems.vampireLeggings,
             VampireItems.vampireCorset,
             VampireItems.vampireChestplate,
             VampireItems.vampirePants,
