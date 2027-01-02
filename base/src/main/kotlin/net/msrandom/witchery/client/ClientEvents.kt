@@ -488,6 +488,10 @@ object ClientEvents {
 
     @SubscribeEvent
     fun getEffectTooltip(event: GatherEffectScreenTooltipsEvent) {
+        if (!event.effectInstance.`is`(WitcheryMobEffects.insanity)) {
+            return
+        }
+
         val minecraft = Minecraft.getInstance()
         val player = minecraft.player!!
         val tickrate = minecraft.level!!.tickRateManager().tickrate()
