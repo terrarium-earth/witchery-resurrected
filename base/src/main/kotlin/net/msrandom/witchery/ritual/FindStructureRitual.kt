@@ -39,6 +39,7 @@ class FindStructureRitual : SmallRitual(
         )
 
         spirit.targetStructure()
+        level.addFreshEntity(spirit)
 
         if (!stack.isEmpty) {
             level.addFreshEntity(ItemEntity(level, item.x, item.y, item.z, stack))
