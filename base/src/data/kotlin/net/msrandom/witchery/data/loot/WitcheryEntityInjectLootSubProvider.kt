@@ -277,7 +277,6 @@ class WitcheryEntityInjectLootSubProvider(registries: HolderLookup.Provider) :
                 )
             )
         )
-        add(EntityType.FROG, LootTable.lootTable().withPool(dogTongueLootPool(looting)))
 
         val skeletonSpectralDustDrop = LootItem.lootTableItem(WitcheryGeneralItems.spectralDust)
             .`when`(
