@@ -97,8 +97,6 @@
   "item.witchery_vampires.immortals_observations_book.page_15": "He told me that he could replicate what She had done for him. He brought me before a coffin, far from the sun’s gaze, and drained me to near death, before filling the goblet with his blood and forcing it into my hand, and to my lips. He whispered one word to me, and I obeyed.",
   "death.attack.sun": "%1$s burnt to a crisp in the sun",
   "death.attack.sun.player": "%1$s burnt to a crisp in sunlight whilst fighting %2$s",
-  "death.attack.boil": "%1$s was boiled alive in %2$s",
-  "death.attack.boil.player": "%1$s was boiled alive in %2$s trying to escape %3$s",
   "death.attack.stake": "%1$s was staked by %2$s",
   "item.witchery_vampires.vampire_top_hat": "Vampire Top Hat",
   "item.witchery_vampires.vampire_top_hat.tip": "Set bonuses:\n2 pieces - Faster drinking\n3 pieces - Fire resistance\n3 pieces - Mesmerize boost\n4 pieces - Extended fire resistance",

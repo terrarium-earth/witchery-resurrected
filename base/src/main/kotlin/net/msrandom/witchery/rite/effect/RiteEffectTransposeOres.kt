@@ -42,6 +42,16 @@ class RiteEffectTransposeOres(
         get() = 10
 
     override fun update(level: Level, pos: BlockPos, ticks: Int, ritual: ActiveRite, context: Unit): RiteStep.Result {
+        return RiteStep.Result.Upkeep
+    }
+
+    override fun upkeep(
+        level: Level,
+        pos: BlockPos,
+        ticks: Int,
+        ritual: ActiveRite,
+        context: Unit
+    ): RiteStep.UpkeepResult {
         val stage = ticks / runInterval + 1
 
         val lowestBlock = level.minBuildHeight + 3
@@ -87,9 +97,9 @@ class RiteEffectTransposeOres(
         }
 
         return if (stage >= depth || pos.y - stage < lowestBlock) {
-            RiteStep.Result.Complete
+            RiteStep.UpkeepResult.Complete
         } else {
-            RiteStep.Result.Upkeep
+            RiteStep.UpkeepResult.Ongoing
         }
     }
 
