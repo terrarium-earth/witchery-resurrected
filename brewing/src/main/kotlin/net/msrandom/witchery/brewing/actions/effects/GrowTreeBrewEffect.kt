@@ -18,7 +18,6 @@ import net.msrandom.witchery.brewing.targetLevel
 import net.msrandom.witchery.cauldron.CauldronRitualStatus
 import net.msrandom.witchery.util.isBlockBreakable
 import net.msrandom.witchery.util.canReplace
-import net.msrandom.witchery.util.registry
 import java.util.*
 
 class GrowTreeBrewEffect : BrewEffect(0) {
@@ -66,10 +65,16 @@ class GrowTreeBrewEffect : BrewEffect(0) {
         grow(world, permissionEntity, true, position, side, amplifier, covenSize, stack)
 
     private fun grow(world: Level, permissionEntity: Entity?, playerThrown: Boolean, position: BlockPos, side: Direction, amplifier: Int, covenSize: Int, stack: ItemStack) {
+        if (world.isClientSide) {
+            return
+        }
+
         val location = findBaseReplaceableBlock(world, position, side, permissionEntity, playerThrown) ?: return
 
+        val registry = world.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE)
+
         val configuredFeature = getTree(world, location, amplifier.coerceCovenMax(covenSize), stack)
-            .flatMap(registry(Registries.CONFIGURED_FEATURE)::getHolder)
+            .flatMap(registry::getHolder)
 
         configuredFeature.ifPresent {
             it.value().place(world as ServerLevel, world.chunkSource.generator, world.random, location)

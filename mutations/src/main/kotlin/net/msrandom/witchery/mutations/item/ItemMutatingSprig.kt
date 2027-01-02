@@ -33,7 +33,8 @@ class ItemMutatingSprig(properties: Properties) : Item(properties) {
 
         val cache = BlockPattern.createLevelCache(level, false)
 
-        val match = registry(MutationPattern.REGISTRY).firstNotNullOfOrNull { pattern ->
+        val registry = level.registryAccess().registryOrThrow(MutationPattern.REGISTRY)
+        val match = registry.firstNotNullOfOrNull { pattern ->
             pattern.match(pos, level, cache)
         }
 
