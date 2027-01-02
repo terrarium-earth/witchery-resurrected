@@ -98,6 +98,7 @@ class StructureTemplatePoolModifierProvider(
         )
 
         val emptyPool = pools.getOrThrow(Pools.EMPTY)
+
         val plainsWallStart: Holder<StructureTemplatePool> = Holder.direct(
             StructureTemplatePool(
                 emptyPool,
