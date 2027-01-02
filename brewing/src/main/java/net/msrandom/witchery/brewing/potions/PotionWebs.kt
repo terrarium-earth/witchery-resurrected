@@ -2,6 +2,7 @@ package net.msrandom.witchery.brewing.potions
 
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.effect.MobEffectCategory
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
@@ -15,6 +16,9 @@ import net.msrandom.witchery.util.canReplace
 class PotionWebs : WitcheryPotion(MobEffectCategory.HARMFUL, 0), WitcheryBrewPotion {
     override val isFilterable: Boolean
         get() = false
+
+    override val effect: MobEffect
+        get() = this
 
     override fun isInstantenous(): Boolean {
         return true

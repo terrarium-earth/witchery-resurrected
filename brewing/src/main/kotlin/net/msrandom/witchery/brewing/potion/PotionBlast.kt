@@ -11,6 +11,9 @@ import net.msrandom.witchery.brewing.actions.effects.WitcheryBrewPotion
 import net.msrandom.witchery.util.checkPermissions
 
 class PotionBlast : MobEffect(MobEffectCategory.BENEFICIAL, 0), WitcheryBrewPotion {
+    override val effect: MobEffect
+        get() = this
+
     private val explosionInteraction = Level.ExplosionInteraction.TNT // TODO Is this right?
 
     override fun isInstantenous() = true

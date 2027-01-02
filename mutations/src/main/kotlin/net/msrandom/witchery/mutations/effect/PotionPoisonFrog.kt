@@ -6,6 +6,7 @@ import net.minecraft.core.Direction
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.ResourceKey
+import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.effect.MobEffectCategory
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.MobSpawnType
@@ -55,7 +56,10 @@ class PotionPoisonFrog(val variant: ResourceKey<FrogVariant>) : WitcheryPotion(M
     override fun isInstantenous() = true
 }
 
-class BrewPoisonFrogs(val variant: ResourceKey<FrogVariant>) : WitcheryBrewPotion {
+class BrewPoisonFrogs(private val getEffect: () -> PotionPoisonFrog) : WitcheryBrewPotion {
+    override val effect: MobEffect
+        get() = getEffect()
+
     override fun affectBlock(
         source: Entity?,
         thrower: Entity?,
@@ -75,16 +79,16 @@ class BrewPoisonFrogs(val variant: ResourceKey<FrogVariant>) : WitcheryBrewPotio
 
         frog.finalizeSpawn(frog.level() as ServerLevelAccessor, frog.level().getCurrentDifficultyAt(frog.blockPosition()), MobSpawnType.TRIGGERED, null)
 
-        BuiltInRegistries.FROG_VARIANT.getHolder(variant).ifPresent(frog::setVariant)
+        BuiltInRegistries.FROG_VARIANT.getHolder(getEffect().variant).ifPresent(frog::setVariant)
 
         level.addFreshEntity(frog)
     }
 
     companion object {
         fun register() {
-            WitcheryBrewPotion.register(MutationMobEffects.poisonFrogs) { BrewPoisonFrogs(FrogVariant.TEMPERATE) }
-            WitcheryBrewPotion.register(MutationMobEffects.coldPoisonFrogs) { BrewPoisonFrogs(FrogVariant.COLD) }
-            WitcheryBrewPotion.register(MutationMobEffects.warmPoisonFrogs) { BrewPoisonFrogs(FrogVariant.WARM) }
+            WitcheryBrewPotion.register(MutationMobEffects.poisonFrogs) { BrewPoisonFrogs(MutationMobEffects.poisonFrogs::get) }
+            WitcheryBrewPotion.register(MutationMobEffects.coldPoisonFrogs) { BrewPoisonFrogs(MutationMobEffects.coldPoisonFrogs::get) }
+            WitcheryBrewPotion.register(MutationMobEffects.warmPoisonFrogs) { BrewPoisonFrogs(MutationMobEffects.warmPoisonFrogs::get) }
         }
     }
 }

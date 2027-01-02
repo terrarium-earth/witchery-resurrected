@@ -3,6 +3,7 @@ package net.msrandom.witchery.brewing.potion
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.util.Mth
+import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.animal.SnowGolem
@@ -16,6 +17,9 @@ import net.msrandom.witchery.util.isBlockBreakable
 import net.msrandom.witchery.util.isAir
 
 class PotionSnowTrail : WitcheryPotion(0xD816E), WitcheryBrewPotion {
+    override val effect: MobEffect
+        get() = this
+
     override fun affectBlock(
         source: Entity?,
         thrower: Entity?,

@@ -1,6 +1,7 @@
 package net.msrandom.witchery.brewing.potion
 
 import net.minecraft.util.Mth
+import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.effect.MobEffectCategory
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
@@ -10,6 +11,9 @@ import net.msrandom.witchery.potion.WitcheryPotion
 import net.msrandom.witchery.tags.WitcheryTags
 
 class PotionDemonbane : WitcheryPotion(MobEffectCategory.HARMFUL, 0), WitcheryBrewPotion {
+    override val effect: MobEffect
+        get() = this
+
     override val isFilterable get() = false
 
     override fun applyInstantenousEffect(source: Entity?, thrower: Entity?, targetEntity: LivingEntity, amplifier: Int, effectScale: Double) {

@@ -15,6 +15,9 @@ import net.msrandom.witchery.util.isBlockBreakable
 import net.msrandom.witchery.util.isAir
 
 class PotionLilify : MobEffect(MobEffectCategory.BENEFICIAL, 0), WitcheryBrewPotion {
+    override val effect: MobEffect
+        get() = this
+
     override fun applyInstantenousEffect(source: Entity?, indirectSource: Entity?, targetEntity: LivingEntity, amplifier: Int, effectScale: Double) =
         affectBlock(
             source,

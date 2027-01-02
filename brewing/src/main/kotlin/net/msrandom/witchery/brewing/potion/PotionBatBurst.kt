@@ -5,6 +5,7 @@ import net.minecraft.core.Direction
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
+import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.effect.MobEffectCategory
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
@@ -18,6 +19,9 @@ import net.msrandom.witchery.util.addNewParticles
 import net.msrandom.witchery.util.randomPitch
 
 class PotionBatBurst : WitcheryPotion(MobEffectCategory.HARMFUL, 0), WitcheryBrewPotion {
+    override val effect: MobEffect
+        get() = this
+
     override val isFilterable get(): Boolean {
         return false
     }

@@ -6,6 +6,7 @@ import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.TamableAnimal
 import net.minecraft.core.BlockPos
 import net.minecraft.util.Mth
+import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.effect.MobEffectCategory
 import net.minecraft.world.entity.EntityEvent
 import net.msrandom.witchery.brewing.actions.effects.WitcheryBrewPotion
@@ -14,6 +15,9 @@ import net.msrandom.witchery.potion.WitcheryPotion
 import net.msrandom.witchery.util.isAir
 
 class PotionAnimalRepulsion : WitcheryPotion(MobEffectCategory.HARMFUL, 0), WitcheryBrewPotion {
+    override val effect: MobEffect
+        get() = this
+
     override val isFilterable get(): Boolean {
         return false
     }

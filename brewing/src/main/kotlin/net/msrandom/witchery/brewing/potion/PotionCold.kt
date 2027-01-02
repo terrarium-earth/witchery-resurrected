@@ -3,6 +3,7 @@ package net.msrandom.witchery.brewing.potion
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.tags.FluidTags
+import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.monster.Blaze
@@ -15,6 +16,9 @@ import net.msrandom.witchery.util.CircleUtils.filledSphere
 import net.msrandom.witchery.util.isBlockBreakable
 
 class PotionCold : WitcheryPotion(0xE9968E), WitcheryBrewPotion {
+    override val effect: MobEffect
+        get() = this
+
     override fun shouldApplyEffectTickThisTick(duration: Int, amplifier: Int): Boolean {
         val k = 25 shr amplifier
         return k <= 0 || duration % k == 0
