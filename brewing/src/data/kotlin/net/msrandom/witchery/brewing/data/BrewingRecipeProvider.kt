@@ -51,5 +51,6 @@ class BrewingRecipeProvider(output: PackOutput, registries: CompletableFuture<Ho
                     ItemPredicate.Builder.item().of(WitcheryGeneralItems.anointingPaste)
                 )
             )
+            .save(recipeOutput)
     }
 }
