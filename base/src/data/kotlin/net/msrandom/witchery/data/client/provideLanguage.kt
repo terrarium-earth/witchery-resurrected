@@ -407,7 +407,7 @@ fun LanguageProvider.addWitcheryTranslations(modContainer: ModContainer) {
     lang(WitcheryBlocks.creativeAltar)
     lang(WitcheryGeneralItems.subduedSpirit)
     lang(WitcheryGeneralItems.spectralDust)
-    lang(WitcheryBookItems.biomesBook)
+    lang(WitcheryBookItems.biomesBook, "Book of Biomes")
     lang(WitcheryEntities.wanderingSpirit)
     add(WitcheryEntities.villageSpirit, "Wandering Spirit")
     lang(WitcheryEntities.ent)
