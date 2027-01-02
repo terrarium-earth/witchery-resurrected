@@ -25,6 +25,9 @@ class SymbologyLanguageProvider(output: PackOutput) : LanguageProvider(output, W
         add("rite.witchery_symbology.mystic_branch_infusion.info", "Infuse a Mystic Branch. Perform at Night.")
 
         add("item.witchery_symbology.mystic_branch.unknown_symbol", "Unknown Spell")
+        add("item.witchery_symbology.mystic_branch.no_infusion", "No Infusion Power")
+        add("item.witchery_symbology.mystic_branch.insufficient_infusion_power", "Not Enough Infusion Power")
+        add("item.witchery_symbology.mystic_branch.weak_infusion", "Infernal Infusion is required for Infernal Symbols")
         add("witchery_symbology.knowledge.knowledge_granted", "Knowledge Granted")
 
         add("${SymbologyItems.symbologyBook.descriptionId}.description", "Drawing symbols with a ${ChatFormatting.ITALIC}Mystic Branch${ChatFormatting.RESET}, allows a practitioner to sculpt natural energies.\nOnly ${ChatFormatting.ITALIC}Infused${ChatFormatting.RESET} practitioners can use this type of magic.\nForbidden curses require the ${ChatFormatting.ITALIC}Infernal Infusion${ChatFormatting.RESET}.")
