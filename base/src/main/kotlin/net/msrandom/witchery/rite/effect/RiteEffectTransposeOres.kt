@@ -84,7 +84,7 @@ class RiteEffectTransposeOres(
                     val entity = ItemEntity(
                         level,
                         (pos.x - radius + level.random.nextInt(2 * radius + 1)).toDouble(),
-                        (pos.y - stage + 2).toDouble(),
+                        pos.y.toDouble(),
                         (pos.z - radius + level.random.nextInt(2 * radius + 1)).toDouble(),
                         it,
                     )
