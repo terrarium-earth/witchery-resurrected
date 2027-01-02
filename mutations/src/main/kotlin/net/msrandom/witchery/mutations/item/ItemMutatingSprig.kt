@@ -17,7 +17,6 @@ import net.msrandom.witchery.mutations.RemoveBlockReplacement
 import net.msrandom.witchery.mutations.mixin.DeathSoundAccessor
 import net.msrandom.witchery.util.addNewParticles
 import net.msrandom.witchery.util.randomPitch
-import net.msrandom.witchery.util.registry
 
 class ItemMutatingSprig(properties: Properties) : Item(properties) {
     override fun onItemUseFirst(stack: ItemStack, context: UseOnContext): InteractionResult {
