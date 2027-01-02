@@ -7,6 +7,7 @@ import net.minecraft.core.Direction
 import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.util.Mth
+import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.level.Level
 import net.msrandom.witchery.brewing.actions.effects.WitcheryBrewPotion
 import net.msrandom.witchery.potion.WitcheryPotion
@@ -14,6 +15,9 @@ import net.msrandom.witchery.tags.contains
 import net.msrandom.witchery.util.WitcheryDamageTypes
 
 class HarmWerewolvesBrewEffect(color: Int) : WitcheryPotion(color), WitcheryBrewPotion {
+    override val effect: MobEffect
+        get() = this
+
     override fun applyInstantenousEffect(
         source: Entity?,
         indirectSource: Entity?,

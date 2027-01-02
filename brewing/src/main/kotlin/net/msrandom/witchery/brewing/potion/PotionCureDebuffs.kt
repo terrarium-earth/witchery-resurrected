@@ -23,6 +23,9 @@ import net.msrandom.witchery.util.randomPitch
 import net.msrandom.witchery.util.checkPermissions
 
 class PotionCureDebuffs : MobEffect(MobEffectCategory.BENEFICIAL, 0), WitcheryBrewPotion {
+    override val effect: MobEffect
+        get() = this
+
     override fun applyInstantenousEffect(source: Entity?, thrower: Entity?, targetEntity: LivingEntity, amplifier: Int, effectScale: Double) {
         val effectsToRemove = mutableListOf<Holder<MobEffect>>()
         val effects = targetEntity.activeEffects

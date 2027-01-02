@@ -164,6 +164,7 @@ class BlockWolfAltar(properties: Properties) : BaseEntityBlock(properties) {
                     player.sendChatMessage(translationComponent(WitcheryWerewolves.MOD_ID + ".werewolf.level2begin", 3).withStyle(ChatFormatting.GOLD))
                     return ItemInteractionResult.CONSUME
                 }
+
                 if (heldStack.count >= 3) {
                     player.sendChatMessage("${WitcheryWerewolves.MOD_ID}.werewolf.level2complete".asTranslated.withStyle(ChatFormatting.GOLD))
                     heldStack.split(3)
@@ -171,19 +172,19 @@ class BlockWolfAltar(properties: Properties) : BaseEntityBlock(properties) {
                     levelUp(playEffects = false)
                     return ItemInteractionResult.CONSUME
                 }
-                player.sendChatMessage(
-                    translationComponent(WitcheryWerewolves.MOD_ID + ".werewolf.level2progress", 3, 3 - heldStack.count).withStyle(ChatFormatting.GOLD)
-                )
+
+                player.sendChatMessage(translationComponent(WitcheryWerewolves.MOD_ID + ".werewolf.level2progress", 3, 3 - heldStack.count).withStyle(ChatFormatting.GOLD))
             }
 
             2 -> {
-                when (val sheepKills = WerewolvesDataExtensions.SHEEP_KILLS[player]) {
-                    -1 -> {
+                val sheepKills = WerewolvesDataExtensions.SHEEP_KILLS[player]
+                when {
+                    sheepKills == -1 -> {
                         player.sendChatMessage(translationComponent(WitcheryWerewolves.MOD_ID + ".werewolf.level3begin", 30).withStyle(ChatFormatting.GOLD))
                         WerewolvesDataExtensions.SHEEP_KILLS[player] = 0
                     }
 
-                    30 -> {
+                    sheepKills >= 30 -> {
                         player.sendChatMessage((WitcheryWerewolves.MOD_ID + ".werewolf.level3complete").asTranslated.withStyle(ChatFormatting.GOLD))
                         levelUp()
                     }
@@ -199,12 +200,14 @@ class BlockWolfAltar(properties: Properties) : BaseEntityBlock(properties) {
                     player.sendChatMessage(translationComponent(WitcheryWerewolves.MOD_ID + ".werewolf.level4begin", 10).withStyle(ChatFormatting.GOLD))
                     return ItemInteractionResult.CONSUME
                 }
+
                 if (heldStack.count >= 10) {
                     player.sendChatMessage((WitcheryWerewolves.MOD_ID + ".werewolf.level4complete").asTranslated.withStyle(ChatFormatting.GOLD))
                     heldStack.split(10)
                     levelUp()
                     return ItemInteractionResult.CONSUME
                 }
+
                 player.sendChatMessage(translationComponent(WitcheryWerewolves.MOD_ID + ".werewolf.level4progress", 10, 10 - heldStack.count).withStyle(ChatFormatting.GOLD))
             }
 
@@ -229,13 +232,15 @@ class BlockWolfAltar(properties: Properties) : BaseEntityBlock(properties) {
             }
 
             5 -> {
-                when (val leapKills = WerewolvesDataExtensions.LEAP_KILLS[player]) {
-                    -1 -> {
+                val leapKills = WerewolvesDataExtensions.LEAP_KILLS[player]
+
+                when {
+                    leapKills == -1 -> {
                         player.sendChatMessage(translationComponent(WitcheryWerewolves.MOD_ID + ".werewolf.level6begin", 10).withStyle(ChatFormatting.GOLD))
                         WerewolvesDataExtensions.LEAP_KILLS[player] = 0
                     }
 
-                    10 -> {
+                    leapKills >= 10 -> {
                         player.sendChatMessage((WitcheryWerewolves.MOD_ID + ".werewolf.level6complete").asTranslated.withStyle(ChatFormatting.GOLD))
                         levelUp()
                     }
@@ -267,13 +272,15 @@ class BlockWolfAltar(properties: Properties) : BaseEntityBlock(properties) {
             }
 
             7 -> {
-                when (val wolvesTamed = WerewolvesDataExtensions.WOLVES_TAMED[player]) {
-                    -1 -> {
+                val wolvesTamed = WerewolvesDataExtensions.WOLVES_TAMED[player]
+
+                when {
+                    wolvesTamed == -1 -> {
                         player.sendChatMessage(translationComponent(WitcheryWerewolves.MOD_ID + ".werewolf.level8begin", 6).withStyle(ChatFormatting.GOLD))
                         WerewolvesDataExtensions.WOLVES_TAMED[player] = 0
                     }
 
-                    6 -> {
+                    wolvesTamed >= 6 -> {
                         player.sendChatMessage((WitcheryWerewolves.MOD_ID + ".werewolf.level8complete").asTranslated.withStyle(ChatFormatting.GOLD))
                         levelUp()
                     }
@@ -287,13 +294,15 @@ class BlockWolfAltar(properties: Properties) : BaseEntityBlock(properties) {
             }
 
             8 -> {
-                when (val kills = WerewolvesDataExtensions.HOGLIN_KILLS[player]) {
-                    -1 -> {
+                val kills = WerewolvesDataExtensions.HOGLIN_KILLS[player]
+
+                when {
+                    kills == -1 -> {
                         player.sendChatMessage(translationComponent(WitcheryWerewolves.MOD_ID + ".werewolf.level9begin", 20).withStyle(ChatFormatting.GOLD))
                         WerewolvesDataExtensions.HOGLIN_KILLS[player] = 0
                     }
 
-                    20 -> {
+                    kills >= 20 -> {
                         player.sendChatMessage((WitcheryWerewolves.MOD_ID + ".werewolf.level9complete").asTranslated.withStyle(ChatFormatting.GOLD))
                         levelUp()
                     }

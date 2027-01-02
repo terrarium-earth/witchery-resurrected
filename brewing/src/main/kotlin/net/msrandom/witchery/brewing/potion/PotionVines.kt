@@ -5,6 +5,7 @@ import net.minecraft.world.entity.Entity
 import net.minecraft.core.Direction
 import net.minecraft.core.BlockPos
 import net.minecraft.tags.BlockTags
+import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.effect.MobEffectCategory
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
@@ -14,6 +15,9 @@ import net.msrandom.witchery.util.checkPermissions
 import net.msrandom.witchery.util.canReplace
 
 class PotionVines : WitcheryPotion(MobEffectCategory.HARMFUL, 0x47049F), WitcheryBrewPotion {
+    override val effect: MobEffect
+        get() = this
+
     init {
         setIncurable()
     }

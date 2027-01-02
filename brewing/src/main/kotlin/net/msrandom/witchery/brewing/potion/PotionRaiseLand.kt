@@ -18,6 +18,9 @@ import net.msrandom.witchery.util.isBlockBreakable
 import net.msrandom.witchery.util.isAir
 
 class PotionRaiseLand : MobEffect(MobEffectCategory.BENEFICIAL, 0), WitcheryBrewPotion {
+    override val effect: MobEffect
+        get() = this
+
     override fun applyInstantenousEffect(source: Entity?, thrower: Entity?, targetEntity: LivingEntity, amplifier: Int, effectScale: Double) =
         affectBlock(
             source,

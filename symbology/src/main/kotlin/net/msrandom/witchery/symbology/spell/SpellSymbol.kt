@@ -6,13 +6,13 @@ import com.mojang.serialization.codecs.RecordCodecBuilder
 import io.netty.buffer.ByteBuf
 import net.minecraft.core.Direction
 import net.minecraft.core.Registry
+import net.minecraft.core.RegistryAccess
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.util.ExtraCodecs
 import net.minecraft.util.StringRepresentable
 import net.msrandom.witchery.spell.SpellEffect
 import net.msrandom.witchery.symbology.SymbologyConfig
-import net.msrandom.witchery.util.registry
 import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs
 import java.util.Optional
 import kotlin.math.abs
@@ -44,7 +44,8 @@ class SpellSymbol(
         val REGISTRY = WitcherySymbology.REGISTRIES.syncedData(WitcherySymbology.identifier("spell_symbol"), CODEC, CODEC)
 
         @JvmStatic
-        fun getEffect(strokes: StrokeArray) = getEffect(registry(REGISTRY), strokes)
+        fun getEffect(registryAccess: RegistryAccess, strokes: StrokeArray) =
+            getEffect(registryAccess.registryOrThrow(REGISTRY), strokes)
 
         @JvmStatic
         fun getEffect(registry: Registry<SpellSymbol>, strokes: StrokeArray): SpellSymbol? {

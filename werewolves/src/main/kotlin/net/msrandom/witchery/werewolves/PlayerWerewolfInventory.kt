@@ -83,7 +83,7 @@ object PlayerWerewolfInventory : ContentRegistrar<MenuType<*>>(Registries.MENU, 
 
     fun getItemBySlot(entity: Player, slot: EquipmentSlot): ItemStack {
         if (slot == EquipmentSlot.BODY) {
-            return WerewolvesDataExtensions.WOLF_BODY_ARMOR[entity]
+            return entity.getExistingDataOrNull(WerewolvesDataExtensions.WOLF_BODY_ARMOR) ?: ItemStack.EMPTY
         }
 
         return ItemStack.EMPTY

@@ -17,7 +17,6 @@ import net.msrandom.witchery.mutations.RemoveBlockReplacement
 import net.msrandom.witchery.mutations.mixin.DeathSoundAccessor
 import net.msrandom.witchery.util.addNewParticles
 import net.msrandom.witchery.util.randomPitch
-import net.msrandom.witchery.util.registry
 
 class ItemMutatingSprig(properties: Properties) : Item(properties) {
     override fun onItemUseFirst(stack: ItemStack, context: UseOnContext): InteractionResult {
@@ -33,7 +32,8 @@ class ItemMutatingSprig(properties: Properties) : Item(properties) {
 
         val cache = BlockPattern.createLevelCache(level, false)
 
-        val match = registry(MutationPattern.REGISTRY).firstNotNullOfOrNull { pattern ->
+        val registry = level.registryAccess().registryOrThrow(MutationPattern.REGISTRY)
+        val match = registry.firstNotNullOfOrNull { pattern ->
             pattern.match(pos, level, cache)
         }
 

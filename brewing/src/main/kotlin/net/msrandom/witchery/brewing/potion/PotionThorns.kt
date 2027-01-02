@@ -4,6 +4,7 @@ import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.core.Direction
 import net.minecraft.core.BlockPos
+import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
 import net.msrandom.witchery.brewing.actions.effects.GrowTreeBrewEffect.Companion.findBaseReplaceableBlock
@@ -12,6 +13,9 @@ import net.msrandom.witchery.potion.WitcheryPotion
 import net.msrandom.witchery.util.canReplace
 
 class PotionThorns : WitcheryPotion(0x943DF3), WitcheryBrewPotion {
+    override val effect: MobEffect
+        get() = this
+
     override fun affectBlock(
         source: Entity?,
         thrower: Entity?,

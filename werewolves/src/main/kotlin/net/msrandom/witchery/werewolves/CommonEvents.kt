@@ -419,7 +419,7 @@ object CommonEvents {
                     2 -> {
                         val sheepKills = WerewolvesDataExtensions.SHEEP_KILLS[entitySource]
                         if (sheepKills >= 0 && wolfForm && event.entity is Sheep && !event.entity.isBaby) {
-                            WerewolvesDataExtensions.SHEEP_KILLS[entitySource] = (sheepKills + 1).coerceAtMost(40)
+                            WerewolvesDataExtensions.SHEEP_KILLS[entitySource] = (sheepKills + 1).coerceAtMost(30)
                         }
                     }
 

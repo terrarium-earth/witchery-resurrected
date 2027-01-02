@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
+import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.effect.MobEffectCategory
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.level.Level
@@ -17,12 +18,15 @@ import net.msrandom.witchery.util.isBlockBreakable
 import net.msrandom.witchery.util.isOf
 
 class PotionDissipate : WitcheryPotion(MobEffectCategory.HARMFUL, 0), WitcheryBrewPotion {
+    override val effect: MobEffect
+        get() = this
+
     override val isFilterable get() = false
 
-/* TODO (necromancy)
-    override fun applyInstantenousEffect(source: Entity?, thrower: Entity?, targetEntity: LivingEntity, amplifier: Int, effectScale: Double) {
-        (targetEntity as? Ghost)?.hurt(level.damageSources().indirectMagic(source, thrower), amplifier * 5f + 5f)
-    }*/
+    /* TODO (necromancy)
+        override fun applyInstantenousEffect(source: Entity?, thrower: Entity?, targetEntity: LivingEntity, amplifier: Int, effectScale: Double) {
+            (targetEntity as? Ghost)?.hurt(level.damageSources().indirectMagic(source, thrower), amplifier * 5f + 5f)
+        }*/
 
     override fun affectBlock(
         source: Entity?,

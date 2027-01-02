@@ -13,7 +13,7 @@ import net.msrandom.witchery.symbology.spell.StrokeArray
 @Deprecated("Should be inverted so server sends prepare packet to client")
 class PacketSpellPrepared(private val strokes: StrokeArray) : WitcheryInlineNetworkPacket {
     override fun apply(player: Player) {
-        val effect = SpellSymbol.getEffect(strokes)
+        val effect = SpellSymbol.getEffect(player.registryAccess(), strokes)
 
         if (effect != null) {
             player.prepareSpell(effect)

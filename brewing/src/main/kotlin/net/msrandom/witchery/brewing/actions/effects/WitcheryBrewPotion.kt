@@ -37,11 +37,13 @@ interface WitcheryBrewPotion {
         fun brew(effect: Holder<MobEffect>) = REGISTRY[effect]?.invoke()
     }
 
+    val effect: MobEffect
+
     fun directlyAffectEntity(source: Entity?, thrower: Entity?, targetEntity: LivingEntity, amplifier: Int) =
         weaklyAffectEntity(source, thrower, targetEntity, amplifier, 1.0)
 
     fun weaklyAffectEntity(source: Entity?, thrower: Entity?, targetEntity: LivingEntity, amplifier: Int, effectScale: Double) =
-        (this as MobEffect).applyInstantenousEffect(source, thrower, targetEntity, amplifier, effectScale)
+        effect.applyInstantenousEffect(source, thrower, targetEntity, amplifier, effectScale)
 
     // TODO Maybe pass UUID for permission entity so effects can store it as needed even if the player isn't online?
     fun affectBlock(
@@ -68,7 +70,7 @@ interface WitcheryBrewPotion {
         victim: LivingEntity,
         amplifier: Int,
     ) =
-        (this as MobEffect).applyInstantenousEffect(null, null, victim, amplifier, 1.0)
+        effect.applyInstantenousEffect(null, null, victim, amplifier, 1.0)
 
     fun blockRitual(cauldron: AbstractTileEntityWitchCauldron, ritualData: TriggerRitualBrewAction.Ritual.Data, amplifier: Int): CauldronRitualStatus? {
         val target = ritualData.mainTarget(cauldron)

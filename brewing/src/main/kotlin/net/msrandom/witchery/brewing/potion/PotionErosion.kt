@@ -6,6 +6,7 @@ import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
 import net.minecraft.util.Mth
+import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.effect.MobEffectCategory
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EquipmentSlot
@@ -23,6 +24,9 @@ import net.msrandom.witchery.util.isBlockBreakable
 import net.msrandom.witchery.util.isOf
 
 class PotionErosion : WitcheryPotion(MobEffectCategory.HARMFUL, 0), WitcheryBrewPotion {
+    override val effect: MobEffect
+        get() = this
+
     override val isFilterable get() = false
 
     override fun applyInstantenousEffect(source: Entity?, thrower: Entity?, targetEntity: LivingEntity, amplifier: Int, effectScale: Double) {

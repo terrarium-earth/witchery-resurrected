@@ -2,6 +2,7 @@ package net.msrandom.witchery.brewing.potion
 
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.effect.MobEffectCategory
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.entity.Entity
@@ -23,6 +24,9 @@ import net.msrandom.witchery.util.isBoss
 import net.msrandom.witchery.util.replaceBlock
 
 class PotionIcyShell : WitcheryPotion(MobEffectCategory.NEUTRAL, 0), WitcheryBrewPotion {
+    override val effect: MobEffect
+        get() = this
+
     override val isDelegating get() = true
 
     override fun onDelegate(entity: LivingEntity, effect: MobEffectInstance) {

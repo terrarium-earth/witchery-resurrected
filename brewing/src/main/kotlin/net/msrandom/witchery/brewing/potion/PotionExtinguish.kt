@@ -17,6 +17,9 @@ import net.msrandom.witchery.util.checkPermissions
 import net.msrandom.witchery.util.isBlockBreakable
 
 class PotionExtinguish : MobEffect(MobEffectCategory.BENEFICIAL, 0), WitcheryBrewPotion {
+    override val effect: MobEffect
+        get() = this
+
     override fun applyInstantenousEffect(source: Entity?, thrower: Entity?, targetEntity: LivingEntity, amplifier: Int, effectScale: Double) {
         if (amplifier <= 1 && targetEntity.level().dimensionType().ultraWarm()) {
             return

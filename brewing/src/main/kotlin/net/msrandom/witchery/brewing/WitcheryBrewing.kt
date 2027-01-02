@@ -12,6 +12,7 @@ import net.minecraft.network.codec.StreamCodec
 import net.minecraft.network.syncher.EntityDataSerializer
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.tags.TagKey
+import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
@@ -194,6 +195,9 @@ class WitcheryBrewing(bus: IEventBus) {
                 )
 
                 val frogsTongueBrew = object : WitcheryBrewPotion {
+                    override val effect: MobEffect
+                        get() = WitcheryMobEffects.frogsTongue.value()
+
                     override fun affectBlock(
                         source: Entity?,
                         thrower: Entity?,

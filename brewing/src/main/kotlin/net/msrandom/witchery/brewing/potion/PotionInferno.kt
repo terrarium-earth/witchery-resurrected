@@ -5,6 +5,7 @@ import net.minecraft.world.entity.LivingEntity
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.world.damagesource.DamageTypes
+import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.entity.MobSpawnType
 import net.msrandom.witchery.block.entity.AbstractTileEntityWitchCauldron
 import net.msrandom.witchery.brewing.actions.effects.WitcheryBrewPotion
@@ -20,6 +21,9 @@ import net.msrandom.witchery.util.randomPitch
 import net.msrandom.witchery.util.summonEntity
 
 class PotionInferno : WitcheryPotion(0xD816E), WitcheryBrewPotion {
+    override val effect: MobEffect
+        get() = this
+
     override fun validRitualCircles(cauldron: AbstractTileEntityWitchCauldron, mainTarget: GlobalPos) =
         isCauldronRitualCircleGlyph(
             cauldron.targetLevel(mainTarget),

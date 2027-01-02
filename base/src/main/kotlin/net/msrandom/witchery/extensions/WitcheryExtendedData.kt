@@ -27,6 +27,7 @@ internal val clientMedallionUpdatable = hashMapOf<ResourceKey<AttachmentType<*>>
 internal val clientDictated = hashSetOf<ResourceKey<AttachmentType<*>>>()
 internal val updateHandlers = hashMapOf<ResourceKey<AttachmentType<*>>, (entity: Entity, value: Any?) -> Unit>()
 
+@Deprecated("")
 operator fun <E : Entity, T : Any> DeferredHolder<AttachmentType<*>, AttachmentType<T>>.get(entity: E): T = entity.getData(this)
 
 operator fun <E : Entity, T : Any> DeferredHolder<AttachmentType<*>, AttachmentType<T>>.set(entity: E, value: T?) {

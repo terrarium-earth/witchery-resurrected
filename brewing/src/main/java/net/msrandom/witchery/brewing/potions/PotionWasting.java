@@ -1,5 +1,6 @@
 package net.msrandom.witchery.brewing.potions;
 
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -8,11 +9,17 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.msrandom.witchery.brewing.actions.effects.WitcheryBrewPotion;
 import net.msrandom.witchery.brewing.potion.BrewingPotions;
 import net.msrandom.witchery.potion.WitcheryPotion;
+import org.jetbrains.annotations.NotNull;
 
 public class PotionWasting extends WitcheryPotion implements WitcheryBrewPotion {
     public PotionWasting() {
         super(MobEffectCategory.HARMFUL, 0);
         setIncurable();
+    }
+
+    @Override
+    public @NotNull MobEffect getEffect() {
+        return this;
     }
 
     @Override

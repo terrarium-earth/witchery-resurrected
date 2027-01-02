@@ -1,12 +1,12 @@
 {
-  "entity.baba_yaga.death": {
+  "entity.witch.death": {
     "sounds": [
-      "witchery_base:entity/baba_yaga/death"
+      "witchery_base:entity/witch/death"
     ]
   },
-  "entity.baba_yaga.ambient": {
+  "entity.witch.ambient": {
     "sounds": [
-      "witchery_base:entity/baba_yaga/ambient"
+      "witchery_base:entity/witch/ambient"
     ]
   },
   "entity.banshee.scream": {

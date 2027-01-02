@@ -23,6 +23,9 @@ import net.msrandom.witchery.util.isBlockBreakable
 import net.msrandom.witchery.util.isAir
 
 class PotionTranspose : MobEffect(MobEffectCategory.BENEFICIAL, 0), WitcheryBrewPotion {
+    override val effect: MobEffect
+        get() = this
+
     override fun isInstantenous() = true
 
     override fun validRitualCircles(cauldron: AbstractTileEntityWitchCauldron, mainTarget: GlobalPos) =

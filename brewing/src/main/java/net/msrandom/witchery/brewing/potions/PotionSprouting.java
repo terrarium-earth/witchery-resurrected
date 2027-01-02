@@ -2,6 +2,7 @@ package net.msrandom.witchery.brewing.potions;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -15,6 +16,11 @@ import org.jetbrains.annotations.Nullable;
 public class PotionSprouting extends WitcheryPotion implements WitcheryBrewPotion {
     public PotionSprouting() {
         super(0xEAE6D4);
+    }
+
+    @Override
+    public @NotNull MobEffect getEffect() {
+        return this;
     }
 
     @Override
