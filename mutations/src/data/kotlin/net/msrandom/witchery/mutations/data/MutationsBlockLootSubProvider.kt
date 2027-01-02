@@ -10,7 +10,8 @@ class MutationsBlockLootSubProvider(
 ) : BlockLootSubProvider(emptySet(), FeatureFlags.DEFAULT_FLAGS, hashMapOf(), registries) {
     override fun generate() {
         dropSelf(MutationBlocks.critterSnare)
+        dropSelf(MutationBlocks.bloodPoppy)
     }
 
-    override fun getKnownBlocks() = setOf(MutationBlocks.critterSnare)
+    override fun getKnownBlocks() = setOf(MutationBlocks.critterSnare, MutationBlocks.bloodPoppy)
 }

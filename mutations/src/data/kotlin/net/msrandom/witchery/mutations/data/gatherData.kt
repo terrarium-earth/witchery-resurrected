@@ -81,11 +81,13 @@ fun gatherData(event: GatherDataEvent) {
     event.addProvider(WitcheryMutationEntityTagsProvider(packOutput, lookupProvider, existingFileHelper))
     event.addProvider(MutationMobEffectTagsProvider(packOutput, lookupProvider, existingFileHelper))
 
+    val blockTags = event.addProvider(MutationsBlockTagsProvider(packOutput, lookupProvider, existingFileHelper))
+
     event.addProvider(
         WitcheryMutationItemTagsProvider(
             packOutput,
             lookupProvider,
-            CompletableFuture.completedFuture(TagsProvider.TagLookup.empty()),
+            blockTags.contentsGetter(),
             existingFileHelper,
         )
     )

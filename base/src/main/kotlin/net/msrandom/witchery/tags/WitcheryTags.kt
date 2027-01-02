@@ -1,6 +1,8 @@
 package net.msrandom.witchery.tags
 
 import net.minecraft.core.registries.Registries
+import net.minecraft.tags.BlockTags
+import net.minecraft.tags.ItemTags
 import net.minecraft.tags.TagKey
 import net.minecraft.world.damagesource.DamageType
 import net.minecraft.world.entity.EntityType
@@ -38,6 +40,10 @@ object WitcheryTags {
 
     @JvmField
     val CHALK: TagKey<Block> = TagKey.create(Registries.BLOCK, WitcheryResurrected.identifier("chalk"))
+
+
+    @JvmField
+    val REQUIRES_BOLINE_FOR_DROPS: TagKey<Block> = BlockTags.create(WitcheryResurrected.identifier("requires_boline_for_drops"))
 
     // Damage types
     @JvmField

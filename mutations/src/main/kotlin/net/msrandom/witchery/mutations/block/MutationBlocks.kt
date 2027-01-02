@@ -65,6 +65,7 @@ object MutationBlocks : BlockContentRegistrar(WitcheryMutations.MOD_ID) {
                     .instabreak()
                     .sound(SoundType.GRASS)
                     .pushReaction(PushReaction.DESTROY)
+                    .requiresCorrectToolForDrops()
             )
         })
 
